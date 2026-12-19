@@ -1,0 +1,310 @@
+@page "/references"
+@page "/books"
+@rendermode InteractiveServer
+@using InterviewPilot.Application.Interfaces
+@using InterviewPilot.Application.Models
+@using InterviewPilot.Application.Services
+@implements IDisposable
+@inject ISourceLibrary Library
+@inject IAnswerCoach Coach
+@inject IQuestionBank Bank
+
+<PageTitle>References</PageTitle>
+
+<div class="container my-4" style="max-width: 900px">
+    <h1 class="mb-1">📚 References</h1>
+    <p class="text-secondary">
+        Upload references to learn from: any PDF, text (TXT) or Markdown (MD) file, such as books, notes or docs.
+        Select one or more, type a topic such as <em>string</em>, <em>why is a string immutable</em> or <em>generics</em>,
+        and get it explained simply from that reference, with the pages it came from.
+    </p>
+
+    @* ---------------- Explain a topic ---------------- *@
+    <div class="card p-4 shadow-sm mb-4">
+        <label class="form-label fw-semibold mb-1" for="topic">
+            🔎 Explain a topic from
+            @if (SelectedBooks.Count == 1)
+            {
+                <span>this reference: <span class="text-primary">@SelectedBooks[0].Title</span></span>
+            }
+            else if (SelectedBooks.Count > 1)
+            {
+                <span>these @SelectedBooks.Count references</span>
+            }
+            else
+            {
+                <span>all your references</span>
+            }
+        </label>
+        @if (SelectedBooks.Count > 0)
+        {
+            <div class="d-flex flex-wrap gap-1 mb-2">
+                @foreach (var b in SelectedBooks)
+                {
+                    <span class="badge rounded-pill text-bg-primary d-inline-flex align-items-center gap-1">
+                        @b.Title
+                        <button type="button" class="btn-close btn-close-white" style="font-size: 0.55rem" aria-label="@($"Unselect {b.Title}")"
+                                @onclick="() => selected.Remove(b.Id)" disabled="@summarizing"></button>
+                    </span>
+                }
+                <button type="button" class="btn btn-link btn-sm p-0 ms-1" @onclick="() => selected.Clear()" disabled="@summarizing">Search all references instead</button>
+            </div>
+        }
+        else if (books.Count > 0)
+        {
+            <small class="text-secondary d-block mb-2">Tip: press <strong>Select</strong> next to a reference below to search only that reference.</small>
+        }
+        <div class="input-group">
+            <input id="topic" class="form-control form-control-lg" placeholder="For example: why is a string immutable"
+                   @bind="topic" @bind:event="oninput" disabled="@(summarizing || books.Count == 0)"
+                   @onkeydown="@(e => e.Key == "Enter" ? ExplainTopicAsync() : Task.CompletedTask)" />
+            <button class="btn btn-primary" @onclick="ExplainTopicAsync" disabled="@(summarizing || books.Count == 0 || string.IsNullOrWhiteSpace(topic))">
+                @(summarizing ? "Reading..." : "Explain")
+            </button>
+        </div>
+        @if (books.Count == 0)
+        {
+            <small class="text-secondary mt-2">Upload a reference below first.</small>
+        }
+
+        @if (summaryError is not null)
+        {
+            <div class="alert alert-warning small mt-3 mb-0">@summaryError</div>
+        }
+
+        @if (summarizing)
+        {
+            <div class="d-flex align-items-center gap-2 mt-3 text-secondary">
+                <div class="spinner-border spinner-border-sm" role="status"></div>
+                <span>Finding the pages about "@summaryTopic" and writing a simple explanation... (10 to 30 seconds the first time)</span>
+            </div>
+        }
+
+        @if (summary is { } s && !summarizing)
+        {
+            <div class="mt-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">@summaryTopic <small class="text-secondary fs-6 fw-normal">· from @summaryScope</small></h5>
+                    <small class="text-secondary">Hover <span class="jargon" tabindex="0" data-tip="Jargon words are red. Hover to see the meaning.">red</span> words for meanings</small>
+                </div>
+
+                <TopicSummaryView Summary="s" Terms="summaryTerms" Passages="passages" />
+            </div>
+        }
+    </div>
+
+    @* ---------------- Upload ---------------- *@
+    <div class="card p-4 shadow-sm mb-4">
+        <label class="btn btn-outline-primary align-self-start mb-2 @(uploading ? "disabled" : "")" for="book-upload">
+            ⬆️ Upload a reference
+        </label>
+        <InputFile id="book-upload" class="d-none" OnChange="UploadAsync" multiple
+                   accept="@string.Join(",", Library.SupportedExtensions)" disabled="@uploading" />
+        <small class="text-secondary">
+            A reference can be any PDF, TXT or MD file, up to @MaxMegabytes MB each. PDFs must have selectable text
+            (not scanned pictures of pages). Only the text is kept, on this computer.
+        </small>
+
+        @foreach (var status in statuses)
+        {
+            <div class="alert @(status.Error ? "alert-warning" : status.Done ? "alert-success" : "alert-info") py-2 mt-3 mb-0 small d-flex align-items-center gap-2">
+                @if (!status.Done)
+                {
+                    <div class="spinner-border spinner-border-sm" role="status"></div>
+                }
+                <span><strong>@status.FileName</strong>: @status.Message</span>
+            </div>
+        }
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center">
+        <h4 class="mb-2">References (@books.Count)</h4>
+        @if (books.Count > 1)
+        {
+            <span>
+                <button class="btn btn-sm btn-outline-secondary" @onclick="SelectAll" disabled="@summarizing">Select all</button>
+                <button class="btn btn-sm btn-outline-secondary" @onclick="() => selected.Clear()" disabled="@(summarizing || selected.Count == 0)">Clear selection</button>
+            </span>
+        }
+    </div>
+    @if (books.Count == 0)
+    {
+        <p class="text-secondary">No references yet.</p>
+    }
+    else
+    {
+        <div class="list-group mb-4">
+            @foreach (var book in books)
+            {
+                var isSelected = selected.Contains(book.Id);
+                <div class="list-group-item d-flex justify-content-between align-items-center gap-3 @(isSelected ? "book-selected" : "")">
+                    <div>
+                        <div class="fw-semibold">@book.Title</div>
+                        <small class="text-secondary">
+                            @book.FileName · @book.Pages pages · @book.Passages passages · added @book.AddedAt.ToLocalTime().ToString("d MMM yyyy")
+                        </small>
+                    </div>
+                    <span class="d-flex gap-2 text-nowrap">
+                        <button class="btn btn-sm @(isSelected ? "btn-primary" : "btn-outline-primary")" @onclick="() => ToggleSelected(book.Id)"
+                                disabled="@summarizing" aria-pressed="@(isSelected ? "true" : "false")"
+                                title="@(isSelected ? "Stop using this reference for topic explanations" : "Explain topics from this reference")">
+                            @(isSelected ? "✓ Selected" : "Select")
+                        </button>
+                        @if (confirmDelete == book.Id)
+                        {
+                            <button class="btn btn-sm btn-danger" @onclick="() => DeleteAsync(book.Id)">Yes, remove</button>
+                            <button class="btn btn-sm btn-outline-secondary" @onclick="() => confirmDelete = null">Cancel</button>
+                        }
+                        else
+                        {
+                            <button class="btn btn-sm btn-outline-danger" @onclick="() => confirmDelete = book.Id">Remove</button>
+                        }
+                    </span>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    private const int MaxMegabytes = 150;
+    private const int PassagesForSummary = 8;
+
+    private sealed class UploadStatus(string fileName)
+    {
+        public string FileName { get; } = fileName;
+        public string Message { get; set; } = "Reading the book...";
+        public bool Done { get; set; }
+        public bool Error { get; set; }
+    }
+
+    private IReadOnlyList<SourceBook> books = [];
+    private readonly List<UploadStatus> statuses = [];
+    private bool uploading;
+    private string? confirmDelete;
+
+    private string topic = "";
+    private string summaryTopic = "";
+    private string summaryScope = "";
+    private readonly HashSet<string> selected = new(StringComparer.Ordinal);
+
+    /// <summary>The selected books, in the order they're listed.</summary>
+    private List<SourceBook> SelectedBooks => books.Where(b => selected.Contains(b.Id)).ToList();
+
+    private string ScopeText => SelectedBooks.Count switch
+    {
+        0 => "all your references",
+        1 => SelectedBooks[0].Title,
+        var n => $"{n} selected references"
+    };
+    private bool summarizing;
+    private string? summaryError;
+    private TopicSummary? summary;
+    private IReadOnlyList<JargonTerm> summaryTerms = [];
+    private IReadOnlyList<SourcePassage> passages = [];
+    private readonly CancellationTokenSource cts = new();
+
+    protected override async Task OnInitializedAsync() => books = await Library.GetBooksAsync();
+
+    private async Task ExplainTopicAsync()
+    {
+        if (summarizing || string.IsNullOrWhiteSpace(topic)) return;
+
+        summarizing = true;
+        summaryError = null;
+        summary = null;
+        summaryTopic = topic.Trim();
+        summaryScope = ScopeText;
+        try
+        {
+            var bookIds = SelectedBooks.Select(b => b.Id).ToList();
+            passages = await Library.SearchAsync(summaryTopic, PassagesForSummary, bookIds, cts.Token);
+            if (passages.Count == 0)
+            {
+                var where = bookIds.Count == 1 ? "This reference doesn't" : bookIds.Count > 1 ? "The selected references don't" : "Your references don't";
+                summaryError = $"{where} mention \"{summaryTopic}\". Try other words (for example \"string immutable\")" +
+                               (bookIds.Count > 0 ? ", select another reference, or search all references." : ", or upload a reference that covers it.");
+                return;
+            }
+
+            summary = await Coach.SummarizeTopicAsync(summaryTopic, passages, cts.Token);
+            summaryTerms = JargonHighlighter.WithGlossary(summary.Jargon, Bank.Glossary);
+        }
+        catch (AnswerCoachException ex)
+        {
+            summaryError = ex.Message;
+        }
+        catch (OperationCanceledException)
+        {
+            // The page closed.
+        }
+        finally
+        {
+            summarizing = false;
+        }
+    }
+
+    private async Task UploadAsync(InputFileChangeEventArgs e)
+    {
+        uploading = true;
+        statuses.Clear();
+
+        foreach (var file in e.GetMultipleFiles(maximumFileCount: 20))
+        {
+            var status = new UploadStatus(file.Name);
+            statuses.Add(status);
+            StateHasChanged();
+
+            try
+            {
+                if (file.Size > MaxMegabytes * 1024L * 1024L)
+                    throw new SourceLibraryException($"This file is larger than {MaxMegabytes} MB.");
+
+                await using var stream = file.OpenReadStream(maxAllowedSize: MaxMegabytes * 1024L * 1024L);
+                var book = await Library.AddBookAsync(file.Name, stream);
+                status.Message = $"added: {book.Pages} pages, {book.Passages} passages ready to search.";
+            }
+            catch (SourceLibraryException ex)
+            {
+                status.Message = ex.Message;
+                status.Error = true;
+            }
+            catch (IOException ex)
+            {
+                status.Message = $"The upload was interrupted ({ex.Message}). Try again.";
+                status.Error = true;
+            }
+            finally
+            {
+                status.Done = true;
+            }
+        }
+
+        books = await Library.GetBooksAsync();
+        uploading = false;
+    }
+
+    private void ToggleSelected(string id)
+    {
+        if (!selected.Remove(id)) selected.Add(id);
+    }
+
+    private void SelectAll()
+    {
+        foreach (var b in books) selected.Add(b.Id);
+    }
+
+    private async Task DeleteAsync(string id)
+    {
+        selected.Remove(id);
+        await Library.DeleteBookAsync(id);
+        confirmDelete = null;
+        books = await Library.GetBooksAsync();
+    }
+
+    public void Dispose()
+    {
+        cts.Cancel();
+        cts.Dispose();
+    }
+}

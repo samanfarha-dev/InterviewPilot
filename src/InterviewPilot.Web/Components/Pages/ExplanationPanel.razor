@@ -1,0 +1,150 @@
+@using InterviewPilot.Application.Interfaces
+@using InterviewPilot.Application.Models
+@using InterviewPilot.Application.Services
+@using InterviewPilot.Domain.Entities
+@implements IAsyncDisposable
+@inject IAnswerCoach Coach
+@inject IQuestionBank Bank
+@inject IJSRuntime JS
+
+@* "I don't know" help: the prep guide's answer explained in five parts. Jargon is red;
+   hover a red word to see its meaning. *@
+<div class="card shadow-sm mt-3 explain-card">
+    <div class="card-body">
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <button type="button" class="btn btn-warning btn-sm" @onclick="LoadAsync" disabled="@loading">
+                💡 I don't know: explain this answer
+            </button>
+            @if (current is not null)
+            {
+                <button type="button" class="btn btn-outline-success btn-sm ms-auto" @onclick="TogglePractice">
+                    @(hidden ? "👀 Show the answer again" : "🙈 Hide answer and practise")
+                </button>
+            }
+        </div>
+
+        @if (loading)
+        {
+            <div class="d-flex align-items-center gap-2 mt-3 text-secondary">
+                <div class="spinner-border spinner-border-sm" role="status"></div>
+                <span>Explaining the answer from your prep guide... (10 to 30 seconds the first time; saved after that)</span>
+            </div>
+        }
+
+        @if (error is not null)
+        {
+            <div class="alert alert-warning mt-3 mb-0 small">@error</div>
+        }
+
+        @if (current is not null && hidden && !loading)
+        {
+            <p class="mt-3 mb-0 small text-secondary">
+                Answer hidden. Say it in your own words using the microphone below, then submit to get your score.
+            </p>
+        }
+
+        @if (current is { } e && !hidden && !loading)
+        {
+            <div class="mt-3">
+                <small class="text-secondary">Words in <span class="jargon" tabindex="0" data-tip="Like this: hover any red word to see what it means.">red</span> are jargon. Hover over them to see the meaning.</small>
+
+                <Section Title="1. Definition" Icon="📌" OnListen="() => SpeakAsync(e.Definition)">
+                    <p class="pre-wrap mb-0"><JargonText Text="@e.Definition" Terms="terms" /></p>
+                </Section>
+
+                <Section Title="2. Explanation" Icon="🧠" OnListen="() => SpeakAsync(e.Explanation)">
+                    <p class="pre-wrap mb-0"><JargonText Text="@e.Explanation" Terms="terms" /></p>
+                </Section>
+
+                <Section Title="3. Real-time scenario" Icon="🏢" OnListen="() => SpeakAsync(e.RealTimeScenario)">
+                    <p class="pre-wrap mb-0"><JargonText Text="@e.RealTimeScenario" Terms="terms" /></p>
+                </Section>
+
+                <Section Title="4. How it's used in an organisation" Icon="👥" OnListen="() => SpeakAsync(e.OrganizationUse)">
+                    <p class="pre-wrap mb-0"><JargonText Text="@e.OrganizationUse" Terms="terms" /></p>
+                </Section>
+
+                @if (!string.IsNullOrWhiteSpace(e.CodeExample))
+                {
+                    <Section Title="@(e.CodeLanguage == "text" ? "5. Answer template" : $"5. Code example ({e.CodeLanguage})")" Icon="💻">
+                        <pre class="code-block mb-0"><code>@e.CodeExample</code></pre>
+                    </Section>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public InterviewTurn Turn { get; set; } = default!;
+
+    private AnswerExplanation? current;
+    private IReadOnlyList<JargonTerm> terms = [];
+    private bool loading;
+    private bool hidden;
+    private string? error;
+    private IJSObjectReference? speech;
+    private readonly CancellationTokenSource cts = new();
+
+    /// <summary>True once the learner has opened the explanation for this question.</summary>
+    public bool HelpUsed => current is not null;
+
+    private async Task LoadAsync()
+    {
+        hidden = false;
+        error = null;
+        if (current is not null) return;
+
+        loading = true;
+        try
+        {
+            // The prep guide's model answer for this question (follow-ups use their main question's answer).
+            var reference = Bank.FindForTurn(Turn.QuestionId)?.ReferenceAnswer ?? "";
+
+            current = await Coach.ExplainAsync(new ExplanationRequest(
+                Turn.QuestionId, Turn.Topic, Turn.Level, Turn.QuestionText, Turn.KeyPoints, reference), cts.Token);
+            terms = JargonHighlighter.WithGlossary(current.Jargon, Bank.Glossary);
+        }
+        catch (AnswerCoachException ex)
+        {
+            error = ex.Message;
+        }
+        catch (OperationCanceledException)
+        {
+            // The question changed or the page closed.
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private async Task TogglePractice()
+    {
+        hidden = !hidden;
+        await StopSpeakingAsync();
+    }
+
+    private async Task SpeakAsync(string text)
+    {
+        speech ??= await JS.InvokeAsync<IJSObjectReference>("import", "./js/speech.js");
+        await speech.InvokeVoidAsync("speak", text, "en-IN");
+    }
+
+    private async Task StopSpeakingAsync()
+    {
+        if (speech is not null) await speech.InvokeVoidAsync("stopSpeaking");
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        cts.Cancel();
+        cts.Dispose();
+        try
+        {
+            await StopSpeakingAsync();
+            if (speech is not null) await speech.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+    }
+}

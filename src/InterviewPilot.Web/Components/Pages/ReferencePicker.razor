@@ -1,0 +1,151 @@
+@using InterviewPilot.Application.Interfaces
+@using InterviewPilot.Application.Models
+@inject ISourceLibrary Library
+@inject ILearningProgressStore Progress
+
+@* A multi-select dropdown of uploaded references for one course, with search and an upload
+   button inside. The selection is saved per course. *@
+<div class="ref-picker">
+    <button type="button" class="form-select text-start ref-picker-toggle" aria-haspopup="listbox" aria-expanded="@(open ? "true" : "false")"
+            @onclick="() => open = !open">
+        <span class="text-truncate d-block">📚 @Label</span>
+    </button>
+
+    @if (open)
+    {
+        <div class="ref-picker-menu shadow" role="listbox" aria-multiselectable="true">
+            <input class="form-control form-control-sm mb-2" placeholder="Search references..." @bind="filter" @bind:event="oninput" aria-label="Search references" />
+
+            <div class="ref-picker-list">
+                @if (references.Count == 0)
+                {
+                    <div class="small text-secondary p-2">No references yet. Upload a PDF, TXT or MD file below.</div>
+                }
+                @foreach (var r in Filtered)
+                {
+                    var on = selected.Contains(r.Id);
+                    <label class="ref-picker-item @(on ? "selected" : "")">
+                        <input class="form-check-input mt-0" type="checkbox" checked="@on" @onchange="() => ToggleAsync(r.Id)" />
+                        <span class="flex-grow-1">@r.Title</span>
+                        <small class="text-secondary text-nowrap">@r.Pages p</small>
+                    </label>
+                }
+            </div>
+
+            @if (uploadMessage is not null)
+            {
+                <div class="small mt-2 @(uploadFailed ? "text-danger" : "text-success")">@uploadMessage</div>
+            }
+
+            <div class="d-flex justify-content-between align-items-center gap-2 mt-2 pt-2 border-top">
+                <label class="btn btn-sm btn-outline-primary mb-0 @(uploading ? "disabled" : "")" for="@uploadId">
+                    @(uploading ? "Uploading..." : "⬆️ Upload a reference")
+                </label>
+                <InputFile id="@uploadId" class="d-none" OnChange="UploadAsync" multiple accept="@string.Join(",", Library.SupportedExtensions)" disabled="@uploading" />
+                <span class="d-flex gap-1">
+                    <button type="button" class="btn btn-sm btn-link" @onclick="ClearAsync" disabled="@(selected.Count == 0)">Clear</button>
+                    <button type="button" class="btn btn-sm btn-primary" @onclick="() => open = false">Done</button>
+                </span>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private const long MaxBytes = 150L * 1024 * 1024;
+
+    [Parameter, EditorRequired] public string PlanId { get; set; } = "";
+
+    /// <summary>Raised with the selected reference ids whenever the selection changes.</summary>
+    [Parameter] public EventCallback<IReadOnlyCollection<string>> OnChanged { get; set; }
+
+    private readonly string uploadId = "ref-upload-" + Guid.NewGuid().ToString("N");
+    private IReadOnlyList<SourceBook> references = [];
+    private readonly HashSet<string> selected = new(StringComparer.Ordinal);
+    private string filter = "";
+    private bool open;
+    private bool uploading;
+    private bool uploadFailed;
+    private string? uploadMessage;
+
+    private IEnumerable<SourceBook> Filtered => string.IsNullOrWhiteSpace(filter)
+        ? references
+        : references.Where(r => r.Title.Contains(filter, StringComparison.OrdinalIgnoreCase));
+
+    private string Label => selected.Count switch
+    {
+        0 => "Choose references (books, notes)...",
+        1 => references.FirstOrDefault(r => selected.Contains(r.Id))?.Title ?? "1 reference selected",
+        var n => $"{n} references selected"
+    };
+
+    private string? loadedPlanId;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (loadedPlanId == PlanId) return;   // only reload when the course changes
+        loadedPlanId = PlanId;
+
+        references = await Library.GetBooksAsync();
+        var existing = references.Select(r => r.Id).ToHashSet();
+        selected.Clear();
+        foreach (var id in await Progress.GetPlanReferencesAsync(PlanId))
+            if (existing.Contains(id)) selected.Add(id);
+    }
+
+    private async Task ToggleAsync(string id)
+    {
+        if (!selected.Remove(id)) selected.Add(id);
+        await SaveAsync();
+    }
+
+    private async Task ClearAsync()
+    {
+        selected.Clear();
+        await SaveAsync();
+    }
+
+    private async Task SaveAsync()
+    {
+        await Progress.SetPlanReferencesAsync(PlanId, selected);
+        await OnChanged.InvokeAsync(selected.ToList());
+    }
+
+    private async Task UploadAsync(InputFileChangeEventArgs e)
+    {
+        uploading = true;
+        uploadFailed = false;
+        uploadMessage = null;
+        var added = new List<string>();
+
+        foreach (var file in e.GetMultipleFiles(maximumFileCount: 10))
+        {
+            try
+            {
+                if (file.Size > MaxBytes) throw new SourceLibraryException($"{file.Name} is larger than 150 MB.");
+                await using var stream = file.OpenReadStream(maxAllowedSize: MaxBytes);
+                var book = await Library.AddBookAsync(file.Name, stream);
+                selected.Add(book.Id);   // a new upload is selected straight away
+                added.Add(book.Title);
+            }
+            catch (SourceLibraryException ex)
+            {
+                uploadFailed = true;
+                uploadMessage = ex.Message;
+            }
+            catch (IOException ex)
+            {
+                uploadFailed = true;
+                uploadMessage = $"The upload was interrupted ({ex.Message}). Try again.";
+            }
+        }
+
+        references = await Library.GetBooksAsync();
+        if (added.Count > 0)
+        {
+            await SaveAsync();
+            if (!uploadFailed) uploadMessage = $"Added and selected: {string.Join(", ", added)}";
+        }
+        uploading = false;
+    }
+}

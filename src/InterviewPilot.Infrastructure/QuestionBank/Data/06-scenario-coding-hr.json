@@ -1,0 +1,740 @@
+{
+ "topics": [
+  {
+   "name": "Scenario and system design",
+   "description": "Design and production scenarios that decide the level you're offered.",
+   "questions": [
+    [
+     "A payment API charged the customer twice. How do you fix it?",
+     "Senior",
+     [
+      "lost response",
+      "timeout is not failure",
+      "idempotency key",
+      "unique constraint",
+      "pass key to the gateway",
+      "reconciliation"
+     ],
+     "In plain words:\nThe payment went through, but the response got lost (timeout), so the app retried and charged again. The fix is idempotency: making sure repeating the same request has the same effect as doing it once.\n\nJargon explained:\n\n- Idempotency: Doing an operation twice has the same result as doing it once\n- Idempotency key: A unique ID for one logical operation, reused on every retry so the server recognises repeats\n- Unique constraint: A database rule that blocks two rows with the same value\n- Atomic: All-or-nothing; no half-saved state\n- Reconciliation: Checking with the payment provider what really happened before acting again\n\nReal scenario:\nA customer pays ₹5,000. The gateway charges them, but the response times out. The frontend retries and the gateway charges another ₹5,000. With an idempotency key stored under a unique constraint and also sent to the gateway, the retry is recognised and returns the original result instead of charging again.\n\nSay this:\n\"This is a classic distributed-systems problem: the gateway may have succeeded but the response was lost, so an unprotected retry charges twice. The client generates one idempotency key per logical payment and reuses it on retries. The server stores the key, status and result, with a unique constraint to handle concurrent duplicates, and passes the key to the provider if supported. For uncertain outcomes I reconcile with the gateway instead of retrying blindly. A timeout doesn't mean the payment failed.\"\n\nMistakes to avoid:\n\n- Assuming timeout means failure\n- Generating a new key on each retry\n- Checking the key then charging without concurrency protection\n- Believing a database transaction can include the external gateway call"
+    ],
+    [
+     "The cache stampede",
+     "Senior",
+     [
+      "Cache stampede",
+      "Cache hit / miss",
+      "TTL",
+      "Request coalescing",
+      "Refresh-ahead",
+      "HybridCache"
+     ],
+     "In plain words:\nA popular cache entry expires and thousands of requests miss the cache at the same moment, all hitting the database together.\n\nJargon explained:\n\n- Cache stampede: Many requests rebuild the same expired cache entry at once\n- Cache hit / miss: Data found / not found in the cache\n- TTL: Time To Live: how long an entry stays in the cache\n- Request coalescing: Only one request recomputes a missing key; the others wait and share its result\n- Refresh-ahead: Refreshing hot entries before they expire\n- HybridCache: .NET's built-in cache with stampede protection\n\nReal scenario:\nA shipment dashboard's statistics take 2 seconds to compute and are cached for 5 minutes. The cache expires at peak time and 500 users load the dashboard at once; all 500 run the same expensive queries, the database maxes out and every page slows down.\n\nSay this:\n\"A cache stampede is when many requests miss the same key at once and all run the expensive rebuild. I use request coalescing so only one computation runs per key while the others share its result; in modern .NET, HybridCache has this built in. I also add jitter to expiry times so keys don't all expire together, use refresh-ahead for hot data, and monitor hit and miss rates.\"\n\nMistakes to avoid:\n\n- Assuming adding a cache automatically helps\n- Letting every request recompute an expired value\n- Identical expiry times on many entries\n- Very long TTLs serving stale data\n- Not planning for the cache itself failing"
+    ],
+    [
+     "The five-step system design framework",
+     "Senior",
+     [
+      "Functional requirement",
+      "Non-functional requirement",
+      "Read/write ratio",
+      "Hot path",
+      "Read replica",
+      "Partitioning vs sharding"
+     ],
+     "In plain words:\nUse the same five steps for almost any design question: 1) clarify requirements, 2) sketch the data model, 3) define the APIs, 4) scale the hot path, 5) walk through failures. Interviewers look for clarification, numbers, trade-offs and failure handling.\n\nJargon explained:\n\n- Functional requirement: What the system must do (create a short link, redirect)\n- Non-functional requirement: How well it must do it (latency, availability, security, scale)\n- Read/write ratio: How many reads per write; tells you whether caching will pay off\n- Hot path: The operation that gets the most traffic, which you optimise first\n- Read replica: A copy of the database that serves reads; it can lag behind the primary (replication lag)\n- Partitioning vs sharding: Partitioning splits a dataset into parts; sharding puts those parts on different servers\n- Bulkhead: Isolating resources (separate thread or connection pools) so one failing dependency can't drain everything\n\nReal scenario:\nAsked to \"design shipment tracking\", you first ask how many shipments, how many tracking lookups versus updates, and how fresh the status must be. Tracking reads massively outnumber updates, so you choose SQL Server for shipment data, Redis for hot tracking lookups, a message broker for status events and background workers for notifications. Then you explain what happens if Redis dies: fall back to SQL, but only if SQL can take the extra load.\n\nSay this:\n\"Before drawing anything I clarify functional and non-functional requirements: main use cases, traffic, read/write ratio, data volume, latency and availability targets, and where strong versus eventual consistency is needed. Then I sketch entities, keys and constraints, and design indexes around the main queries. I define resource-based APIs with proper status codes, validation, auth, pagination and idempotency keys for retried creates. I scale the hot path with caching, horizontal scaling and read replicas, adding sharding only when the data really needs it. Finally I walk through failures: timeouts, retries with backoff, circuit breakers, bulkheads, and the monitoring that tells us something broke.\"\n\nMistakes to avoid:\n\n- Starting with technology names (\"I'll use Redis and Kubernetes\") before asking questions\n- Assuming traffic levels without asking\n- Optimising low-traffic operations instead of the hot path\n- Assuming every component is always available"
+    ],
+    [
+     "Worked example: design a URL shortener",
+     "Senior",
+     [
+      "Base62",
+      "Collision",
+      "Cache-aside",
+      "Rate limiting"
+     ],
+     "In plain words:\nUsers submit a long URL and get a short code; opening the short link redirects to the original. Redirects vastly outnumber creations, so the redirect is the hot path.\n\nJargon explained:\n\n- Base62: Encoding using a-z, A-Z and 0-9 (62 characters); 7 characters give about 3.5 trillion codes\n- Collision: Two links getting the same code; a unique constraint catches it and you generate another\n- Cache-aside: Check Redis first; on a miss read the database and store the result in Redis\n- Rate limiting: Capping how many requests a client can make, to stop abuse\n\nReal scenario:\nAssume 100 million links, 100 new links per second, 10,000 redirects per second (100:1 read-heavy), redirect under 50 ms. Design: load balancer, ASP.NET Core API instances, Redis cache in front of SQL, plus a small in-memory cache in each API for viral links. Failures: Redis down means fall back to the database if it can cope; database down means cached links still work; duplicate code means regenerate; malicious creation is handled by validation and rate limiting; expired link returns an expiry page.\n\nSay this:\n\"I'd confirm the numbers first; this is about 100:1 reads to writes with a 50 ms redirect target, so the redirect is the hot path. Codes are 7-character Base62 with a unique constraint to catch collisions. Creation takes an idempotency key so a retried POST doesn't create two links. Redirects use cache-aside with Redis and a local memory cache for very popular links, and the API scales horizontally behind a load balancer. I'd add read replicas or sharding only when measurements demand it, and I'd plan for Redis failure, stampedes on hot keys and abuse through rate limiting.\"\n\nMistakes to avoid:\n\n- Jumping to sharding on day one\n- Forgetting collisions\n- No plan for when the cache fails"
+    ],
+    [
+     "CAP theorem",
+     "Senior",
+     [
+      "Distributed system",
+      "Consistency (C)",
+      "Availability (A)",
+      "Partition tolerance (P)",
+      "Network partition"
+     ],
+     "In plain words:\nIn a system spread over several machines, the network between them can break (a partition). When it does, you must choose: refuse some requests to stay correct (consistency) or keep answering even if data might be stale (availability).\n\nJargon explained:\n\n- Distributed system: An app whose parts or data live on multiple computers talking over a network\n- Consistency (C): Every read sees the latest committed write\n- Availability (A): Every working node still answers, though maybe with older data\n- Partition tolerance (P): The system keeps running even when nodes can't talk to each other\n- Network partition: A network failure that splits nodes into groups that can't communicate\n\nReal scenario:\nYour bank balance is ₹10,000 copied in Database A and B. The link between them breaks and A processes a ₹2,000 withdrawal. Now A says ₹8,000 and B says ₹10,000. For a balance, you'd rather reject requests than show the wrong number (choose C). For product reviews or shipment status, showing slightly old data is fine (choose A).\n\nSay this:\n\"CAP describes the trade-off in distributed systems. Consistency means reads see the latest committed value, availability means non-failing nodes respond, and partition tolerance means the system survives network splits. Since partitions will happen, the real choice during one is consistency or availability. I decide per operation: a slightly stale shipment status is fine, but a stale bank balance or payment state is dangerous, so those get strong consistency.\"\n\nMistakes to avoid:\n\n- \"You can only ever have two of the three\" (the choice only bites during a partition)\n- Thinking availability means always-correct data\n- Thinking partition tolerance means preventing network failures"
+    ],
+    [
+     "Strong vs eventual consistency",
+     "Senior",
+     [
+      "write visible immediately",
+      "replicas converge",
+      "replication lag",
+      "money needs strong",
+      "reporting can be eventual"
+     ],
+     "In plain words:\nStrong consistency: after a write succeeds, every read immediately sees it. Eventual consistency: copies may disagree for a short while but catch up and agree once updates stop.\n\nJargon explained:\n\n- Replica: A copy of data on another server\n- Replication lag: The delay before a change reaches a replica\n- Read-your-writes: A guarantee that you at least see your own changes straight away\n\nReal scenario:\nA customer places an order. The order and payment must be strongly consistent. The reporting dashboard and recommendation engine can update a few seconds later, which is fine, as long as the user isn't confused (for example, show \"your update may take a minute to appear\").\n\nSay this:\n\"Strong consistency means a successful write is visible to subsequent reads. Eventual consistency lets replicas differ temporarily but converge. I use strong consistency for payments, balances and inventory deductions where wrong data causes real harm, and eventual consistency for reporting, notifications and analytics, where a short delay doesn't affect the main transaction.\"\n\nMistakes to avoid:\n\n- Thinking eventual means permanently inconsistent\n- Using eventual consistency for money\n- Assuming replication has zero lag"
+    ],
+    [
+     "ACID vs BASE",
+     "Senior",
+     [
+      "atomicity consistency isolation durability",
+      "basically available",
+      "soft state",
+      "eventual consistency",
+      "saga across services"
+     ],
+     "In plain words:\nACID is a set of guarantees for reliable database transactions (all-or-nothing, rules kept, no interference, saved permanently). BASE describes systems that favour staying available and accept temporary differences that are fixed later.\n\nJargon explained:\n\n- Atomicity: All steps happen or none do\n- Consistency (ACID): The transaction leaves data obeying all rules and constraints (different from CAP consistency)\n- Isolation: Concurrent transactions don't see each other's half-finished work\n- Durability: Once committed, the data survives a crash\n- Basically Available, Soft state, Eventual consistency: BASE: keeps answering, state may be changing, copies converge over time\n\nReal scenario:\nTransferring ₹5,000 from Account A to B must debit and credit together; if the app crashes in between, the transaction rolls back. Updating product recommendations after a purchase can lag a few seconds; that's a BASE-style workflow.\n\nSay this:\n\"ACID covers atomicity, consistency, isolation and durability, which is essential where correctness matters, like a payment ledger. BASE (basically available, soft state, eventually consistent) fits distributed workflows where availability matters more and short delays are fine. I'd use a database transaction for the order and ledger update and let reporting and analytics catch up asynchronously. Also, one ACID transaction can't span independent microservices; that needs a saga.\"\n\nMistakes to avoid:\n\n- Calling ACID and BASE database products\n- Saying BASE means no guarantees at all\n- Confusing ACID consistency with CAP consistency"
+    ],
+    [
+     "Horizontal vs vertical scaling",
+     "Senior",
+     [
+      "bigger machine",
+      "more instances",
+      "load balancer",
+      "stateless",
+      "Redis for state",
+      "database bottleneck"
+     ],
+     "In plain words:\nVertical scaling (scale up) means making one server bigger with more CPU and RAM. Horizontal scaling (scale out) means adding more servers behind a load balancer.\n\nJargon explained:\n\n- Load balancer: Spreads incoming requests across servers\n- Stateless: The server keeps no user data in its own memory between requests, so any instance can serve any request\n- Pod: The smallest unit Kubernetes runs; one or more containers\n- AKS: Azure Kubernetes Service, Microsoft's managed Kubernetes\n- Connection pool limit: The maximum number of open database connections; more instances means more connections\n\nReal scenario:\nA shipment API normally handles 1,000 requests per second but peaks at 10,000. You run multiple instances on Azure App Service or AKS behind a load balancer. Sessions and cache move to Redis so any instance works. You also watch SQL Server, because 10 API instances can still overload one database.\n\nSay this:\n\"Vertical scaling adds resources to one machine; horizontal scaling adds instances behind a load balancer. For a high-traffic ASP.NET Core API I prefer horizontal scaling for the web tier, because I can add instances with demand. That requires stateless instances, so essential state lives in Redis or SQL Server, not local memory. Scaling the API doesn't fix a database bottleneck, so I watch the database and connection pools too.\"\n\nMistakes to avoid:\n\n- Thinking more servers fixes every bottleneck\n- Keeping session data in local memory\n- Forgetting connection pool limits"
+    ],
+    [
+     "Database sharding",
+     "Senior",
+     [
+      "Shard",
+      "Shard key",
+      "Cross-shard query",
+      "Rebalancing",
+      "Multi-tenant SaaS"
+     ],
+     "In plain words:\nSharding splits a huge dataset across several database servers. Each server (shard) holds part of the data, and a shard key decides which one a record lives on.\n\nJargon explained:\n\n- Shard: One database holding a slice of the data\n- Shard key: The value used to route a record to its shard, such as TenantId\n- Cross-shard query: A query needing data from several shards; slow and complex\n- Rebalancing: Moving data between shards as they grow unevenly\n- Multi-tenant SaaS: One application serving many customer organisations\n\nReal scenario:\nA SaaS platform with 10,000 customer organisations puts tenants 1 to 1,000 on Shard A, 1,001 to 2,000 on Shard B, and so on. Every request carries a tenant ID that routes it. Reports across all tenants now need to query every shard.\n\nSay this:\n\"Sharding divides a large dataset across multiple databases, and a shard key routes each request, for example tenant ID in a multi-tenant app. It spreads load and storage, but adds complexity in cross-shard queries, transactions, migrations and rebalancing. I'd optimise queries, indexes, caching and read replicas first, and shard only when one database truly can't keep up.\"\n\nMistakes to avoid:\n\n- Sharding too early\n- Picking a shard key that creates hot spots\n- Forgetting cross-shard joins"
+    ],
+    [
+     "Consistent hashing vs round-robin",
+     "Senior",
+     [
+      "in turn",
+      "hash ring",
+      "key affinity",
+      "few keys move",
+      "virtual nodes",
+      "modulo remaps everything"
+     ],
+     "In plain words:\nRound-robin sends requests to servers in turn: A, B, C, A, B, C. Consistent hashing places keys and servers on a circle so the same key always goes to the same server, and adding or removing a server moves only a small share of keys.\n\nJargon explained:\n\n- Hash function: Turns an input into a number; one-way, unlike encryption\n- Hash ring: The imaginary circle used by consistent hashing\n- Key affinity: The same key always handled by the same server\n- Virtual nodes: Each server appears several times on the ring to balance load more evenly\n- Modulo hashing: server = hash(key) % N; changing N remaps almost every key\n\nReal scenario:\nYou cache customers across Redis A, B and C. Adding Redis D with modulo hashing reassigns most keys, causing a flood of cache misses that hammers SQL. With consistent hashing only about a quarter of keys move.\n\nSay this:\n\"Round-robin distributes requests in sequence, which is simple and fine when requests cost about the same. Consistent hashing maps keys and servers onto a ring, so key-to-server assignment stays stable and adding or removing a node moves only a portion of keys. I use round-robin for normal request load balancing, and consistent hashing when key affinity matters, like distributing cache keys across Redis nodes.\"\n\nMistakes to avoid:\n\n- Thinking both solve the same problem\n- Ignoring virtual nodes\n- Confusing hashing with encryption"
+    ],
+    [
+     "Write-through vs write-back cache?",
+     "Quick-fire",
+     [
+      "cache and database together",
+      "cache first database later",
+      "risk of loss"
+     ],
+     "Answer: Write-through writes to cache and database together (safe, slower writes); write-back writes to cache first and saves to the database later (fast, risk of loss)\n\nReal scenario (for this group of questions): In a flash sale, 10 times normal traffic arrives at 12:00. You pre-warm caches and scale out before the sale, serve product pages from cache and CDN, queue checkout requests and process them at a controlled rate, decrement stock atomically in the database to avoid overselling, and turn off recommendations temporarily."
+    ],
+    [
+     "Why cache invalidation is hard?",
+     "Quick-fire",
+     [
+      "Why cache invalidation is hard",
+      "You must remove or update cached data ex"
+     ],
+     "Answer: You must remove or update cached data exactly when the source changes, across many servers, without races; usual tools are TTLs, delete-on-write and events\n\nReal scenario (for this group of questions): In a flash sale, 10 times normal traffic arrives at 12:00. You pre-warm caches and scale out before the sale, serve product pages from cache and CDN, queue checkout requests and process them at a controlled rate, decrement stock atomically in the database to avoid overselling, and turn off recommendations temporarily."
+    ],
+    [
+     "REST vs gRPC vs GraphQL?",
+     "Quick-fire",
+     [
+      "resource URLs",
+      "binary service-to-service",
+      "client asks for fields"
+     ],
+     "Answer: REST is resource URLs over HTTP with JSON (universal); gRPC is fast binary calls for service-to-service; GraphQL lets the client ask for exactly the fields it needs\n\nReal scenario (for this group of questions): In a flash sale, 10 times normal traffic arrives at 12:00. You pre-warm caches and scale out before the sale, serve product pages from cache and CDN, queue checkout requests and process them at a controlled rate, decrement stock atomically in the database to avoid overselling, and turn off recommendations temporarily."
+    ],
+    [
+     "Offset vs cursor pagination?",
+     "Quick-fire",
+     [
+      "skip rows",
+      "slow deep in big tables",
+      "after last ID",
+      "stable for feeds"
+     ],
+     "Answer: Offset (page 5 = skip 80) is simple but slow deep in big tables and can skip rows when data changes; cursor (\"after ID 1234\") is fast and stable for feeds and infinite scroll\n\nReal scenario (for this group of questions): In a flash sale, 10 times normal traffic arrives at 12:00. You pre-warm caches and scale out before the sale, serve product pages from cache and CDN, queue checkout requests and process them at a controlled rate, decrement stock atomically in the database to avoid overselling, and turn off recommendations temporarily."
+    ],
+    [
+     "Message queue vs pub-sub?",
+     "Quick-fire",
+     [
+      "one consumer",
+      "copy to every subscriber"
+     ],
+     "Answer: A queue gives each message to one consumer; pub-sub gives a copy to every subscriber\n\nReal scenario (for this group of questions): In a flash sale, 10 times normal traffic arrives at 12:00. You pre-warm caches and scale out before the sale, serve product pages from cache and CDN, queue checkout requests and process them at a controlled rate, decrement stock atomically in the database to avoid overselling, and turn off recommendations temporarily."
+    ],
+    [
+     "At-most-once / at-least-once / exactly-once?",
+     "Quick-fire",
+     [
+      "At-most-once",
+      "at-least-once",
+      "exactly-once",
+      "Might lose messages"
+     ],
+     "Answer: Might lose messages; might duplicate them (so consumers must be idempotent); exactly-once is very hard and usually means at-least-once plus deduplication\n\nReal scenario (for this group of questions): In a flash sale, 10 times normal traffic arrives at 12:00. You pre-warm caches and scale out before the sale, serve product pages from cache and CDN, queue checkout requests and process them at a controlled rate, decrement stock atomically in the database to avoid overselling, and turn off recommendations temporarily."
+    ],
+    [
+     "Kafka vs RabbitMQ?",
+     "Quick-fire",
+     [
+      "Kafka",
+      "RabbitMQ",
+      "Kafka is a durable, replayable event log"
+     ],
+     "Answer: Kafka is a durable, replayable event log for high-volume streams; RabbitMQ is a flexible message broker for task queues and routing\n\nReal scenario (for this group of questions): In a flash sale, 10 times normal traffic arrives at 12:00. You pre-warm caches and scale out before the sale, serve product pages from cache and CDN, queue checkout requests and process them at a controlled rate, decrement stock atomically in the database to avoid overselling, and turn off recommendations temporarily."
+    ],
+    [
+     "Modular monolith?",
+     "Quick-fire",
+     [
+      "Modular monolith",
+      "One deployable app split into well-separ"
+     ],
+     "Answer: One deployable app split into well-separated modules; a good middle step before microservices\n\nReal scenario (for this group of questions): In a flash sale, 10 times normal traffic arrives at 12:00. You pre-warm caches and scale out before the sale, serve product pages from cache and CDN, queue checkout requests and process them at a controlled rate, decrement stock atomically in the database to avoid overselling, and turn off recommendations temporarily."
+    ],
+    [
+     "Vertical slice architecture?",
+     "Quick-fire",
+     [
+      "Vertical slice architecture",
+      "Organise code by feature (CreateClaim fo"
+     ],
+     "Answer: Organise code by feature (CreateClaim folder with its endpoint, handler, validator) instead of by technical layer\n\nReal scenario (for this group of questions): In a flash sale, 10 times normal traffic arrives at 12:00. You pre-warm caches and scale out before the sale, serve product pages from cache and CDN, queue checkout requests and process them at a controlled rate, decrement stock atomically in the database to avoid overselling, and turn off recommendations temporarily."
+    ],
+    [
+     "Entity vs value object vs aggregate?",
+     "Quick-fire",
+     [
+      "identity",
+      "defined by values",
+      "cluster with one root",
+      "guards rules"
+     ],
+     "Answer: Entity has identity (Order); value object is defined by its values (Money); aggregate is a cluster with one root that guards its rules (Order with its OrderLines)\n\nReal scenario (for this group of questions): In a flash sale, 10 times normal traffic arrives at 12:00. You pre-warm caches and scale out before the sale, serve product pages from cache and CDN, queue checkout requests and process them at a controlled rate, decrement stock atomically in the database to avoid overselling, and turn off recommendations temporarily."
+    ],
+    [
+     "10x flash-sale spike?",
+     "Quick-fire",
+     [
+      "10x flash-sale spike",
+      "Pre-scale, cache product pages, put a qu"
+     ],
+     "Answer: Pre-scale, cache product pages, put a queue in front of order placement, reserve stock atomically, rate limit, and degrade non-essential features\n\nReal scenario (for this group of questions): In a flash sale, 10 times normal traffic arrives at 12:00. You pre-warm caches and scale out before the sale, serve product pages from cache and CDN, queue checkout requests and process them at a controlled rate, decrement stock atomically in the database to avoid overselling, and turn off recommendations temporarily."
+    ],
+    [
+     "Design exercise: a microservices claims system",
+     "Senior",
+     [
+      "Read model",
+      "Azure Monitor"
+     ],
+     "In plain words:\nA common senior question: \"Design an insurance claims system with .NET microservices.\" Here is a strong answer flow that uses everything above.\n\nJargon explained:\n\n- Read model: A query-optimised copy of data, updated from events\n- Azure Monitor: Azure's monitoring and alerting service\n\nReal scenario:\nClient to API Gateway (YARP or Azure API Management), then Customer, Policy, Claims and Payment services, each with its own database. Flow: 1) POST /api/claims goes through the gateway to Claims. 2) Claims validates the policy with Policy Service. 3) Claims applies business rules and saves the claim. 4) In the same transaction it writes ClaimCreated to its outbox. 5) A worker publishes it to Azure Service Bus. 6) Notification sends an acknowledgement, Reporting updates its read model, Audit records it. 7) An authorised user approves; Claims checks the current status. 8) A saga coordinates payment and compensation. 9) Structured logs, metrics and traces (OpenTelemetry to Azure Monitor) watch it all. Stack: ASP.NET Core, C#, REST and gRPC, SQL Server, EF Core and Dapper, Service Bus or RabbitMQ, Redis, Docker, AKS, Azure DevOps.\n\nSay this:\nWalk the interviewer through the flow step by step, naming the pattern at each step and why: \"outbox here so the event can't be lost\", \"saga here because payment spans services\", \"idempotency here because the client may retry\".\n\nMistakes to avoid:\n\n- Drawing boxes without explaining failures\n- Forgetting idempotency and monitoring"
+    ],
+    [
+     "Production scenario: the API takes 8 seconds. How do you investigate?",
+     "Senior",
+     [
+      "Waits",
+      "Representative parameters",
+      "Memory grant"
+     ],
+     "In plain words:\nThis is the most important practical question in the SQL group. Answer it as a calm, ordered checklist.\n\nJargon explained:\n\n- Waits: What a query spent time waiting on (locks, I/O, CPU)\n- Representative parameters: Real-world values, not toy ones, when you reproduce a query\n- Memory grant: Memory SQL Server reserves for sorts and hashes\n\nReal scenario:\n1) Find where the time goes: app code, SQL, blocking, network, connection pool or an external dependency. 2) Capture the exact SQL (ToQueryString for EF Core, or the Dapper query). 3) Run it with representative parameters. 4) Read the actual plan: scans, seeks, key lookups, joins, sorts, estimated vs actual rows, memory grants and spills. 5) Check indexes. 6) Check blocking (session_id, blocking_session_id, wait_type). 7) Check app behaviour: N+1, extra columns, no pagination, sync calls, pool issues, too many round trips. 8) Measure again: duration, CPU, logical reads, waits, API time.\n\nSay this:\n\"I first establish whether the bottleneck is in the application, database, network or a downstream dependency. I capture the actual SQL, reproduce it with representative parameters, and analyse the actual plan, logical reads, CPU, blocking and index use. I also check for N+1 queries, unnecessary data, missing pagination and connection-pool problems. After a change I compare measurements under realistic load to prove it actually helped.\"\n\nMistakes to avoid:\n\n- Assuming it's SQL before measuring\n- Changing several things at once\n- Not re-measuring"
+    ],
+    [
+     "Design an order processing system with React, .NET microservices and Kafka",
+     "Design",
+     [
+      "clarify",
+      "OIDC login",
+      "API gateway",
+      "Orders Payments Inventory Notifications",
+      "outbox and OrderPlaced",
+      "saga compensation",
+      "idempotent consumers",
+      "observability"
+     ],
+     "- Clarify: how many orders, which steps (payment, stock, notifications), consistency needs.\n- Front end: React app, login via OIDC, calls an API gateway.\n- Services: Orders, Payments, Inventory, Notifications, each an ASP.NET Core API with its own database.\n- Flow: Orders saves the order (status Pending) plus an outbox row, publishes OrderPlaced to Kafka keyed by OrderId. Payments and Inventory consume and publish their results. Orders updates the status. Notifications emails the customer. Failures trigger compensation (saga).\n- Reliability: idempotent consumers, retries, dead letter topic, circuit breakers on sync calls.\n- Ops: Docker images, Kubernetes with autoscaling, CI/CD, OpenTelemetry tracing, dashboards and alerts.\n- UI: show \"processing\" and update via polling or SignalR.\nDraw the map at the top of this page while you talk."
+    ],
+    [
+     "The app must handle 10 times more traffic next month. What do you do?",
+     "Scenario",
+     [
+      "load test first",
+      "horizontal scaling",
+      "Redis caching",
+      "indexes and read replicas",
+      "async via Kafka",
+      "CDN",
+      "rate limits"
+     ],
+     "Load test first to find the bottleneck. Then: horizontal scaling (more pods, HPA), caching hot reads in Redis, database indexes and read replicas, async processing through Kafka for heavy work, CDN for the React static files, rate limits to protect the system, and auto-scaling with monitoring and alerts."
+    ],
+    [
+     "You disagree with a tech decision in a client project. What do you do?",
+     "Story",
+     [
+      "raise early",
+      "data or spike",
+      "options with trade-offs",
+      "commit if overruled",
+      "document the risk"
+     ],
+     "Raise it early, with data (a quick spike, benchmark or risk list), in the right forum. Offer options with trade-offs. If the team or client decides otherwise, commit to it and document the risk. Respectful and evidence-based."
+    ],
+    [
+     "Requirements are unclear and the deadline is close",
+     "Story",
+     [
+      "focused",
+      "questions",
+      "early",
+      "write"
+     ],
+     "Ask focused questions early, write down assumptions and get them confirmed, deliver the most important slice first, show progress often (a demo beats a document), and flag risks to the lead the moment you see them."
+    ],
+    [
+     "Design a payment processing system",
+     "Design",
+     [
+      "idempotency key",
+      "unique constraint",
+      "state machine",
+      "verify webhook signature",
+      "outbox",
+      "reconciliation",
+      "append-only ledger",
+      "PCI tokens"
+     ],
+     "Key needs: never charge twice, never lose a payment, full audit. Design: Payments API takes an idempotency key; stores a payment record (Pending) with a unique constraint; calls the gateway (Razorpay, Stripe) with the same key; handles the gateway's webhook to confirm (verify signature); state machine Pending, Authorised, Captured, Failed, Refunded; outbox events PaymentCompleted; retries with backoff only on safe errors; daily reconciliation job comparing records with the gateway's report; ledger entries never updated, only appended. PCI rules: never store card numbers; use the gateway's tokens."
+    ],
+    [
+     "Design a notification service",
+     "Design",
+     [
+      "subscribe to events",
+      "user preferences and templates",
+      "separate channel queues",
+      "retries and DLQ",
+      "deduplication",
+      "rate limits"
+     ],
+     "Other services publish events (ClaimApproved); the Notification service subscribes, looks up user preferences and templates, and sends email (SendGrid, Azure Communication Services), SMS or push. Channels in separate queues so slow SMS doesn't delay email. Retries with backoff, DLQ, deduplication by event id, rate limits per user, delivery status stored, scheduled messages for reminders, templates with localisation."
+    ],
+    [
+     "Design a scalable REST API",
+     "Design",
+     [
+      "stateless instances",
+      "load balancer and autoscaling",
+      "async I/O",
+      "caching",
+      "pagination",
+      "202 Accepted for heavy work",
+      "observability"
+     ],
+     "Stateless instances behind a load balancer, autoscaling; async I/O everywhere; caching (Redis, output caching, CDN for static); pagination and filtering; efficient queries and indexes, read replicas; rate limiting; heavy work offloaded to queues with 202 Accepted and status polling; versioning; health checks; observability; resilience on downstream calls."
+    ],
+    [
+     "Handle concurrent database updates",
+     "Scenario",
+     [
+      "optimistic concurrency",
+      "atomic SQL",
+      "pessimistic locking",
+      "UPDLOCK"
+     ],
+     "Two users or processes updating the same row. Options: optimistic concurrency (RowVersion; on conflict return 409 and ask to reload) for normal user edits; atomic SQL (UPDATE Stock SET Qty = Qty - 1 WHERE Id = @id AND Qty > 0) for counters; pessimistic locking (UPDLOCK) for short critical sections; unique constraints to stop duplicates; serialise per key through a single Kafka partition or Service Bus session."
+    ],
+    [
+     "Handle service failures, design for high availability and fault tolerance",
+     "Scenario",
+     [
+      "Fault tolerance",
+      "high availability"
+     ],
+     "Assume everything fails. Multiple replicas across availability zones; health probes and auto restart; timeouts, retries with backoff, circuit breakers, fallbacks; bulkheads; async messaging so a down service catches up later; DLQs; graceful degradation (show cached data); zone-redundant databases with failover; multi-region with Front Door for critical systems; chaos testing; monitoring and alerts with runbooks. Fault tolerance = keeps working through a failure; high availability = high uptime (e.g. 99.95%)."
+    ],
+    [
+     "Identify and resolve production bottlenecks (including the database)",
+     "Scenario",
+     [
+      "database",
+      "Measure",
+      "guess.",
+      "Application"
+     ],
+     "Measure, don't guess. Use Application Insights to find the slowest operations and dependencies. If it's the database: Query Store for top resource consumers, execution plans, missing indexes (DMVs), blocking and deadlocks, DTU or CPU limits, then fix queries and indexes, add caching, read replicas for reports, archive old data, partition large tables, scale up the tier as a stopgap. If it's the app: thread pool starvation, memory and GC, chatty service calls, missing caching. Re-measure after each change."
+    ],
+    [
+     "How do you implement caching?",
+     "Core",
+     [
+      "browser and CDN",
+      "output caching",
+      "IMemoryCache",
+      "Redis",
+      "HybridCache",
+      "cache-aside",
+      "expiry and invalidation"
+     ],
+     "Levels: browser and CDN (static files), output caching in ASP.NET Core (whole responses), in-memory (IMemoryCache, per instance), distributed (Redis, shared across instances). .NET 9 added HybridCache combining both with stampede protection. Pattern: cache-aside (check cache, else load from DB and store). Choose expiry (absolute or sliding), invalidate on update (or publish an event), never cache per-user secrets in shared keys. Cache data that's read often and changes rarely."
+    ],
+    [
+     "How do you scale microservices independently?",
+     "Core",
+     [
+      "own deployment",
+      "own HPA",
+      "stateless",
+      "database per service",
+      "async messaging",
+      "KEDA"
+     ],
+     "Each service is its own deployment with its own HPA settings and resource requests, so the busy Claims API can run 10 pods while Reports runs 2. Requires stateless services, a database per service (so scaling one doesn't overload a shared DB), async messaging to absorb spikes, and KEDA to scale consumers by queue length or Kafka lag."
+    ]
+   ]
+  },
+  {
+   "name": "Live coding",
+   "description": "Small problems: talk through the idea, code the simple version, mention edge cases.",
+   "questions": [
+    [
+     "Reverse a string and check for a palindrome (no built-ins)",
+     "C#",
+     [
+      "static",
+      "bool",
+      "IsPalindrome",
+      "string"
+     ],
+     "```\nstatic bool IsPalindrome(string s)\n{\nint i = 0, j = s.Length - 1;\nwhile (i Mention: two pointers, O(n) time, O(1) space; ask whether to ignore spaces and case."
+    ],
+    [
+     "Find duplicates / character counts in an array or string",
+     "C#",
+     [
+      "counts",
+      "Dictionary",
+      "foreach",
+      "programming"
+     ],
+     "```\nvar counts = new Dictionary();\nforeach (var c in \"programming\")\ncounts[c] = counts.TryGetValue(c, out var n) ? n + 1 : 1;\n\nvar dups = numbers.GroupBy(x => x)\n.Where(g => g.Count() > 1)\n.Select(g => g.Key);\n```\nDictionary approach is O(n). Show the LINQ version too."
+    ],
+    [
+     "LINQ: second highest salary, top earner per department",
+     "C#",
+     [
+      "second",
+      "employees.Select",
+      "e.Salary",
+      "Distinct"
+     ],
+     "```\nvar second = employees.Select(e => e.Salary).Distinct()\n.OrderByDescending(s => s).Skip(1).FirstOrDefault();\n\nvar topPerDept = employees.GroupBy(e => e.DeptId)\n.Select(g => g.OrderByDescending(e => e.Salary).First());\n```"
+    ],
+    [
+     "Two-sum: find two numbers that add to a target",
+     "C#",
+     [
+      "static",
+      "TwoSum",
+      "nums",
+      "target"
+     ],
+     "```\nstatic (int, int)? TwoSum(int[] nums, int target)\n{\nvar seen = new Dictionary();\nfor (int i = 0; i Start by saying the brute force is O(n²), then improve to O(n) with a dictionary."
+    ],
+    [
+     "React: fetch a list with loading, error and a search filter",
+     "React",
+     [
+      "useState",
+      "useEffect",
+      "AbortController",
+      "loading and error states",
+      "filter",
+      "key on list items"
+     ],
+     "```\nfunction Orders() {\nconst [orders, setOrders] = useState([]);\nconst [q, setQ] = useState(\"\");\nconst [status, setStatus] = useState(\"loading\");\n\nuseEffect(() => {\nconst ctrl = new AbortController();\nfetch(\"/api/orders\", { signal: ctrl.signal })\n.then(r => { if (!r.ok) throw new Error(); return r.json(); })\n.then(data => { setOrders(data); setStatus(\"ok\"); })\n.catch(e => { if (e.name !== \"AbortError\") setStatus(\"error\"); });\nreturn () => ctrl.abort();\n}, []);\n\nif (status === \"loading\") return Loading...\n;\nif (status === \"error\") return Could not load orders.\n;\nconst shown = orders.filter(o => o.customer.toLowerCase().includes(q.toLowerCase()));\nreturn (<>\nsetQ(e.target.value)} placeholder=\"Search\" />\n{shown.map(o => {o.customer}: {o.total})}\n\n);\n}\n```"
+    ],
+    [
+     "Build a minimal API endpoint with EF Core",
+     "C#",
+     [
+      "MapGet",
+      "AsNoTracking",
+      "Results.Ok or NotFound",
+      "MapPost",
+      "SaveChangesAsync",
+      "Results.Created"
+     ],
+     "```\napp.MapGet(\"/api/orders/{id:int}\", async (int id, AppDb db) =>\nawait db.Orders.AsNoTracking().FirstOrDefaultAsync(o => o.Id == id)\nis { } order ? Results.Ok(order) : Results.NotFound());\n\napp.MapPost(\"/api/orders\", async (CreateOrder dto, AppDb db) =>\n{\nvar order = new Order { Customer = dto.Customer, Total = dto.Total };\ndb.Orders.Add(order);\nawait db.SaveChangesAsync();\nreturn Results.Created($\"/api/orders/{order.Id}\", order);\n});\n```"
+    ],
+    [
+     "SQL: department-wise highest salary and employee count",
+     "SQL",
+     [
+      "JOIN Departments",
+      "MAX",
+      "COUNT",
+      "GROUP BY",
+      "HAVING",
+      "ORDER BY"
+     ],
+     "```\nSELECT d.Name, MAX(e.Salary) AS TopSalary, COUNT(*) AS Staff\nFROM Employees e\nJOIN Departments d ON d.Id = e.DeptId\nGROUP BY d.Name\nHAVING COUNT(*) > 2\nORDER BY TopSalary DESC;\n```"
+    ],
+    [
+     "Fibonacci series and factorial",
+     "C#",
+     [
+      "long",
+      "BigInteger"
+     ],
+     "```\nstatic IEnumerable Fibonacci(int n)\n{\nlong a = 0, b = 1;\nfor (int i = 0; i Mention: the loop is O(n); naive recursive Fibonacci is O(2^n), very slow. Factorial overflows long after 20, so use BigInteger for larger."
+    ],
+    [
+     "Find the missing number in 1..n",
+     "C#",
+     [
+      "sum formula n(n+1)/2",
+      "subtract actual sum",
+      "Except for several",
+      "O(1) space"
+     ],
+     "```\nstatic int Missing(int[] nums, int n)\n{\nlong expected = (long)n * (n + 1) / 2; // sum of 1..n\nreturn (int)(expected - nums.Sum());\n}\n// For several missing numbers:\nvar missing = Enumerable.Range(1, n).Except(nums);\n```\nO(n) time, O(1) space for the sum trick."
+    ],
+    [
+     "Remove duplicates, max and min, sort an array",
+     "C#",
+     [
+      "unique",
+      "nums.Distinct",
+      "ToList",
+      "LINQ"
+     ],
+     "```\nvar unique = nums.Distinct().ToList(); // LINQ\nvar unique2 = new HashSet(nums); // HashSet\n\nint max = int.MinValue, min = int.MaxValue; // without LINQ\nforeach (var x in nums) { if (x > max) max = x; if (x a[j + 1]) (a[j], a[j + 1]) = (a[j + 1], a[j]);\n```"
+    ],
+    [
+     "Time and space complexity: O(1), O(log n), O(n), O(n²)",
+     "Core",
+     [
+      "Big O",
+      "Time complexity",
+      "space complexity",
+      "Dictionary-based optimisation"
+     ],
+     "Big O describes how work grows as input grows. Time complexity = steps; space complexity = extra memory.\n\nBig O | Meaning | Example\nO(1) | constant, same for any size | Dictionary lookup, array index\nO(log n) | halves each step | binary search in sorted array\nO(n) | one pass | loop through a list\nO(n log n) | efficient sorting | Array.Sort\nO(n²) | loop inside a loop | compare every pair\nDictionary-based optimisation: trade a little memory for speed. Replace the inner loop with a Dictionary or HashSet lookup and O(n²) becomes O(n) (Two Sum, duplicates)."
+    ],
+    [
+     "Edge cases to always mention",
+     "Core",
+     [
+      "Null",
+      "input",
+      "empty",
+      "string"
+     ],
+     "Null input, empty string or array, one element, duplicates, negative numbers, zero, very large values (overflow), unsorted input, case and spaces in strings, Unicode. Say them before coding, and add them as test cases. Interviewers notice."
+    ]
+   ]
+  },
+  {
+   "name": "HR and behaviour",
+   "description": "Behavioural and HR round questions. Use STAR and keep it under two minutes.",
+   "questions": [
+    [
+     "Why are you looking for a change?",
+     "HR",
+     [
+      "positive",
+      "forward-looking",
+      "larger enterprise projects",
+      "AI-first way of working",
+      "never criticise employer"
+     ],
+     "Stay positive and forward-looking: \"I've learned a lot, and I'm looking for larger enterprise projects with microservices, event-driven systems and a stronger AI-first way of working.\" Never criticise your current employer."
+    ],
+    [
+     "Why do you want to join this company?",
+     "HR",
+     [
+      "enterprise AI",
+      "big clients",
+      ".NET and React",
+      "AI-assisted development",
+      "client exposure"
+     ],
+     "\"You position yourselves as an enterprise AI company working with big clients across industries. This role combines my .NET and React experience with AI-assisted development, which is exactly where I want to grow. Client exposure across industries also appeals to me.\"\nAdapt it for each company: one real fact about them, then one clear link to your skills and where you want to grow."
+    ],
+    [
+     "Tell me about your current project's architecture",
+     "Core",
+     [
+      "users and front end",
+      "API layer",
+      "services and database",
+      "messaging",
+      "hosting and pipeline",
+      "your part",
+      "one decision and why"
+     ],
+     "Practise drawing it: users, front end, API layer, services, database, messaging, hosting, pipeline. Say your part clearly (\"I owned the order APIs and the React dashboard\"). Mention one decision and why it was made, and one thing you'd improve."
+    ],
+    [
+     "What's the hardest bug you've fixed?",
+     "Story",
+     [
+      "symptom",
+      "why it was hard",
+      "how you narrowed it down",
+      "root cause",
+      "fix",
+      "test or alert added"
+     ],
+     "STAR: the symptom, why it was hard (intermittent, only in production), how you narrowed it down (logs, traces, reproducing it), the root cause, the fix, and what you added so it can't come back (a test, an alert)."
+    ],
+    [
+     "What is your weakness?",
+     "HR",
+     [
+      "real but manageable",
+      "what you're doing about it",
+      "time-box"
+     ],
+     "A real but manageable one with what you're doing about it. For example: \"I used to go deep into code before asking for help. Now I time-box: if I'm stuck for an hour, I ask a colleague or use AI to get a second view.\""
+    ],
+    [
+     "Notice period, current and expected CTC, location?",
+     "HR",
+     [
+      "Know",
+      "exact",
+      "notice",
+      "period"
+     ],
+     "Know your exact notice period and whether it can be bought out. For pay, give a researched range rather than one number, and say you're flexible for the right role. Confirm you're fine with Bangalore or Pune and the work model (office days)."
+    ],
+    [
+     "How do you handle working with clients in the US?",
+     "HR",
+     [
+      "overlap hours",
+      "daily written updates",
+      "tickets current",
+      "raise risks early",
+      "confirm in writing"
+     ],
+     "\"Overlap a few hours, write clear daily updates, keep tickets current, raise risks early, and confirm requirements in writing after calls.\" Mention any experience you have."
+    ],
+    [
+     "Where do you see yourself in a few years?",
+     "HR",
+     [
+      "senior engineer or tech lead",
+      "designing services",
+      "mentoring",
+      "AI adoption"
+     ],
+     "\"Growing into a senior engineer or tech lead role on enterprise systems: designing services, mentoring others, and helping teams adopt AI tools well.\""
+    ],
+    [
+     "Explain your career break",
+     "HR",
+     [
+      "brief and honest",
+      "reason in one line",
+      "stayed current",
+      "something you built",
+      "ready to commit"
+     ],
+     "Be brief, honest and positive; don't over-explain or apologise. Shape: reason (one line: family, health, relocation, study), what you did to stay current (courses, certifications, personal projects, building apps with AI tools), readiness (\"I'm fully ready and excited to get back to client work\").\nExample: \"I took a break for family reasons. During that time I kept my skills current: I built a .NET 10 and React project using Claude Code and Copilot, and studied Azure and microservices. I'm now ready to commit fully.\"\nOnly say what's true for you, and have one concrete thing you built or learned to point to."
+    ],
+    [
+     "What are your strengths?",
+     "HR",
+     [
+      "two or three linked to the job",
+      "proof for each",
+      "debugging",
+      "learn fast",
+      "communicate clearly"
+     ],
+     "Pick two or three linked to this job, each with proof: \"I'm strong at debugging production issues (example). I learn new tools fast, which is why I adopted AI coding tools early (example). And I communicate clearly with clients and QA.\""
+    ],
+    [
+     "How do you handle disagreements?",
+     "HR",
+     [
+      "listen first",
+      "share data",
+      "agree on criteria",
+      "lead decides",
+      "commit fully"
+     ],
+     "\"I listen first to understand their reasoning, then share mine with data: a quick prototype, benchmark or risk list. We try to agree on criteria. If we still differ, the tech lead or architect decides and I fully commit. It's about the best outcome, not being right.\""
+    ],
+    [
+     "How do you work with offshore and onshore teams?",
+     "HR",
+     [
+      "overlap hours",
+      "end-of-day updates",
+      "Jira and documentation",
+      "confirm in writing",
+      "raise blockers before day ends"
+     ],
+     "Onshore = the client or team in the client's country (often US); offshore = the team in India. \"I use the overlap hours for calls and decisions, write clear end-of-day updates so onshore wakes up to progress, keep Jira and documentation current, confirm requirements in writing, and raise blockers before my day ends so they don't cost a full day.\""
+    ],
+    [
+     "How do you handle tight deadlines and production pressure?",
+     "HR",
+     [
+      "break the work down",
+      "must-haves first",
+      "communicate risks early",
+      "don't skip testing",
+      "mitigate first",
+      "RCA after"
+     ],
+     "Deadlines: break the work down, deliver the must-haves first, communicate risks early with options (cut scope or move date), and don't skip testing for critical parts. Production pressure: stay calm, follow the process (assess impact, communicate status, mitigate first with rollback, then root cause), keep stakeholders updated at regular intervals, and write the RCA after."
+    ],
+    [
+     "Have you mentored junior developers?",
+     "HR",
+     [
+      "concrete example",
+      "onboarding",
+      "code reviews",
+      "pairing",
+      "result"
+     ],
+     "Give a concrete example: who, what you did (onboarding, code reviews with explanations, pairing, small talks), and the result. If formal mentoring is limited, mention reviewing PRs and helping new joiners, and say you'd like to do more."
+    ],
+    [
+     "Why should we hire you?",
+     "HR",
+     [
+      ".NET and React with microservices",
+      "hands-on AI-assisted development",
+      "review and testing discipline",
+      "client communication"
+     ],
+     "Match yourself to their three needs in 30 seconds: \"You need someone strong in .NET and React with microservices experience: that's my day-to-day. You want hands-on AI-assisted development: I already use Claude and Copilot daily, with a disciplined review and testing approach. And you serve enterprise clients: I communicate clearly and handle production responsibly.\""
+    ]
+   ]
+  }
+ ]
+}

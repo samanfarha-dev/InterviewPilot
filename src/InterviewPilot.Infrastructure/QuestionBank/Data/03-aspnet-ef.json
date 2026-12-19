@@ -1,0 +1,943 @@
+{
+ "topics": [
+  {
+   "name": "ASP.NET Core and REST APIs",
+   "description": "Middleware, DI, security, REST design and API performance.",
+   "questions": [
+    [
+     "Why does middleware order matter?",
+     "Senior",
+     [
+      "ordered pipeline",
+      "authentication before authorization",
+      "HttpContext.User",
+      "exception handler early",
+      "short-circuit"
+     ],
+     "In plain words:\nMiddleware are steps every HTTP request passes through in order, like airport security checkpoints. Each step can look at the request, pass it on, or stop it, and can also change the response on the way back out.\n\nJargon explained:\n\n- Middleware: One step in the request pipeline, such as logging, authentication or CORS\n- Request pipeline: The ordered chain of middleware a request travels through\n- HttpContext.User: Where ASP.NET Core stores who the current user is\n- Short-circuit: A middleware returns a response itself and doesn't call the next step\n- CORS: Browser rule controlling which websites may call your API\n\nReal scenario:\nAfter a deployment every protected endpoint returns 401 even for valid users. The JWT is fine and roles are right. The cause is UseAuthorization placed before UseAuthentication, so authorization runs before the user is identified. Swapping them fixes it.\n\nSay this:\n\"Middleware forms an ordered pipeline. Each component can inspect or change the request, call the next one, and change the response on the way back. Order matters because later steps depend on earlier ones. UseAuthentication must run before UseAuthorization because authentication fills HttpContext.User, which authorization checks. I register exception handling early so it catches everything downstream, and CORS before authorization where needed. I can explain why each line in Program.cs sits where it does.\"\n\nMistakes to avoid:\n\n- Putting authorization before authentication\n- Registering exception handling after the code whose errors it should catch\n- Forgetting middleware also runs on the way out"
+    ],
+    [
+     "Dependency injection lifetimes and captive dependencies",
+     "Senior",
+     [
+      "DI container",
+      "Transient",
+      "Scoped",
+      "Singleton",
+      "DbContext",
+      "IServiceScopeFactory"
+     ],
+     "In plain words:\nDependency injection means a class is handed the services it needs instead of creating them. The container decides how long each service lives: Transient (new one every time), Scoped (one per request), Singleton (one for the whole app). A captive dependency is when a long-lived service holds onto a shorter-lived one.\n\nJargon explained:\n\n- DI container: The built-in .NET component that creates services and hands them out\n- Transient: A new instance every time it's requested\n- Scoped: One instance per scope, which in a web app usually means per HTTP request\n- Singleton: One instance shared by the whole app for its lifetime\n- DbContext: EF Core's database session; not thread-safe\n- IServiceScopeFactory: Lets a singleton create a short-lived scope to safely get scoped services\n\nReal scenario:\nA singleton ShipmentCache is given AppDbContext in its constructor. The first request creates it, and from then on every request shares that one DbContext. Under load, two requests use it at once and you get random \"a second operation was started on this context\" exceptions and wrong data.\n\nSay this:\n\"ASP.NET Core has three lifetimes. Transient creates a new instance per request for the service, Scoped one per scope (normally per HTTP request), Singleton one for the app's lifetime. A captive dependency is a singleton holding a scoped service such as DbContext, which then gets shared across requests. DbContext isn't thread-safe, so that causes exceptions and bad data. I pick lifetimes carefully, and if a singleton genuinely needs a scoped service I create a scope per operation with IServiceScopeFactory.\"\n\nMistakes to avoid:\n\n- Registering everything as singleton\n- Injecting DbContext into a singleton\n- Assuming a singleton is automatically thread-safe"
+    ],
+    [
+     "How does model binding work?",
+     "Senior",
+     [
+      "route query header body",
+      "input formatter",
+      "deserialization",
+      "validation",
+      "ApiController returns 400",
+      "one FromBody"
+     ],
+     "In plain words:\nModel binding is how ASP.NET Core takes data from the request (URL, query string, headers, form, JSON body) and fills your method parameters or C# objects automatically.\n\nJargon explained:\n\n- [FromRoute] / [FromQuery] / [FromBody] / [FromHeader] / [FromForm]: Attributes telling ASP.NET Core where to read each value from\n- Deserialization: Turning JSON text into a C# object\n- Input formatter: The component that reads the request body and deserializes it\n- Model validation: Checking the filled object against rules like [Required] or [Range]\n- [ApiController]: Attribute that automatically returns 400 Bad Request when validation fails\n\nReal scenario:\nCustomers report the claim API returns 400 and your controller code never runs. You check: is the JSON valid, does \"amount\" arrive as text when the C# property is decimal, is a required field missing, did a validation rule fire? That tells you it's a binding or validation problem, not business logic.\n\nSay this:\n\"Model binding maps request data to action parameters and objects. It reads from route values, query strings, headers, forms and the body. For JSON, the input formatter deserializes the body into the model. Then validation checks the rules, and with [ApiController] an invalid model returns 400 automatically. The body can only be read once, so I use a single request model rather than multiple [FromBody] parameters. I still validate business rules after binding.\"\n\nMistakes to avoid:\n\n- Treating binding and validation as the same thing\n- Using two [FromBody] parameters\n- Trusting data just because it came from your own frontend"
+    ],
+    [
+     "Minimal APIs vs controllers: which should you choose?",
+     "Senior",
+     [
+      "same infrastructure",
+      "less boilerplate",
+      "filters and conventions",
+      "team consistency",
+      "maintainability"
+     ],
+     "In plain words:\nControllers group endpoints into classes with a mature filter pipeline and conventions. Minimal APIs define endpoints directly with less code. Both use the same routing, DI, binding and authorization underneath.\n\nJargon explained:\n\n- Boilerplate: Repetitive setup code that doesn't add business value\n- Filter: Code that runs before or after controller actions, for example logging or validation\n- Feature-based structure: Organising code by business feature (Claims, Payments) rather than by technical layer\n\nReal scenario:\nA new internal service with five endpoints is a good fit for Minimal APIs. A large enterprise app with hundreds of controllers, shared filters and a big team should usually stay on controllers for consistency.\n\nSay this:\n\"Both use the same ASP.NET Core infrastructure. Minimal APIs cut boilerplate and suit lightweight, feature-organised endpoints. Controllers give structure, a mature filter pipeline and conventions large teams know. For a new feature-based service I'd consider Minimal APIs; in a large existing controller-based app I'd keep consistency. I decide on maintainability, team familiarity and complexity, not on what's newest.\"\n\nMistakes to avoid:\n\n- \"Minimal APIs are only for small apps\"\n- \"Controllers are outdated\"\n- Choosing based on tiny benchmark differences"
+    ],
+    [
+     "Middleware short-circuit?",
+     "Quick-fire",
+     [
+      "Middleware short-circuit",
+      "A middleware writes the response and doe"
+     ],
+     "Answer: A middleware writes the response and doesn't call next(), for example returning 429 from a rate limiter or a cached response\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Filters?",
+     "Quick-fire",
+     [
+      "Filters",
+      "Authorization, Resource, Action, Excepti"
+     ],
+     "Answer: Authorization, Resource, Action, Exception and Result filters run around controller actions (MVC only)\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "ControllerBase vs Controller?",
+     "Quick-fire",
+     [
+      "APIs",
+      "adds View support",
+      "MVC pages"
+     ],
+     "Answer: ControllerBase is for APIs; Controller adds View support for MVC pages\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "REST constraints?",
+     "Quick-fire",
+     [
+      "REST constraints",
+      "Client-server, stateless, cacheable, uni"
+     ],
+     "Answer: Client-server, stateless, cacheable, uniform interface, layered system, optional code-on-demand\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "PUT vs PATCH?",
+     "Quick-fire",
+     [
+      "replaces the whole resource",
+      "idempotent",
+      "partial update"
+     ],
+     "Answer: PUT replaces the whole resource (idempotent); PATCH changes part of it\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Richardson Maturity Model?",
+     "Quick-fire",
+     [
+      "Richardson Maturity Model",
+      "Level 0 single endpoint, 1 resources, 2 "
+     ],
+     "Answer: Level 0 single endpoint, 1 resources, 2 proper HTTP verbs and status codes, 3 hypermedia links (HATEOAS)\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "API versioning?",
+     "Quick-fire",
+     [
+      "API versioning",
+      "Change APIs without breaking clients"
+     ],
+     "Answer: Change APIs without breaking clients; via URL (/v2/claims, most visible), query string (?api-version=2) or header (cleanest URLs, less discoverable)\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "DataAnnotations vs FluentValidation?",
+     "Quick-fire",
+     [
+      "attributes on the model",
+      "separate validator classes",
+      "richer testable rules"
+     ],
+     "Answer: Attributes like [Required] on the model versus separate validator classes with richer, testable rules\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Manual mapping vs AutoMapper?",
+     "Quick-fire",
+     [
+      "explicit and fast",
+      "easy to debug",
+      "less code",
+      "hides logic"
+     ],
+     "Answer: Manual is explicit, fast and easy to debug but more typing; AutoMapper saves code but hides logic\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Options pattern?",
+     "Quick-fire",
+     [
+      "Options pattern",
+      "Bind config sections to typed classes"
+     ],
+     "Answer: Bind config sections to typed classes; IOptions is read once (singleton), IOptionsSnapshot is per request (scoped), IOptionsMonitor gives live updates with change notifications\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Secrets?",
+     "Quick-fire",
+     [
+      "Secrets",
+      "Never in appsettings or Git"
+     ],
+     "Answer: Never in appsettings or Git; use User Secrets locally and Azure Key Vault with managed identity in production\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Problem Details (RFC 9457)?",
+     "Quick-fire",
+     [
+      "Problem Details (RFC 9457)",
+      "Standard JSON error body with type, titl"
+     ],
+     "Answer: Standard JSON error body with type, title, status, detail and traceId\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Log levels?",
+     "Quick-fire",
+     [
+      "Log levels",
+      "Trace, Debug, Information, Warning, Erro"
+     ],
+     "Answer: Trace, Debug, Information, Warning, Error, Critical\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Structured logging?",
+     "Quick-fire",
+     [
+      "Structured logging",
+      "Log templates with named values (Serilog"
+     ],
+     "Answer: Log templates with named values (Serilog or ILogger), searchable by field\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Sensitive data in logs?",
+     "Quick-fire",
+     [
+      "Sensitive data in logs",
+      "Never log passwords, tokens or card numb"
+     ],
+     "Answer: Never log passwords, tokens or card numbers; mask or redact them\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Health checks?",
+     "Quick-fire",
+     [
+      "Health checks",
+      "AddHealthChecks with custom IHealthCheck"
+     ],
+     "Answer: AddHealthChecks with custom IHealthCheck classes; separate live and ready endpoints\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Cookie vs JWT bearer auth?",
+     "Quick-fire",
+     [
+      "Cookie",
+      "JWT bearer auth",
+      "Cookies suit same-site browser apps (wat"
+     ],
+     "Answer: Cookies suit same-site browser apps (watch CSRF); JWT bearer suits APIs, SPAs and mobile\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Policy-based authorization?",
+     "Quick-fire",
+     [
+      "Policy-based authorization",
+      "Named policies with requirements, such a"
+     ],
+     "Answer: Named policies with requirements, such as \"CanApproveClaims\", applied with [Authorize(Policy = ...)]; centralised and reusable\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "ASP.NET Core Identity?",
+     "Quick-fire",
+     [
+      "ASP.NET Core Identity",
+      "Built-in user, password, role and 2FA ma"
+     ],
+     "Answer: Built-in user, password, role and 2FA management; can issue tokens for APIs\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "CORS?",
+     "Quick-fire",
+     [
+      "CORS",
+      "Browser rule"
+     ],
+     "Answer: Browser rule; the API must explicitly allow other origins; never AllowAnyOrigin together with credentials\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Storing JWTs?",
+     "Quick-fire",
+     [
+      "Storing JWTs",
+      "Prefer HttpOnly secure cookies or memory"
+     ],
+     "Answer: Prefer HttpOnly secure cookies or memory over localStorage (XSS risk); short-lived access tokens with refresh-token rotation\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "OAuth 2.0 vs OpenID Connect?",
+     "Quick-fire",
+     [
+      "OAuth 2.0",
+      "OpenID Connect",
+      "OAuth 2.0 grants access (authorization)"
+     ],
+     "Answer: OAuth 2.0 grants access (authorization); OIDC adds login and identity (ID token) on top\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "IDistributedCache?",
+     "Quick-fire",
+     [
+      "IDistributedCache",
+      "Abstraction over Redis or SQL distribute"
+     ],
+     "Answer: Abstraction over Redis or SQL distributed caches\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "OutputCache?",
+     "Quick-fire",
+     [
+      "OutputCache",
+      "Caches whole HTTP responses on the serve"
+     ],
+     "Answer: Caches whole HTTP responses on the server\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "HybridCache?",
+     "Quick-fire",
+     [
+      "HybridCache",
+      "In-memory plus distributed cache with bu"
+     ],
+     "Answer: In-memory plus distributed cache with built-in stampede protection (.NET 9+)\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Response compression?",
+     "Quick-fire",
+     [
+      "Response compression",
+      "Gzip or Brotli to shrink responses (care"
+     ],
+     "Answer: Gzip or Brotli to shrink responses (careful with secrets over HTTPS)\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Fixed window vs sliding window vs token bucket?",
+     "Quick-fire",
+     [
+      "Fixed window",
+      "sliding window",
+      "token bucket",
+      "Fixed counts per time block (bursty at e"
+     ],
+     "Answer: Fixed counts per time block (bursty at edges); sliding smooths that; token bucket allows controlled bursts while refilling at a steady rate\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Three pillars of observability?",
+     "Quick-fire",
+     [
+      "Three pillars of observability",
+      "Logs, metrics, traces"
+     ],
+     "Answer: Logs, metrics, traces\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Trace vs span?",
+     "Quick-fire",
+     [
+      "Trace",
+      "span",
+      "A trace is one request's whole journey"
+     ],
+     "Answer: A trace is one request's whole journey; a span is one timed operation inside it\n\nReal scenario (for this group of questions): A common follow-up chain: \"How would you stop one client hammering your API?\" Built-in rate limiting with a token bucket per API key, returning 429 with a Retry-After header, and the limiter short-circuits before the request reaches your controller."
+    ],
+    [
+     "Authentication vs authorization",
+     "Senior",
+     [
+      "who you are",
+      "what you can do",
+      "401 vs 403",
+      "policy-based",
+      "resource-level checks",
+      "IDOR"
+     ],
+     "In plain words:\nAuthentication checks who you are (showing your ID card at the office door). Authorization checks what you're allowed to do (whether your card opens the server room).\n\nJargon explained:\n\n- JWT (JSON Web Token): A signed token carrying user details that an API can verify\n- 401 Unauthorized: You aren't logged in or your token is invalid\n- 403 Forbidden: You're logged in but not allowed to do this\n- Role / claim / policy: Ways to express permissions: a role is a group (Admin), a claim is a fact about the user, a policy is a named rule combining them\n- Resource-level authorization: Checking that this specific record belongs to this user\n- IDOR: Insecure Direct Object Reference: accessing someone else's data by changing an ID\n\nReal scenario:\nA logged-in customer changes /claims/101 to /claims/102 in the URL and sees another customer's claim. They were authenticated, but the API never checked ownership. The fix is a resource-level check that the claim belongs to the caller.\n\nSay this:\n\"Authentication verifies identity; authorization decides what that identity can do. In our insurance API users authenticate with a JWT, and authorization checks whether they can view, update or approve a claim. In ASP.NET Core, authentication middleware establishes the user and authorization middleware evaluates roles, claims and policies; for larger apps I prefer policy-based authorization so permissions are centralised and reusable. Missing or invalid token gives 401, valid token without permission gives 403. I also enforce resource-level checks so nobody can read another customer's data by changing an ID.\"\n\nMistakes to avoid:\n\n- Mixing up 401 and 403\n- Assuming logged in means allowed\n- Checking permissions only in the frontend\n- Hard-coding role checks all over business logic\n- Never checking record ownership"
+    ],
+    [
+     "Decoding a JWT is not validating it",
+     "Senior",
+     [
+      "Header.Payload.Signature",
+      "Claim",
+      "Issuer (iss)",
+      "Audience (aud)",
+      "Expiry (exp)",
+      "Signature"
+     ],
+     "In plain words:\nAnyone can decode a JWT; it's just Base64 text. Validating means checking it's genuine: the signature matches a trusted key, it came from the right issuer, it was meant for your API, and it hasn't expired.\n\nJargon explained:\n\n- Header.Payload.Signature: The three parts of a JWT\n- Claim: A piece of information in the token, such as user ID or role\n- Issuer (iss): Who created the token, your identity provider\n- Audience (aud): Which API the token is meant for\n- Expiry (exp): When the token stops being valid\n- Signature: A cryptographic stamp proving nobody changed the token\n\nReal scenario:\nA colleague decodes the token, reads userId and trusts it. An attacker edits the payload to another user's ID; decoding still \"works\", and the attacker sees that user's data. Proper validation would reject it because the signature no longer matches.\n\nSay this:\n\"A JWT has a header, payload and signature. Decoding the payload only lets us read the claims; it doesn't prove the token is genuine, because anyone can build a modified payload. In ASP.NET Core I configure proper validation of four things: the signature, so it wasn't changed and was signed by a trusted key; the issuer, so it came from our identity provider; the audience, so it was issued for our API; and the lifetime, so it hasn't expired. I prefer short-lived access tokens with secure refresh-token rotation.\"\n\nMistakes to avoid:\n\n- Decoding a token and trusting its claims\n- Validating the signature but ignoring the issuer\n- Accepting tokens meant for another API (no audience check)\n- Disabling lifetime validation\n- Signing keys in source code\n- Long-lived access tokens"
+    ],
+    [
+     "What makes an API RESTful? Which HTTP methods are idempotent?",
+     "Core",
+     [
+      "resources as nouns",
+      "HTTP verbs",
+      "stateless",
+      "GET PUT DELETE idempotent",
+      "POST not idempotent",
+      "idempotency key"
+     ],
+     "Resources as nouns in URLs (/orders/42), HTTP verbs as actions, stateless requests, standard status codes, JSON representations.\n\nVerb | Use | Idempotent?\nGET | read | yes\nPOST | create | no\nPUT | replace | yes\nPATCH | partial update | not necessarily\nDELETE | remove | yes\nIdempotent means calling it twice has the same effect as once. To make POST safe to retry, accept an idempotency key header."
+    ],
+    [
+     "Status codes you use",
+     "Basic",
+     [
+      "Created",
+      "Location",
+      "header",
+      "Content"
+     ],
+     "200 OK, 201 Created (with Location header), 204 No Content, 400 Bad Request (validation), 401 Unauthorized (not logged in), 403 Forbidden (logged in but not allowed), 404 Not Found, 409 Conflict, 422 Unprocessable, 429 Too Many Requests, 500 server error, 503 unavailable.\n401 vs 403 is a favourite: who are you, versus you can't do that."
+    ],
+    [
+     "How do you handle errors globally?",
+     "Core",
+     [
+      "UseExceptionHandler",
+      "IExceptionHandler",
+      "log with correlation id",
+      "ProblemDetails",
+      "no stack traces"
+     ],
+     "One central place instead of try/catch everywhere: UseExceptionHandler with an IExceptionHandler implementation (.NET 8+) or custom middleware. Log the exception with a correlation id, and return a standard ProblemDetails JSON body without leaking stack traces."
+    ],
+    [
+     "Middleware vs filters?",
+     "Deep",
+     [
+      "every request",
+      "knows nothing about MVC",
+      "inside the MVC pipeline",
+      "knows the action and model"
+     ],
+     "Middleware runs for every request, early, and knows nothing about MVC. Filters run inside the MVC/endpoint pipeline and know the controller, action and model, so they're good for action-specific concerns: validation, auditing, caching a particular action. Order of filters: authorization, resource, action, exception, result."
+    ],
+    [
+     "How do you version an API?",
+     "Core",
+     [
+      "URL",
+      "query string",
+      "header",
+      "Asp.Versioning",
+      "don't break contracts"
+     ],
+     "URL (/api/v2/orders), query string, or header. URL is simplest and most visible. Use the Asp.Versioning package. Keep the old version working until clients move, and never break a published contract silently."
+    ],
+    [
+     "How do you improve API performance?",
+     "Deep",
+     [
+      "async all the way",
+      "projection",
+      "AsNoTracking",
+      "pagination",
+      "caching with Redis",
+      "IHttpClientFactory",
+      "measure first"
+     ],
+     "- Async all the way; don't block threads.\n- Efficient queries: projection to DTOs, AsNoTracking() for reads, indexes, pagination.\n- Caching: IMemoryCache, distributed cache with Redis, output caching.\n- Compression, smaller payloads.\n- Use IHttpClientFactory (not new HttpClient() per call, which exhausts sockets).\n- Measure first: Application Insights, OpenTelemetry, profiler."
+    ],
+    [
+     "Configuration and secrets?",
+     "Basic",
+     [
+      "Options pattern",
+      "appsettings.json",
+      "appsettings.{Environment}.json",
+      "IOptions<T>"
+     ],
+     "appsettings.json plus appsettings.{Environment}.json, environment variables (great for containers), and the Options pattern (IOptions<T>) to bind settings to typed classes. Secrets go in User Secrets locally and Azure Key Vault or Kubernetes Secrets in the cloud, never in git."
+    ],
+    [
+     "What is CORS?",
+     "Basic",
+     [
+      "browser blocks other origins",
+      "AddCors policy",
+      "UseCors",
+      "no AllowAnyOrigin with credentials"
+     ],
+     "Browsers block a page from one origin (say app.client.com) calling an API on another origin unless the API says it's allowed. In ASP.NET Core: AddCors with a policy listing the React app's origin, then UseCors. Don't use \"allow any origin\" with credentials."
+    ],
+    [
+     "Logging and observability?",
+     "Core",
+     [
+      "ILogger",
+      "/health"
+     ],
+     "ILogger with structured logging (Serilog is popular), sent to a central place (ELK, Application Insights, Grafana). Add a correlation id so one request can be traced across services. OpenTelemetry for traces and metrics. Health check endpoints (/health) for Kubernetes."
+    ],
+    [
+     "Rate limiting?",
+     "Deep",
+     [
+      "AddRateLimiter",
+      "Built",
+      "since",
+      "fixed"
+     ],
+     "Built in since .NET 7: AddRateLimiter with fixed window, sliding window, token bucket or concurrency limiters, per user or IP. Return 429. Often also done at the API gateway."
+    ],
+    [
+     "ASP.NET Core architecture: how does an app start?",
+     "Core",
+     [
+      "WebApplicationBuilder",
+      "register services",
+      "Build",
+      "middleware",
+      "map endpoints",
+      "Kestrel"
+     ],
+     "Program.cs creates a WebApplicationBuilder (configuration, logging, DI container), you register services, call Build(), add middleware, map endpoints, and Run(). Requests arrive at Kestrel, the built-in cross-platform web server (often behind IIS, Nginx, or an Ingress), then flow through the middleware pipeline to your endpoint. It's modular: you add only what you use."
+    ],
+    [
+     "Service registration: how and what options?",
+     "Core",
+     [
+      "TryAdd",
+      "AddClaimsModule()"
+     ],
+     "```\nbuilder.Services.AddScoped();\nbuilder.Services.AddSingleton();\nbuilder.Services.AddTransient();\nbuilder.Services.AddHttpClient();\nbuilder.Services.AddKeyedScoped(\"upi\"); // .NET 8+\n```\nAlso TryAdd... (register only if not already), and grouping registrations in extension methods (AddClaimsModule())."
+    ],
+    [
+     "Pagination, filtering and sorting in an API?",
+     "Core",
+     [
+      "keyset pagination",
+      "WHERE Id > @lastId"
+     ],
+     "GET /api/claims?status=Open&sortBy=createdAt&desc=true&page=2&pageSize=20. Validate pageSize (max 100), build the IQueryable step by step, and return items plus metadata (total count, page) in the body or headers.\n\n```\nvar q = db.Claims.AsNoTracking();\nif (status is not null) q = q.Where(c => c.Status == status);\nq = desc ? q.OrderByDescending(c => c.CreatedAt) : q.OrderBy(c => c.CreatedAt);\nvar items = await q.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();\n```\nFor huge tables use keyset pagination (WHERE Id > @lastId), which stays fast on deep pages."
+    ],
+    [
+     "What is ProblemDetails?",
+     "Core",
+     [
+      "standard error JSON",
+      "RFC 9457",
+      "type title status detail",
+      "traceId",
+      "AddProblemDetails"
+     ],
+     "A standard JSON format for API errors (RFC 9457): type, title, status, detail, instance, plus extra fields like a traceId or validation errors. Clients handle all errors the same way. Enable with builder.Services.AddProblemDetails()."
+    ],
+    [
+     "What is JWT? How do you generate and validate one?",
+     "Core",
+     [
+      "JSON Web Token",
+      "claims",
+      "header.payload.signature"
+     ],
+     "A JSON Web Token is a signed string in three parts, header.payload.signature, base64-encoded. The payload holds claims (facts about the user: id, email, roles, expiry). The signature proves nobody changed it. It is signed, not encrypted, so don't put secrets in it.\nGenerate (if your API issues tokens; usually Entra ID or another identity provider does it):\n\n```\nvar key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secret));\nvar token = new JwtSecurityToken(\nissuer: \"claims-api\", audience: \"claims-ui\",\nclaims: new[] { new Claim(ClaimTypes.Name, user.Email),\nnew Claim(ClaimTypes.Role, \"Adjuster\") },\nexpires: DateTime.UtcNow.AddMinutes(15),\nsigningCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256));\nvar jwt = new JwtSecurityTokenHandler().WriteToken(token);\n```\nValidate:\n\n```\nbuilder.Services.AddAuthentication().AddJwtBearer(o =>\no.TokenValidationParameters = new() {\nValidateIssuer = true, ValidIssuer = \"claims-api\",\nValidateAudience = true, ValidAudience = \"claims-ui\",\nValidateLifetime = true, IssuerSigningKey = key });\n```"
+    ],
+    [
+     "Claims-based, role-based and policy-based authorization?",
+     "Core",
+     [
+      "Claims-based",
+      "Role-based",
+      "Policy-based",
+      "[Authorize(Roles = \"Adjuster,Admin\")]",
+      "IAuthorizationHandler"
+     ],
+     "- Claims-based: decisions use facts in the token (department, country, age).\n- Role-based: [Authorize(Roles = \"Adjuster,Admin\")]. Simple, but roles multiply.\n- Policy-based: named rules combining claims, roles or custom logic.\n\n```\nbuilder.Services.AddAuthorization(o =>\no.AddPolicy(\"CanApproveLargeClaims\", p =>\np.RequireRole(\"Adjuster\").RequireClaim(\"level\", \"senior\")));\n[Authorize(Policy = \"CanApproveLargeClaims\")]\n```\nFor rules needing data (\"can only edit your own claim\") use a custom IAuthorizationHandler."
+    ],
+    [
+     "Refresh tokens, expiration and revocation?",
+     "Deep",
+     [
+      "refresh token",
+      "Revocation",
+      "rotate"
+     ],
+     "Access tokens are short-lived (5 to 60 minutes) so a stolen one isn't useful for long. A refresh token is long-lived and stored securely; when the access token expires, the app exchanges the refresh token for a new pair without asking the user to log in.\nRevocation: JWTs can't be \"un-issued\", since APIs validate them without asking anyone. Options: keep them short, rotate refresh tokens (each use issues a new one; reuse of an old one means theft, so revoke all), store refresh tokens server-side so they can be deleted, or keep a deny-list of token ids for emergencies. Logout = revoke the refresh token."
+    ],
+    [
+     "OAuth 2.0 and OpenID Connect fundamentals?",
+     "Core",
+     [
+      "OAuth 2.0",
+      "authorization",
+      "Authorization Code with PKCE",
+      "Client Credentials",
+      "OpenID Connect",
+      "authentication"
+     ],
+     "OAuth 2.0 is for authorization: letting an app access an API on a user's behalf with an access token, without sharing the password. Roles: resource owner (user), client (React app), authorization server (Entra ID), resource server (your API).\nFlows: Authorization Code with PKCE for browser and mobile apps (the right one for React), Client Credentials for service-to-service with no user.\nOpenID Connect adds authentication on top: an ID token saying who the user is, plus standard user info. So: OIDC to log in, OAuth access token to call APIs."
+    ],
+    [
+     "How do you secure an API end to end?",
+     "Core",
+     [
+      "HTTPS",
+      "JWT with Entra ID",
+      "policy authorization",
+      "input validation",
+      "parameterised queries",
+      "rate limiting",
+      "Key Vault",
+      "OWASP"
+     ],
+     "HTTPS everywhere; authentication with Entra ID / JWT; policy-based authorization and checking ownership of data; input validation; parameterised queries; rate limiting; CORS locked down; secrets in Key Vault with managed identity; security headers; no sensitive data in logs or errors; dependency scanning; WAF on the gateway; the OWASP API Top 10 as a checklist."
+    ]
+   ]
+  },
+  {
+   "name": "EF Core and Dapper",
+   "description": "How your C# code talks to the database.",
+   "questions": [
+    [
+     "Why can a database query become slow?",
+     "Senior",
+     [
+      "too much data",
+      "too many round trips",
+      "missing index",
+      "tracking overhead",
+      "execution plan",
+      "measure before and after"
+     ],
+     "In plain words:\nEF Core turns your C# LINQ into SQL, sends it to the database and turns the rows back into objects. A query gets slow when it reads too much data, makes too many trips to the database, can't use an index, or tracks objects it doesn't need to.\n\nJargon explained:\n\n- EF Core: Microsoft's ORM, letting you work with database tables as C# objects\n- ORM: Object-Relational Mapper: maps database rows to objects\n- LINQ: C# syntax for filtering, sorting and selecting data\n- Index: Like a book index, it lets SQL Server find rows without reading every page\n- Execution plan: SQL Server's step-by-step plan for running a query\n- Logical reads: How many data pages SQL Server read from memory; a good measure of query cost\n- Pagination: Returning results one page at a time\n\nReal scenario:\nA claims dashboard takes 12 seconds. You find it loads thousands of rows with every column, the filter column has no index, and customer details are fetched one claim at a time. You add pagination, select only the needed columns, add an index after checking the plan, then measure again.\n\nSay this:\n\"First I find where the time goes: application code, database or network. I inspect the generated SQL and execution plan and look for missing indexes, too many columns, N+1 queries, too much data and tracking overhead. Then I apply projection, pagination, AsNoTracking or query fixes, and consider Dapper for hot read paths. I validate every change by comparing response time and logical reads before and after.\"\n\nMistakes to avoid:\n\n- Adding indexes without looking at the plan\n- Claiming improvements you didn't measure\n- Loading the whole table and filtering in C#"
+    ],
+    [
+     "The N+1 query problem",
+     "Senior",
+     [
+      "Navigation property",
+      "Lazy loading",
+      "Eager loading (Include)",
+      "Projection (Select)",
+      "Cartesian explosion",
+      "AsSplitQuery"
+     ],
+     "In plain words:\nYou run 1 query to get a list, then your code triggers 1 more query for each item in it. 40 shipments become 41 database trips.\n\nJargon explained:\n\n- Navigation property: A property linking to related data, such as Shipment.Items\n- Lazy loading: Related data is fetched automatically the moment you touch it (one query per touch)\n- Eager loading (Include): Related data is loaded in the same query up front\n- Projection (Select): Picking only the fields you need into a new object\n- Cartesian explosion: A big JOIN repeats parent data for every child row, making results huge\n- AsSplitQuery: Tells EF Core to load each related collection with a separate query instead of one giant JOIN\n\nReal scenario:\nA shipment dashboard shows 40 shipments and their item counts. It takes 8 seconds because lazy loading fires 40 extra queries. Rewriting as a projection that computes Items.Count() inside SQL brings it down to one query. It worked fine with 10 test rows and was terrible with 5,000 production rows.\n\nSay this:\n\"N+1 is when EF Core runs one query for a list and then another for each item as navigation properties are accessed, like 40 shipments becoming 41 queries. I spot it in EF Core command logs by counting queries. I fix it with Include, or more often a Select projection that returns only what the page needs. If several collection Includes cause a cartesian explosion, I use AsSplitQuery. I don't enable lazy loading on new projects, and I decide based on the generated SQL and measured timings.\"\n\nMistakes to avoid:\n\n- Assuming Include is always the answer\n- Loading whole related objects when you only need a count\n- Enabling lazy loading without understanding the query cost"
+    ],
+    [
+     "AsNoTracking vs projection",
+     "Senior",
+     [
+      "skip change tracker",
+      "full entities read-only",
+      "only needed columns",
+      "DTO",
+      "keep tracking for updates"
+     ],
+     "In plain words:\nAsNoTracking tells EF Core \"I won't change these, don't watch them.\" Projection picks only the columns you need into a DTO, which is also never tracked and makes the SQL itself smaller.\n\nJargon explained:\n\n- Change tracking: EF Core remembers each loaded entity's original values so it can detect edits\n- Change Tracker: The part of DbContext that holds those tracked entities\n- DTO: A small object shaped exactly for the response\n\nReal scenario:\nA claims list needs 4 of the entity's 34 columns for 50,000 rows. The original code loads full tracked entities. Projecting into a ClaimListDto sends only 4 columns over the wire and skips tracking entirely.\n\nSay this:\n\"They solve related but different problems. AsNoTracking skips registering entities in the change tracker, which is right when I need full entities read-only. Projection with Select fetches only the needed columns into a DTO, so it's untracked and the query is smaller. For API responses I prefer projection. If I'm loading an entity to update it, I keep tracking on, because that's exactly what tracking is for.\"\n\nMistakes to avoid:\n\n- Thinking they're the same\n- Using AsNoTracking then expecting SaveChanges to save edits\n- Assuming every C# expression in a projection can be translated to SQL"
+    ],
+    [
+     "How does change tracking work internally?",
+     "Senior",
+     [
+      "snapshot of original values",
+      "entity states",
+      "SaveChanges compares",
+      "ExecuteUpdateAsync",
+      "short-lived DbContext"
+     ],
+     "In plain words:\nWhen EF Core loads an entity, it saves a snapshot of its original values. When you call SaveChanges, it compares current values with the snapshot and writes an UPDATE only for what changed.\n\nJargon explained:\n\n- Snapshot: A stored copy of the original values\n- Entity state: Unchanged, Added, Modified or Deleted\n- DbContext: EF Core's unit of work; it tracks entities and saves changes, and should be short-lived\n- ExecuteUpdateAsync / ExecuteDeleteAsync: Run one set-based UPDATE or DELETE directly in SQL without loading entities\n\nReal scenario:\nYou need to mark 100,000 expired policies inactive. Loading and modifying each one means 100,000 snapshots to compare, which is slow and memory-hungry. ExecuteUpdateAsync runs one UPDATE in the database. Note that it bypasses the tracker, so already-loaded entities in the same context may now be out of date.\n\nSay this:\n\"EF Core's change tracker stores a snapshot of original values for each tracked entity. On SaveChangesAsync it compares current values to the snapshot, sets states like Modified, and generates the right INSERT, UPDATE or DELETE, wrapped in a transaction. It's great for normal business operations, but tracking thousands of entities costs memory and CPU, so for bulk changes I use ExecuteUpdateAsync or ExecuteDeleteAsync. I keep DbContext short-lived.\"\n\nMistakes to avoid:\n\n- Expecting SaveChanges to notice changes to AsNoTracking entities\n- Keeping one DbContext alive for a long time\n- Forgetting ExecuteUpdate bypasses the tracker"
+    ],
+    [
+     "How would you prove an EF Core query is slow?",
+     "Senior",
+     [
+      "measure API vs database time",
+      "ToQueryString",
+      "command logging",
+      "count queries",
+      "actual execution plan",
+      "re-measure"
+     ],
+     "In plain words:\nDon't guess. See the SQL, measure the SQL, then explain the SQL with an execution plan.\n\nJargon explained:\n\n- ToQueryString(): Prints the SQL a LINQ query will produce, without running it\n- Command logging: EF Core logs each SQL command with its duration\n- Interceptor: A hook that runs around every EF Core command, useful for timing or auditing\n- OpenTelemetry: A standard for collecting traces and metrics in production\n- Estimated vs actual rows: If they differ a lot, SQL Server's statistics may be wrong\n\nReal scenario:\nA claims API takes 4 seconds and someone says \"add an index\". You measure: the endpoint takes 4 seconds but SQL only 30 ms in total across 60 queries, so it's an N+1 problem, not an index problem. In another case one query takes 3.5 seconds; its plan shows a scan on an unindexed filter column, so an index is the right fix.\n\nSay this:\n\"I follow a measurement-driven approach. I measure total API time and database time separately. I inspect the SQL with ToQueryString and command logs to find slow queries and too many round trips. If the database is the bottleneck, I read the actual execution plan for scans, index use, joins and estimated vs actual rows. Then I fix it with an index, a rewrite, projection, fewer joins or pagination, and compare time and logical reads before and after.\"\n\nMistakes to avoid:\n\n- Assuming every slow API is SQL\n- Ignoring how many queries run\n- Optimising without re-measuring"
+    ],
+    [
+     "Code First vs Database First?",
+     "Quick-fire",
+     [
+      "C# classes generate the database",
+      "migrations",
+      "scaffold from existing database"
+     ],
+     "Answer: Code First writes C# classes and generates the database with migrations; Database First generates classes from an existing database\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "Navigation vs standard property?",
+     "Quick-fire",
+     [
+      "Navigation",
+      "standard property",
+      "A standard property maps to a column"
+     ],
+     "Answer: A standard property maps to a column; a navigation property points to a related entity\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "One-to-many?",
+     "Quick-fire",
+     [
+      "One-to-many",
+      "A Customer has a List<Claim> and Claim h"
+     ],
+     "Answer: A Customer has a List<Claim> and Claim has CustomerId plus a Customer navigation; configure with HasMany().WithOne()\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "Many-to-many?",
+     "Quick-fire",
+     [
+      "Many-to-many",
+      "Two collection navigations"
+     ],
+     "Answer: Two collection navigations; EF Core creates the join table, or you model it explicitly to add columns\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "Eager / lazy / explicit loading?",
+     "Quick-fire",
+     [
+      "Eager",
+      "lazy",
+      "explicit loading",
+      "Load related data up front with Include,"
+     ],
+     "Answer: Load related data up front with Include, automatically on access, or on demand with Entry().Collection().LoadAsync()\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "IEnumerable vs IQueryable?",
+     "Quick-fire",
+     [
+      "IEnumerable",
+      "IQueryable",
+      "IQueryable builds SQL so filters run in "
+     ],
+     "Answer: IQueryable builds SQL so filters run in the database; IEnumerable runs filters in memory after data is loaded\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "Global query filter?",
+     "Quick-fire",
+     [
+      "Global query filter",
+      "A filter added to every query for an ent"
+     ],
+     "Answer: A filter added to every query for an entity, for example soft delete (IsDeleted = false) or tenant ID\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "Transactions?",
+     "Quick-fire",
+     [
+      "Transactions",
+      "SaveChanges is already one transaction"
+     ],
+     "Answer: SaveChanges is already one transaction; for several saves use BeginTransactionAsync, then Commit or Rollback\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "Shadow property?",
+     "Quick-fire",
+     [
+      "Shadow property",
+      "A column in the database with no C# prop"
+     ],
+     "Answer: A column in the database with no C# property, read through EF.Property<T>(entity, \"Name\")\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "Raw SQL to a DTO?",
+     "Quick-fire",
+     [
+      "Raw SQL to a DTO",
+      "Database.SqlQuery<T>() in EF Core 8+, or"
+     ],
+     "Answer: Database.SqlQuery<T>() in EF Core 8+, or Dapper\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "Parallel queries?",
+     "Quick-fire",
+     [
+      "Parallel queries",
+      "A DbContext is not thread-safe, so use a"
+     ],
+     "Answer: A DbContext is not thread-safe, so use a separate context per parallel query, for example via IDbContextFactory\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "DbContext pooling?",
+     "Quick-fire",
+     [
+      "DbContext pooling",
+      "AddDbContextPool reuses context instance"
+     ],
+     "Answer: AddDbContextPool reuses context instances to cut setup cost in high-traffic apps\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "Compiled queries?",
+     "Quick-fire",
+     [
+      "Compiled queries",
+      "EF.CompileAsyncQuery caches the translat"
+     ],
+     "Answer: EF.CompileAsyncQuery caches the translated query; helps hot queries run very often\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "Optimistic concurrency?",
+     "Quick-fire",
+     [
+      "Optimistic concurrency",
+      "A RowVersion column is checked on update"
+     ],
+     "Answer: A RowVersion column is checked on update; if someone else changed the row, EF throws DbUpdateConcurrencyException and you reload, merge or tell the user\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "Interceptors?",
+     "Quick-fire",
+     [
+      "Interceptors",
+      "Hooks around commands or SaveChanges, us"
+     ],
+     "Answer: Hooks around commands or SaveChanges, used for auditing (CreatedBy, ModifiedAt) or logging slow SQL\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "Batch update/delete?",
+     "Quick-fire",
+     [
+      "Batch update",
+      "delete",
+      "ExecuteUpdateAsync and ExecuteDeleteAsyn"
+     ],
+     "Answer: ExecuteUpdateAsync and ExecuteDeleteAsync\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "Repository vs Unit of Work debate?",
+     "Quick-fire",
+     [
+      "Repository",
+      "Unit of Work debate",
+      "DbContext already is a unit of work and "
+     ],
+     "Answer: DbContext already is a unit of work and DbSet a repository; add your own only if it adds real value, such as hiding complex queries\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "Migrations in production?",
+     "Quick-fire",
+     [
+      "Migrations in production",
+      "Generate an idempotent SQL script and re"
+     ],
+     "Answer: Generate an idempotent SQL script and review it in the pipeline (safest), use a migration bundle, or call Migrate() at startup (simple but risky with many instances)\n\nReal scenario (for this group of questions): An interviewer may fire several of these in a row as a quick round. Short, confident one-liners with a real example from your project score best."
+    ],
+    [
+     "EF Core vs Dapper",
+     "Senior",
+     [
+      "LINQ and change tracking",
+      "migrations",
+      "write SQL yourself",
+      "low overhead",
+      "CRUD vs heavy reads",
+      "parameterise"
+     ],
+     "In plain words:\nEF Core is a full ORM: LINQ, change tracking, relationships, migrations. Dapper is a thin mapper: you write the SQL, it maps the results to objects quickly.\n\nJargon explained:\n\n- ADO.NET: The low-level .NET database API that both build on\n- Micro-ORM: A lightweight mapper like Dapper\n\nReal scenario:\nStandard CRUD on claims and policies with domain rules uses EF Core. A complex finance report with hand-tuned joins and window functions uses Dapper. Both are measured, not assumed.\n\nSay this:\n\"EF Core gives LINQ, change tracking, relationship management and migrations; Dapper gives direct SQL control with very little overhead. I generally use EF Core for transactional CRUD and Dapper for complex or performance-critical reads. I decide by comparing generated SQL, execution plans and measured performance, and with Dapper I always parameterise.\"\n\nMistakes to avoid:\n\n- \"Dapper is always faster\"\n- \"EF Core is always slow\"\n- Never looking at EF Core's SQL"
+    ],
+    [
+     "Connection pooling",
+     "Senior",
+     [
+      "Connection pool",
+      "Pool exhaustion",
+      "Max Pool Size",
+      "DbContext pooling"
+     ],
+     "In plain words:\nOpening a real database connection is expensive, so .NET keeps a pool of open connections and reuses them, like taxis at a stand. \"Closing\" a connection just returns it to the pool.\n\nJargon explained:\n\n- Connection pool: A set of reusable open connections, one pool per unique connection string\n- Pool exhaustion: All connections in use; new requests wait and time out\n- Max Pool Size: The pool's upper limit (default 100)\n- DbContext pooling: A different thing: reusing EF Core context objects\n\nReal scenario:\nUnder load, an API starts throwing \"timeout expired while obtaining a connection from the pool\". The cause: code opens connections early and holds them during slow HTTP calls, so they aren't disposed promptly. Fixing disposal solves it; raising Max Pool Size would only hide it and could overload the database.\n\nSay this:\n\"Connection pooling reuses physical connections instead of creating one per operation. Opening a connection takes one from the pool; disposing returns it. Microsoft.Data.SqlClient pools by default. I open connections late, dispose them promptly with using, never hold them during unrelated work, and monitor pool exhaustion and wait times. It's different from EF Core DbContext pooling, which reuses context objects.\"\n\nMistakes to avoid:\n\n- Not disposing connections\n- Raising pool size without checking database capacity\n- Thinking pooling fixes slow queries"
+    ],
+    [
+     "What is an ORM?",
+     "Basic",
+     [
+      "maps objects to tables",
+      "writes SQL for you",
+      "micro-ORM"
+     ],
+     "An Object-Relational Mapper translates between C# objects and database tables. You work with a Claim class and a list of claims; the ORM writes the SQL (SELECT, INSERT) for you and turns rows back into objects. EF Core is a full ORM; Dapper is a \"micro-ORM\" that only does the mapping part."
+    ],
+    [
+     "EF Core architecture: DbContext and DbSet?",
+     "Core",
+     [
+      "DbContext",
+      "scoped",
+      "DbSet<T>",
+      "provider",
+      "SaveChanges()"
+     ],
+     "DbContext is your session with the database: it holds the connection, tracks loaded objects, and saves changes with SaveChanges(). It's registered as scoped (one per HTTP request) and is not thread-safe. DbSet<T> represents one table; you query it with LINQ.\nUnderneath: LINQ is turned into an expression tree, a database provider (SQL Server, Oracle, PostgreSQL) translates it to SQL, ADO.NET runs it, and results are materialised (turned into objects).\n\n```\npublic class AppDb(DbContextOptions o) : DbContext(o)\n{\npublic DbSet Claims => Set();\n}\nbuilder.Services.AddDbContext(o => o.UseSqlServer(conn));\n```"
+    ],
+    [
+     "What are migrations?",
+     "Core",
+     [
+      "version-controlled schema changes",
+      "migrations add",
+      "database update",
+      "idempotent script"
+     ],
+     "Version-controlled scripts of schema changes. dotnet ef migrations add AddClaimStatus compares your model with the last snapshot and generates Up/Down code. dotnet ef database update applies it. In production, generate an idempotent SQL script (migrations script --idempotent) or a migration bundle and run it in the pipeline, rather than migrating on app start."
+    ],
+    [
+     "Eager vs lazy vs explicit loading? Include and ThenInclude?",
+     "Core",
+     [
+      "Include",
+      "ThenInclude one level deeper",
+      "lazy causes N+1",
+      "explicit Load",
+      "projection",
+      "AsSplitQuery"
+     ],
+     "- Eager: load related data in the same query with Include. db.Claims.Include(c => c.Policy).ThenInclude(p => p.Customer); ThenInclude goes one level deeper.\n- Lazy: related data loads automatically the first time you touch the property (needs proxies). Easy, but causes hidden N+1 queries. Usually avoided in APIs.\n- Explicit: load later on purpose: db.Entry(claim).Collection(c => c.Documents).Load().\nBest for APIs: project straight to a DTO with Select, which loads only needed columns. For big multi-collection includes use AsSplitQuery() to avoid a huge joined result."
+    ],
+    [
+     "Transactions in EF Core?",
+     "Core",
+     [
+      "SaveChanges()",
+      "SaveChanges",
+      "already",
+      "transaction"
+     ],
+     "SaveChanges() is already one transaction for everything it saves. When you need several SaveChanges or raw SQL in one unit:\n\n```\nawait using var tx = await db.Database.BeginTransactionAsync();\n// ... SaveChangesAsync, ExecuteSqlAsync ...\nawait tx.CommitAsync();\n```\nWith retry-on-failure enabled (Azure SQL), wrap it in db.Database.CreateExecutionStrategy().ExecuteAsync(...)."
+    ],
+    [
+     "Optimistic concurrency, RowVersion and DbUpdateConcurrencyException",
+     "Deep",
+     [
+      "lost update",
+      "RowVersion timestamp",
+      "WHERE RowVersion",
+      "zero rows updated",
+      "409 Conflict",
+      "pessimistic locks"
+     ],
+     "Problem: two adjusters open the same claim, both edit, the second save silently overwrites the first (\"lost update\").\nOptimistic concurrency assumes conflicts are rare: don't lock, but detect them. Add a [Timestamp] public byte[] RowVersion property. SQL Server changes it on every update. EF adds WHERE Id = @id AND RowVersion = @original to the UPDATE. If someone else changed the row, zero rows are updated and EF throws DbUpdateConcurrencyException.\nHandle it: return 409 Conflict and ask the user to reload, or merge values, or retry. (Pessimistic concurrency is the opposite: lock the row while editing.)"
+    ],
+    [
+     "What is Dapper and how does it work?",
+     "Core",
+     [
+      "extension methods on IDbConnection",
+      "you write SQL",
+      "maps columns by name",
+      "fast"
+     ],
+     "A lightweight library (made by Stack Overflow) that adds extension methods to IDbConnection. You write the SQL; Dapper runs it and maps columns to properties by name, very fast.\n\n```\nusing var con = new SqlConnection(conn);\nvar claims = await con.QueryAsync(\n\"SELECT Id, Amount, Status FROM Claims WHERE PolicyId = @policyId\",\nnew { policyId });\n```"
+    ],
+    [
+     "Query vs QueryAsync, QueryFirstOrDefault, Execute?",
+     "Core",
+     [
+      "Query<T>",
+      "QueryAsync",
+      "QueryFirstOrDefault<T>",
+      "QuerySingle",
+      "Execute",
+      "ExecuteScalar"
+     ],
+     "- Query<T> returns many rows; QueryAsync is the async version (use in APIs).\n- QueryFirstOrDefault<T>: first row or null/default. QuerySingle throws if not exactly one.\n- Execute: runs INSERT, UPDATE, DELETE or a procedure and returns rows affected; no mapping.\n- ExecuteScalar: one value (like a new id). QueryMultiple: several result sets."
+    ],
+    [
+     "Parameterised queries and multi-mapping in Dapper",
+     "Deep",
+     [
+      "@parameters",
+      "prevents SQL injection",
+      "plan reuse",
+      "map a joined row to several objects",
+      "splitOn"
+     ],
+     "Always pass values as parameters (@policyId with an anonymous object), never string concatenation, which prevents SQL injection and lets SQL Server reuse plans.\nMulti-mapping maps one joined row into several objects:\n\n```\nvar sql = \"SELECT c.*, p.* FROM Claims c JOIN Policies p ON p.Id = c.PolicyId\";\nvar list = await con.QueryAsync(sql,\n(c, p) => { c.Policy = p; return c; }, splitOn: \"Id\");\n```"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+@using InterviewPilot.Application.Models
+
+@* One node of the roadmap tree: a caret to expand, a checkbox (a branch's checkbox ticks all
+   its topics) and progress for branches. *@
+@if (IsVisible)
+{
+    var leaves = Node.Leaves().ToList();
+    var doneCount = leaves.Count(l => Done.Contains(l.Id));
+    var allDone = doneCount == leaves.Count;
+    var isOpen = !Node.IsLeaf && (Expanded.Contains(Node.Id) || Searching);
+
+    <li class="rm-node rm-depth-@Depth @(allDone ? "rm-done" : "")" id="@(Depth == 0 ? $"area-{Node.Id}" : null)">
+        <div class="rm-row">
+            @if (Node.IsLeaf)
+            {
+                <span class="rm-caret-spacer" aria-hidden="true"></span>
+            }
+            else
+            {
+                <button type="button" class="rm-caret" aria-label="@(isOpen ? $"Collapse {Node.Title}" : $"Expand {Node.Title}")"
+                        aria-expanded="@(isOpen ? "true" : "false")" @onclick="() => OnToggleExpand.InvokeAsync(Node.Id)">@(isOpen ? "▾" : "▸")</button>
+            }
+
+            <input class="form-check-input rm-check @(doneCount > 0 && !allDone ? "rm-partial" : "")" type="checkbox" id="rm-@Node.Id.GetHashCode()"
+                   checked="@allDone" aria-label="@($"Mark {Node.Title} as known")"
+                   @onchange="e => OnToggleDone.InvokeAsync((Node, (bool)e.Value!))" />
+
+            @if (Node.IsLeaf)
+            {
+                <label class="rm-title" for="rm-@Node.Id.GetHashCode()">@Node.Title</label>
+            }
+            else
+            {
+                <span class="rm-title" role="button" tabindex="0" @onclick="() => OnToggleExpand.InvokeAsync(Node.Id)">@Node.Title</span>
+                <span class="rm-count">@doneCount/@leaves.Count</span>
+                <span class="rm-bar" aria-hidden="true"><span style="width: @(leaves.Count == 0 ? 0 : 100 * doneCount / leaves.Count)%"></span></span>
+            }
+
+        </div>
+
+        @if (isOpen && !string.IsNullOrWhiteSpace(Node.Note))
+        {
+            <div class="rm-note">💡 @Node.Note</div>
+        }
+
+        @if (isOpen)
+        {
+            <ul class="rm-children">
+                @foreach (var child in Node.Children)
+                {
+                    <RoadmapTreeNode @key="child.Id" Node="child" Depth="Depth + 1" Done="Done" Expanded="Expanded" Filter="@Filter" HideDone="HideDone"
+                                     AncestorMatched="@(AncestorMatched || TitleMatches(Node))"
+                                     OnToggleDone="OnToggleDone" OnToggleExpand="OnToggleExpand" />
+                }
+            </ul>
+        }
+    </li>
+}
+
+@code {
+    [Parameter, EditorRequired] public RoadmapNode Node { get; set; } = default!;
+    [Parameter] public int Depth { get; set; }
+    [Parameter] public IReadOnlySet<string> Done { get; set; } = new HashSet<string>();
+    [Parameter] public IReadOnlySet<string> Expanded { get; set; } = new HashSet<string>();
+    [Parameter] public string Filter { get; set; } = "";
+    [Parameter] public bool HideDone { get; set; }
+
+    /// <summary>True when a parent matched the search, so this whole branch is shown.</summary>
+    [Parameter] public bool AncestorMatched { get; set; }
+
+    [Parameter] public EventCallback<(RoadmapNode Node, bool Done)> OnToggleDone { get; set; }
+    [Parameter] public EventCallback<string> OnToggleExpand { get; set; }
+
+    private bool Searching => !string.IsNullOrWhiteSpace(Filter);
+
+    private bool IsVisible =>
+        (!HideDone || Node.Leaves().Any(l => !Done.Contains(l.Id))) &&
+        (!Searching || AncestorMatched || Matches(Node));
+
+    private bool TitleMatches(RoadmapNode n) => Searching && n.Title.Contains(Filter, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>True if this node or any node below it matches the search.</summary>
+    private bool Matches(RoadmapNode n) => TitleMatches(n) || n.Children.Any(Matches);
+}

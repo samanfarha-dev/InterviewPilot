@@ -1,0 +1,145 @@
+@page "/roadmap"
+@rendermode InteractiveServer
+@using InterviewPilot.Application.Interfaces
+@using InterviewPilot.Application.Models
+@inject ILearningCatalog Catalog
+@inject ILearningProgressStore Progress
+
+<PageTitle>Roadmap</PageTitle>
+
+<div class="rm-page">
+    <header class="rm-hero">
+        <h1>@road.Role</h1>
+        <p class="rm-lede">@road.Summary</p>
+
+        <div class="rm-prog">
+            <span class="rm-big">@Percent(SkillsDone, SkillsTotal)%</span>
+            <div>
+                <div class="rm-pbar"><i style="width: @Percent(SkillsDone, SkillsTotal)%"></i></div>
+                <span class="rm-count">@SkillsDone of @SkillsTotal skills ticked</span>
+            </div>
+        </div>
+
+        @* One tile per area: click to open that area in the tree and jump to it. *@
+        <div class="rm-areas">
+            @foreach (var area in road.Pillars)
+            {
+                var leaves = area.Leaves().ToList();
+                var done = leaves.Count(l => doneIds.Contains(l.Id));
+                <a class="rm-area" href="@($"roadmap#area-{area.Id}")" @onclick="() => OpenArea(area.Id)">
+                    <b>@area.Title</b>
+                    <span class="rm-count">@done/@leaves.Count</span>
+                    <span class="rm-bar w-100"><span style="width: @Percent(done, leaves.Count)%"></span></span>
+                </a>
+            }
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(road.Note))
+        {
+            <p class="rm-small">@road.Note</p>
+        }
+    </header>
+
+    <div class="rm-tools">
+        <input type="search" class="form-control" placeholder="Search: postgres, evals, agents, kafka" @bind="filter" @bind:event="oninput" aria-label="Search the roadmap" />
+        <button class="btn btn-outline-secondary" @onclick="ExpandAll">Expand all</button>
+        <button class="btn btn-outline-secondary" @onclick="() => expanded.Clear()">Collapse all</button>
+        <div class="form-check mb-0">
+            <input class="form-check-input" type="checkbox" id="hide-done" @bind="hideDone" />
+            <label class="form-check-label" for="hide-done">Only what I still need</label>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(filter) || hideDone)
+    {
+        <div class="alert alert-info d-flex flex-wrap align-items-center gap-2 mt-3 mb-0 py-2">
+            <span>
+                Showing @(string.IsNullOrWhiteSpace(filter) ? "" : $"only topics matching \"{filter.Trim()}\"")@(!string.IsNullOrWhiteSpace(filter) && hideDone ? " and " : "")@(hideDone ? "only topics you haven't ticked" : "").
+                Some topics are hidden.
+            </span>
+            <button class="btn btn-sm btn-primary ms-auto" @onclick="ShowEverything">Show everything</button>
+        </div>
+    }
+
+    <section class="rm-section">
+        <h2>Skills required</h2>
+        <p class="rm-sub">Each area opens to its technologies, then topic groups, then single topics. Ticking a branch ticks everything inside it.</p>
+        <ul class="rm-tree">
+            @foreach (var pillar in road.Pillars)
+            {
+                <RoadmapTreeNode @key="pillar.Id" Node="pillar" Depth="0" Done="doneIds" Expanded="expanded" Filter="@filter"
+                                 HideDone="hideDone" OnToggleDone="SetDoneAsync" OnToggleExpand="ToggleExpand" />
+            }
+        </ul>
+    </section>
+
+    <section class="rm-section rm-soft">
+        <h2>Projects to build and pin on GitHub</h2>
+        <p class="rm-sub">
+            Start with the three priority projects; the optional ones add depth. Give each a README with an architecture diagram,
+            tests running in CI, a live demo or short video, and a write-up of the trade-offs you made.
+        </p>
+        <ul class="rm-tree">
+            @foreach (var project in road.Projects)
+            {
+                <RoadmapTreeNode @key="project.Id" Node="project" Depth="0" Done="doneIds" Expanded="expanded" Filter="@filter"
+                                 HideDone="hideDone" OnToggleDone="SetDoneAsync" OnToggleExpand="ToggleExpand" />
+            }
+        </ul>
+    </section>
+</div>
+
+@code {
+    private CareerRoadmap road = new();
+    private IReadOnlySet<string> doneIds = new HashSet<string>();
+    private readonly HashSet<string> expanded = new(StringComparer.Ordinal);
+    private string filter = "";
+    private bool hideDone;
+
+    private int SkillsTotal => road.Pillars.Sum(p => p.Leaves().Count());
+    private int SkillsDone => road.Pillars.Sum(p => p.Leaves().Count(l => doneIds.Contains(l.Id)));
+
+    private static int Percent(int part, int total) => total == 0 ? 0 : 100 * part / total;
+
+    protected override async Task OnInitializedAsync()
+    {
+        road = Catalog.Roadmap;
+        foreach (var pillar in road.Pillars) expanded.Add(pillar.Id);   // show each area's technologies straight away
+        doneIds = await Progress.GetRoadmapDoneAsync();
+    }
+
+    private async Task SetDoneAsync((RoadmapNode Node, bool Done) change)
+    {
+        await Progress.SetRoadmapItemsDoneAsync(change.Node.Leaves().Select(l => l.Id), change.Done);
+        doneIds = await Progress.GetRoadmapDoneAsync();
+    }
+
+    private void ToggleExpand(string id)
+    {
+        if (!expanded.Remove(id)) expanded.Add(id);
+    }
+
+    private void OpenArea(string id)
+    {
+        filter = "";
+        expanded.Add(id);
+    }
+
+    private void ShowEverything()
+    {
+        filter = "";
+        hideDone = false;
+    }
+
+    private void ExpandAll()
+    {
+        foreach (var node in road.Pillars.Concat(road.Projects)) AddBranches(node);
+    }
+
+    private void AddBranches(RoadmapNode node)
+    {
+        if (node.IsLeaf) return;
+        expanded.Add(node.Id);
+        foreach (var c in node.Children) AddBranches(c);
+    }
+}

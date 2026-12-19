@@ -1,0 +1,878 @@
+{
+ "topics": [
+  {
+   "name": "Microservices",
+   "description": "Service design, communication, resilience and data across services.",
+   "questions": [
+    [
+     "What happens when a dependency goes down?",
+     "Senior",
+     [
+      "timeout",
+      "retry with backoff and jitter",
+      "circuit breaker",
+      "fallback",
+      "queue for later",
+      "idempotency",
+      "monitoring"
+     ],
+     "In plain words:\nA dependency is anything your app needs (database, payment service, external API). Reliability means your app keeps working sensibly, or fails gracefully, when one of them breaks.\n\nJargon explained:\n\n- Timeout: The maximum time you'll wait for a response\n- Retry: Trying again after a temporary failure\n- Exponential backoff: Waiting longer between each retry (1s, 2s, 4s)\n- Jitter: Adding randomness to retry waits so clients don't all retry at the same moment\n- Circuit breaker: After repeated failures, stop calling the broken service for a while, like a fuse tripping\n- Fallback: A backup answer, such as cached data, when the main service is down\n- Message queue: A store of messages so work can be processed later, for example Azure Service Bus\n\nReal scenario:\nThe payment service goes down. A good design applies a timeout, retries only temporary errors with backoff, opens the circuit breaker if failures continue, saves the payment request to a queue to process later, uses an idempotency key to avoid double charges, logs it, and alerts support.\n\nSay this:\n\"I design so one failing dependency doesn't take down the whole system. I use timeouts, limited retries with exponential backoff and jitter, and circuit breakers, plus a safe fallback where possible. For payments I add idempotency to avoid duplicates, and if the work can be done later I hand it to a queue like Azure Service Bus. I monitor failure rates, response times, retry counts, circuit state and queue depth.\"\n\nMistakes to avoid:\n\n- Unlimited retries\n- Retrying non-temporary errors like 400 Bad Request\n- No timeout, so threads wait forever"
+    ],
+    [
+     "Retries that made the outage worse",
+     "Senior",
+     [
+      "Retry storm",
+      "Retry amplification",
+      "Half-open",
+      "Retry budget"
+     ],
+     "In plain words:\nWhen a struggling service slows down, every client retrying at once multiplies the traffic and finishes it off. This is called a retry storm.\n\nJargon explained:\n\n- Retry storm: Many clients retrying together and overloading a service that's already struggling\n- Retry amplification: Retries at several layers multiply (3 retries × 3 layers = 27 calls)\n- Half-open: Circuit-breaker state where a few test calls are allowed through to see if the service recovered\n- Retry budget: A cap on what share of traffic may be retries\n\nReal scenario:\nThe payment provider has a 5-minute outage and every failed request is retried 3 times immediately. Traffic to the struggling provider roughly quadruples, so it takes far longer than 5 minutes to recover. Worse, if the provider actually charged a customer but the response was lost, a blind retry charges them again.\n\nSay this:\n\"Retries help with temporary failures, but excessive retries amplify an outage: if a payment provider goes down and every failure is retried three times, we send much more traffic to a service that's already struggling. I combine exponential backoff with jitter, so retries spread out instead of arriving in synchronised waves, with circuit breakers that stop calls to an unhealthy dependency and test it after a cooldown, plus timeouts and an overall request deadline. For payments I add idempotency keys so a retry can't create a duplicate charge.\"\n\nMistakes to avoid:\n\n- Retrying every exception (an invalid request won't become valid)\n- Retrying immediately with no delay\n- Retrying forever\n- No timeouts\n- Payments retried without idempotency\n- The same retry policy for every dependency\n- Retrying at every layer"
+    ],
+    [
+     "Monolith vs microservices",
+     "Senior",
+     [
+      "single deployable unit",
+      "business capabilities",
+      "independent scaling",
+      "distributed-system problems",
+      "modular monolith"
+     ],
+     "In plain words:\nA monolith is one application deployed as a single unit. Microservices split the app into small services around business capabilities (Customer, Policy, Claims, Payment), each deployed and scaled on its own.\n\nJargon explained:\n\n- Deployment: Releasing an app or service into an environment\n- Business capability: A self-contained business function, such as Claims or Payments\n- Modular monolith: One deployable app with strongly separated internal modules\n- Service boundary: Where one service's responsibility ends and another's begins\n\nReal scenario:\nClaims gets 10 times the traffic of Customer. In a monolith you'd scale the whole app. With microservices you run, say, 10 Claims instances but only 2 Customer instances. The price is network failures, service discovery, data consistency and monitoring across many services.\n\nSay this:\n\"A monolith packages everything into one deployable unit; microservices split it into independently deployable services around business capabilities, like Customer, Policy, Claims and Payment. Microservices give independent scaling and deployment but add distributed-system problems: network failures, discovery, data consistency, monitoring. I choose based on business boundaries, scaling and deployment needs, team structure and operational maturity. If those needs aren't there, a modular monolith is often better.\"\n\nMistakes to avoid:\n\n- Assuming microservices are always better\n- Making every table its own service\n- Services that call each other constantly (a \"distributed monolith\")\n- Sharing one database with no ownership"
+    ],
+    [
+     "Service-to-service communication",
+     "Senior",
+     [
+      "IHttpClientFactory",
+      "Correlation ID",
+      "Synchronous chain"
+     ],
+     "In plain words:\nServices talk either synchronously (call and wait for the answer, via HTTP or gRPC) or asynchronously (send a message to a broker and carry on).\n\nJargon explained:\n\n- IHttpClientFactory: The recommended way to create HttpClient in .NET; manages connections and plugs in resilience policies\n- Correlation ID: An ID passed along with a request through every service so logs can be linked\n- Synchronous chain: A calls B which calls C which calls D; any one failing or slowing breaks the whole request\n\nReal scenario:\nClaims Service calls Customer Service to validate a customer, and Customer Service is down. The business decides: fail the request, use previously validated data, retry briefly, or queue the claim for later. You never leave the call without a timeout.\n\nSay this:\n\"Services communicate synchronously through HTTP APIs or gRPC when the caller needs an immediate answer, and asynchronously through a broker like RabbitMQ or Azure Service Bus for background and event-driven work. I add timeouts, cancellation, safe retries, correlation IDs and clear failure handling. I avoid long synchronous chains because they add latency and spread failures.\"\n\nMistakes to avoid:\n\n- Long chains of synchronous calls\n- No timeouts\n- Using synchronous calls for everything"
+    ],
+    [
+     "REST vs gRPC",
+     "Senior",
+     [
+      "HTTP and JSON",
+      "browsers and partners",
+      "Protobuf",
+      "HTTP/2",
+      "strongly typed",
+      "streaming",
+      "internal calls"
+     ],
+     "In plain words:\nREST exposes resources over HTTP, usually with JSON; easy for browsers, mobile apps and partners. gRPC calls methods on another service using compact binary messages over HTTP/2, with a strict contract file.\n\nJargon explained:\n\n- RPC (Remote Procedure Call): Calling a function on another machine as if it were local\n- Protocol Buffers (Protobuf): A compact binary format with a .proto contract file\n- HTTP/2: A faster HTTP version with multiplexing and streaming\n- Streaming: Sending a continuous flow of messages instead of one request and one response\n\nReal scenario:\nPublic web and mobile apps call REST APIs. Inside the cluster, Claims Service calls Policy Service thousands of times a second over gRPC for lower latency and a strongly typed contract.\n\nSay this:\n\"REST uses HTTP methods and usually JSON, so it works with browsers, mobile and external clients. gRPC uses Protobuf contracts over HTTP/2, is compact and strongly typed, and supports streaming. In .NET microservices I'd use REST for public APIs and consider gRPC for internal calls where performance, strict contracts or streaming matter, depending on client compatibility and infrastructure.\"\n\nMistakes to avoid:\n\n- Thinking gRPC replaces REST everywhere\n- Changing .proto contracts in a breaking way\n- Assuming binary alone guarantees speed"
+    ],
+    [
+     "API gateway",
+     "Senior",
+     [
+      "Reverse proxy",
+      "YARP",
+      "Azure API Management",
+      "Response aggregation",
+      "Backend for Frontend (BFF)"
+     ],
+     "In plain words:\nAn API gateway is the single front door for clients. It routes each request to the right backend service and handles shared concerns like authentication, rate limiting, logging and combining responses.\n\nJargon explained:\n\n- Reverse proxy: A server that forwards client requests to backend servers\n- YARP: Microsoft's .NET reverse-proxy library, used to build gateways\n- Azure API Management: Azure's managed API gateway product\n- Response aggregation: The gateway calls several services and returns one combined response\n- Backend for Frontend (BFF): A gateway tailored to one client type, such as mobile\n\nReal scenario:\nA mobile dashboard needs customer, policy and claim data. Instead of three calls from the phone, the gateway calls all three services and returns one response. Each service still checks authorization itself.\n\nSay this:\n\"An API gateway is a single entry point that routes requests to backend services and centralises cross-cutting concerns like authentication policies, rate limiting, logging and response aggregation. In .NET I can use YARP, or Azure API Management on Azure. I keep business logic out of the gateway, run more than one instance, set timeouts, and still enforce authorization in each service.\"\n\nMistakes to avoid:\n\n- Business logic in the gateway\n- Treating the gateway as the only authorization check\n- A single gateway instance (single point of failure)"
+    ],
+    [
+     "Service discovery",
+     "Senior",
+     [
+      "Kubernetes Service",
+      "DNS name",
+      "Health check"
+     ],
+     "In plain words:\nService discovery is how one service finds the current address of another, since containers restart and their IP addresses change.\n\nJargon explained:\n\n- Kubernetes Service: A stable name and virtual IP in front of a changing set of pods\n- DNS name: A readable name like claims-service that resolves to the right address\n- Health check: Confirms a service is actually working, which discovery alone doesn't\n\nReal scenario:\nClaims Service on AKS scales from 2 to 8 pods and pod IPs keep changing. Policy Service just calls http://claims-service, the Kubernetes Service DNS name, and Kubernetes routes to a healthy pod.\n\nSay this:\n\"Service discovery lets a service find another without fixed IPs. In Kubernetes I expose each service through a Service resource and call it by DNS name, so pods can scale and move while the name stays stable. Discovery is different from health checks and load balancing; knowing an address doesn't mean the target is healthy.\"\n\nMistakes to avoid:\n\n- Hard-coding pod IPs\n- Assuming a resolvable name means a healthy service"
+    ],
+    [
+     "Synchronous vs asynchronous communication",
+     "Senior",
+     [
+      "caller waits",
+      "message broker",
+      "temporal coupling",
+      "eventual consistency",
+      "idempotent consumers"
+     ],
+     "In plain words:\nSynchronous means the caller waits for the reply. Asynchronous means the caller hands off the work (usually as a message) and doesn't wait for it to finish.\n\nJargon explained:\n\n- Temporal coupling: Both services must be up at the same moment for the call to work\n- Message broker: Middleware that stores and delivers messages (Service Bus, RabbitMQ)\n- await vs messaging: C# await is async programming inside one process; it is not the same as asynchronous messaging between services\n\nReal scenario:\nApproving a claim updates the status synchronously, then publishes ClaimApproved. Notification Service sends the email later. If the email provider is down, the message waits in the queue instead of failing the approval.\n\nSay this:\n\"I use synchronous calls when the caller needs an immediate result, and asynchronous messaging when work can happen in the background. For example, claim approval may need synchronous validation, but the notification goes through a broker. That reduces coupling. Async brings eventual consistency, duplicate delivery and failed messages, so consumers must be idempotent and queues monitored.\"\n\nMistakes to avoid:\n\n- Calling C# async/await \"asynchronous messaging\"\n- Fire-and-forget tasks for critical work\n- Assuming \"message accepted\" means \"work completed\""
+    ],
+    [
+     "Message queues and event-driven architecture",
+     "Senior",
+     [
+      "Event",
+      "Queue",
+      "Topic + subscriptions",
+      "At-least-once delivery",
+      "Idempotent consumer",
+      "Dead-letter queue (DLQ)"
+     ],
+     "In plain words:\nIn event-driven architecture, a service announces that something happened (an event, such as ClaimApproved) and any interested service reacts, instead of the first service calling each one directly.\n\nJargon explained:\n\n- Event: A record of something meaningful that happened, named in past tense\n- Queue: One message goes to one consumer\n- Topic + subscriptions: One message goes to every subscriber\n- At-least-once delivery: A message may be delivered more than once, so consumers must handle duplicates\n- Idempotent consumer: Processing the same message twice has the same effect as once\n- Dead-letter queue (DLQ): Where messages go after repeatedly failing, for investigation\n- Acknowledgement: The consumer telling the broker \"done, delete it\"\n\nReal scenario:\nWhen a policy is purchased, Policy Service publishes PolicyCreated. Notification sends a confirmation, Reporting updates stats, Audit records it. Policy Service knows none of them. If a duplicate PolicyCreated arrives, Notification checks the event ID and doesn't email twice.\n\nSay this:\n\"Event-driven architecture lets services communicate through events instead of direct calls. When Claims approves a claim it publishes ClaimApproved and notification, reporting and audit each consume it independently, which reduces coupling. In production I assume at-least-once delivery, so consumers are idempotent, and I add acknowledgements, retries, dead-letter handling, correlation IDs and monitoring. I don't use events where the caller needs an immediate response.\"\n\nMistakes to avoid:\n\n- Assuming exactly-once delivery\n- Events without stable IDs\n- Ignoring ordering when it matters\n- Treating queues and topics as the same"
+    ],
+    [
+     "Saga pattern",
+     "Senior",
+     [
+      "Local transaction",
+      "Compensating transaction",
+      "Choreography",
+      "Orchestration",
+      "Saga state"
+     ],
+     "In plain words:\nA saga handles a business process that spans several services. Each service does its own local transaction; if a later step fails, earlier steps are undone with compensating actions (like a refund).\n\nJargon explained:\n\n- Local transaction: A normal database transaction inside one service\n- Compensating transaction: A business action that reverses an earlier one, such as refund or release stock; not a database rollback\n- Choreography: Services react to each other's events with no central controller\n- Orchestration: A central coordinator tells each service what to do next and tracks state\n- Saga state: The saved progress of the workflow, so it can resume after a crash\n\nReal scenario:\nE-commerce checkout: Order creates the order, Inventory reserves stock, Payment charges, Shipping creates the shipment. If payment fails, Inventory releases the stock. If shipping fails after payment, the saga refunds or retries shipping.\n\nSay this:\n\"A saga manages a business transaction across microservices. Each service commits a local transaction, and if a later step fails the saga runs compensating actions, for example refunding a payment and cancelling the policy if activation fails. It can be done by choreography (events) or orchestration (a coordinator, which makes state more visible in complex flows). I focus on idempotency, durable saga state, retries, timeouts and what happens if a compensation fails.\"\n\nMistakes to avoid:\n\n- Treating compensation as a rollback\n- Not persisting saga state\n- Retrying payments without idempotency\n- Using a saga where one database transaction would do"
+    ],
+    [
+     "Transactional outbox pattern",
+     "Senior",
+     [
+      "Dual-write problem",
+      "Outbox table",
+      "Background publisher"
+     ],
+     "In plain words:\nThe outbox pattern saves the business change and the event-to-publish in the same database transaction. A background worker then reads the saved events and publishes them to the broker. This avoids the case where one succeeds and the other fails.\n\nJargon explained:\n\n- Dual-write problem: Updating the database and publishing a message as two separate steps, where one may fail\n- Outbox table: A table in your service's database holding events waiting to be published\n- Background publisher: A worker that sends pending outbox rows to the broker and marks them done\n\nReal scenario:\nClaims approves a claim but Service Bus is down. Without an outbox, the claim is approved but nobody hears about it. With an outbox, the claim and the ClaimApproved row commit together, and the worker keeps retrying until Service Bus is back. Because it might publish twice after a crash, consumers are idempotent.\n\nSay this:\n\"The outbox pattern solves the dual-write problem. I save the business change and an outbox record in one local transaction, and a background worker publishes pending records to the broker. If the transaction commits, the event is guaranteed to be published eventually. Publication can happen more than once after failures, so consumers must be idempotent, and I monitor pending count, retries and latency. Saga coordinates a multi-service workflow; outbox makes each event reliable. They're often used together.\"\n\nMistakes to avoid:\n\n- Publishing before the database commit\n- Claiming the outbox gives exactly-once delivery\n- Never cleaning up processed rows"
+    ],
+    [
+     "Circuit breaker and retry patterns",
+     "Senior",
+     [
+      "Closed / Open / Half-Open",
+      "Transient failure",
+      "Cascading failure",
+      "Microsoft.Extensions.Http.Resilience"
+     ],
+     "In plain words:\nRetry tries a failed call again after a short wait, for temporary glitches. A circuit breaker stops calling a dependency that keeps failing, waits, then lets a test call through to see if it recovered.\n\nJargon explained:\n\n- Closed / Open / Half-Open: Circuit states: calls flow normally; calls are blocked; a few trial calls are allowed\n- Transient failure: A temporary error such as a network blip or a 503\n- Cascading failure: One failing service causing its callers to fail too\n- Microsoft.Extensions.Http.Resilience: The .NET package adding retry, circuit breaker and timeout to HttpClient (built on Polly)\n\nReal scenario:\nPayment Service has an outage. Retries with backoff cover a brief blip. When failures pass a threshold the breaker opens, so Claims stops wasting threads on doomed calls and fails fast with a clear message. After a cooldown, half-open trial calls succeed and the breaker closes.\n\nSay this:\n\"Retry and circuit breaker protect services from transient and cascading failures. Retry handles transient errors with bounded exponential backoff and jitter. A circuit breaker moves between Closed, Open and Half-Open, blocking calls to an unhealthy dependency and testing recovery after a cooldown. In .NET I use Microsoft.Extensions.Http.Resilience on HttpClient. I retry only appropriate, safe operations, and payments always get idempotency keys, because a timeout doesn't prove the payment failed.\"\n\nMistakes to avoid:\n\n- Retrying everything forever\n- Thinking a circuit breaker fixes the underlying problem\n- Every service retrying at exactly the same time"
+    ],
+    [
+     "Distributed caching with Redis",
+     "Senior",
+     [
+      "Distributed cache",
+      "Cache-aside",
+      "TTL / expiration",
+      "Invalidation",
+      "IDistributedCache / HybridCache"
+     ],
+     "In plain words:\nRedis is an in-memory data store that all instances of your service can share as one cache, so they don't each hit the database for the same data.\n\nJargon explained:\n\n- Distributed cache: A cache shared by multiple app instances\n- Cache-aside: Check cache, on a miss read the database, then store in cache\n- TTL / expiration: How long an entry lives\n- Invalidation: Removing or updating cache entries when the source data changes\n- IDistributedCache / HybridCache: .NET abstractions for distributed caching; HybridCache adds an in-memory layer and stampede protection\n\nReal scenario:\nFive Claims Service instances all read the same policy data thousands of times. With Redis they share one cache. When a policy changes, the app deletes or updates its cache key so nobody serves the old version. Keys include the tenant ID so one customer never sees another's data.\n\nSay this:\n\"Redis is commonly used as a distributed cache so multiple instances can reuse data instead of querying SQL every time. I usually use cache-aside: check the cache, load from the database on a miss, then populate. I set expiration and invalidation carefully because cached data goes stale, and I plan for cache stampedes, Redis being unavailable, key design and tenant isolation.\"\n\nMistakes to avoid:\n\n- Caching everything\n- No expiration\n- Caching sensitive data without protection\n- Assuming Redis is always up"
+    ],
+    [
+     "Database per service",
+     "Senior",
+     [
+      "Data ownership",
+      "Read model / projection",
+      "Data warehouse"
+     ],
+     "In plain words:\nEach microservice owns its own data. Other services can't read or write its tables directly; they must use its API or its events.\n\nJargon explained:\n\n- Data ownership: Only the owning service changes its data and enforces its rules\n- Read model / projection: A local copy of data from other services, built from their events, for queries\n- Data warehouse: A central store for cross-service reporting\n\nReal scenario:\nClaims needs to validate a policy. It calls Policy Service's API instead of running SELECT against the Policy database, so Policy Service stays in control of its data and rules. Cross-service reports come from a reporting read model fed by events.\n\nSay this:\n\"Database per service means each microservice owns its persistence and controls access. Claims doesn't query Policy's tables; it uses Policy's API or events. That reduces coupling and lets services evolve independently. The cost is harder reporting and consistency, which I handle with event-driven read models or a data warehouse. It doesn't have to mean separate physical servers; separate schemas with strict ownership can work.\"\n\nMistakes to avoid:\n\n- One shared schema for every service\n- One service updating another's tables\n- Too many synchronous calls just to join data"
+    ],
+    [
+     "Distributed transactions",
+     "Senior",
+     [
+      "Two-Phase Commit (2PC)",
+      "Partial failure"
+     ],
+     "In plain words:\nA distributed transaction tries to update several independent databases or systems as one all-or-nothing operation. In microservices this is usually avoided in favour of sagas.\n\nJargon explained:\n\n- Two-Phase Commit (2PC): A coordinator asks every participant to \"prepare\", then tells all to commit or abort; strong but slow and fragile\n- Partial failure: Some steps succeeded and others didn't\n\nReal scenario:\nA policy purchase touches Policy DB, Payment DB and Customer DB. Rather than one global transaction, each service commits locally and a saga coordinates, compensating if a later step fails.\n\nSay this:\n\"A distributed transaction spans multiple resources. Two-Phase Commit uses a prepare phase then commit or abort, but microservices usually own separate databases and infrastructure that don't support it well. So I generally use a saga with local transactions and compensating actions, depending on the consistency requirements and the cost of coordination.\"\n\nMistakes to avoid:\n\n- Thinking EF Core transactions span services\n- Thinking HTTP calls join a SQL transaction\n- Confusing saga with 2PC"
+    ],
+    [
+     "Microservices security and observability",
+     "Senior",
+     [
+      "OAuth 2.0",
+      "OpenID Connect (OIDC)",
+      "mTLS",
+      "Managed identity",
+      "Structured logging",
+      "Metrics"
+     ],
+     "In plain words:\nSecurity protects APIs, identities, data and service-to-service calls. Observability is being able to tell what's happening inside the system from what it emits: logs, metrics and traces.\n\nJargon explained:\n\n- OAuth 2.0: A standard for granting access tokens (authorization)\n- OpenID Connect (OIDC): Adds login and user identity on top of OAuth 2.0\n- mTLS: Both sides of a connection prove identity with certificates\n- Managed identity: Azure gives your app an identity so it needs no stored passwords\n- Structured logging: Logs as key-value data, searchable by field\n- Metrics: Numbers over time, such as request rate, error rate and latency\n- Distributed tracing: Following one request across every service it touches\n- Trace / span: A trace is the whole journey of a request; a span is one step in it\n- OpenTelemetry: The open standard for producing logs, metrics and traces\n\nReal scenario:\nA claim request goes Gateway, Claims, Policy, Payment and fails. Without tracing you search four services' logs by timestamp. With OpenTelemetry and a propagated trace ID, Azure Monitor shows the full path and that Payment took 7 of the 8 seconds before timing out.\n\nSay this:\n\"For security I use OAuth 2.0 and OpenID Connect for user identity, secure service-to-service calls with proper credentials such as managed identities and TLS, never trust internal calls blindly, and keep secrets in Key Vault. For observability I use structured logs, metrics and distributed tracing with OpenTelemetry, propagate correlation and trace context, never log tokens or personal data, and add health checks for deployments and monitoring.\"\n\nMistakes to avoid:\n\n- Trusting all internal traffic\n- Logging passwords or tokens\n- Not propagating trace context\n- Treating logs and metrics as the same thing"
+    ],
+    [
+     "How do you split a monolith?",
+     "Scenario",
+     [
+      "bounded contexts",
+      "strangler fig",
+      "gateway in front",
+      "start with an area that changes often",
+      "shared database last"
+     ],
+     "Find business boundaries (domain-driven design's bounded contexts: Orders, Billing, Catalog). Use the strangler fig pattern: put a gateway in front, build one new service, route that feature's traffic to it, repeat. Start with an area that changes often and has few dependencies. Untangle the shared database last and carefully."
+    ],
+    [
+     "How do you decide service boundaries?",
+     "Deep",
+     [
+      "business capability",
+      "bounded contexts",
+      "deploy alone",
+      "owns its data",
+      "chatty services"
+     ],
+     "Split by business capability, not technical layer: Claims, Policy, Billing, not \"Database service\". Use DDD bounded contexts. Good signs: a service can be changed and deployed alone, owns its data, and is owned by one team. Bad sign: two services always change together (merge them) or call each other constantly (\"chatty\")."
+    ],
+    [
+     "What is distributed locking?",
+     "Deep",
+     [
+      "only one instance at a time",
+      "Redis lock",
+      "sp_getapplock",
+      "Blob lease",
+      "expiry",
+      "prefer idempotency"
+     ],
+     "Making sure only one instance across many servers does something at a time (e.g. run a nightly job once, process one claim once). Tools: Redis locks (RedLock), SQL Server sp_getapplock, Azure Blob leases. Always set an expiry so a crashed holder doesn't block forever. Often better to avoid the need with idempotency or a single consumer per partition."
+    ],
+    [
+     "What is a Dead Letter Queue?",
+     "Core",
+     [
+      "failed or poison messages",
+      "don't block the rest",
+      "inspect and resubmit",
+      "built into Service Bus",
+      "dead letter topic in Kafka"
+     ],
+     "A side queue where messages go when they can't be processed after several tries or are invalid (\"poison messages\"), so they don't block the rest. You inspect, fix and resubmit them. Service Bus has one built in per queue and subscription; in Kafka you create a dead letter topic yourself."
+    ],
+    [
+     "Correlation ID vs Trace ID?",
+     "Core",
+     [
+      "id through every service and log",
+      "W3C trace context",
+      "span id",
+      "traceparent header",
+      "Activity.Current"
+     ],
+     "A correlation id is an id attached to a request and passed through every service and log line, so you can search all logs for one user action. A trace id is the W3C / OpenTelemetry standard version of that: one trace id per request, plus a span id per step, so tools can draw the timeline. In modern .NET, Activity.Current.TraceId is propagated automatically in HTTP headers (traceparent)."
+    ]
+   ]
+  },
+  {
+   "name": "Kafka and Service Bus",
+   "description": "Event streaming, message brokers and event-driven systems.",
+   "questions": [
+    [
+     "RabbitMQ vs Azure Service Bus",
+     "Senior",
+     [
+      "open source self-run",
+      "exchanges and routing keys",
+      "fully managed",
+      "topics and subscriptions",
+      "dead-lettering",
+      "idempotent consumers"
+     ],
+     "In plain words:\nBoth are message brokers. RabbitMQ is open source and you run it yourself (or buy it managed), with very flexible routing. Azure Service Bus is a fully managed Azure service with queues, topics, subscriptions and dead-lettering built in.\n\nJargon explained:\n\n- AMQP: A standard messaging protocol both can speak\n- Exchange (RabbitMQ): Receives messages and routes them to queues by rules\n- Routing key: The label an exchange uses to decide where a message goes\n- Message settlement: Completing, abandoning or dead-lettering a message in Service Bus\n\nReal scenario:\nA company already all-in on Azure picks Service Bus: no servers to patch, and it plugs into Azure identity and monitoring. A company already running RabbitMQ, or needing its routing model, stays with RabbitMQ.\n\nSay this:\n\"Both support asynchronous messaging. RabbitMQ has exchanges, queues and routing keys and is very flexible; Service Bus gives managed queues, topics, subscriptions, dead-lettering and settlement. On Azure with a preference for managed services I'd choose Service Bus; if the team already runs RabbitMQ or needs its routing, RabbitMQ. Either way I design for duplicates, retries, idempotent consumers, dead letters and monitoring.\"\n\nMistakes to avoid:\n\n- Assuming they behave identically\n- No dead-letter handling\n- Unversioned message contracts"
+    ],
+    [
+     "What is Kafka, in simple words?",
+     "Basic",
+     [
+      "distributed durable log",
+      "topics",
+      "partitions",
+      "offsets",
+      "consumer groups",
+      "retention and replay"
+     ],
+     "A distributed, durable log of events. Producers append messages to topics; consumers read them at their own pace. Messages stay for a set retention time, even after being read, so new consumers can replay history. It's built for very high throughput.\nParts: broker (a Kafka server), topic (a named stream), partition (a slice of a topic, an ordered log), offset (position in a partition), consumer group (consumers sharing the work)."
+    ],
+    [
+     "How is ordering guaranteed?",
+     "Core",
+     [
+      "key",
+      "Only",
+      "within",
+      "partition."
+     ],
+     "Only within a partition. Messages with the same key always go to the same partition, so use the entity id (like OrderId) as the key: all events for one order stay in order. There's no ordering across partitions."
+    ],
+    [
+     "How do consumer groups scale?",
+     "Core",
+     [
+      "one consumer per partition",
+      "up to partition count",
+      "idle consumers",
+      "each group gets every message",
+      "rebalance"
+     ],
+     "Each partition is read by exactly one consumer in a group. Add consumers to process faster, up to the number of partitions; extra consumers sit idle. Different groups each get every message (so Notify and Analytics both see all orders). When consumers join or leave, Kafka rebalances partitions between them."
+    ],
+    [
+     "At-most-once, at-least-once, exactly-once?",
+     "Deep",
+     [
+      "At-most-once",
+      "At-least-once",
+      "Exactly-once",
+      "idempotent consumers"
+     ],
+     "- At-most-once: commit offset before processing; a crash loses the message.\n- At-least-once: process, then commit; a crash means the message is processed again. The usual choice.\n- Exactly-once: Kafka transactions plus idempotent producers, mainly for Kafka-to-Kafka flows.\nPractical answer: at-least-once plus idempotent consumers: store processed message ids, or use upserts, so duplicates do no harm."
+    ],
+    [
+     "Auto commit vs manual commit of offsets?",
+     "Core",
+     [
+      "timer-based commit",
+      "lose or repeat messages",
+      "EnableAutoCommit false",
+      "commit after processing"
+     ],
+     "Auto commit saves offsets on a timer, so you can lose or repeat messages around crashes. For important work, disable it (EnableAutoCommit = false) and commit after you've successfully processed the message."
+    ],
+    [
+     "What happens when a message fails to process?",
+     "Core",
+     [
+      "retry topic",
+      "dead letter topic"
+     ],
+     "Retry a few times (with backoff). If it still fails, send it to a retry topic for later, and finally to a dead letter topic with the error details, so one bad message doesn't block the partition. Alert on the dead letter topic and have a way to replay messages after fixing."
+    ],
+    [
+     "How does Kafka stay reliable? (replication, acks)",
+     "Deep",
+     [
+      "replication factor 3",
+      "leader and followers",
+      "acks=all",
+      "in-sync replicas",
+      "idempotent producer",
+      "KRaft"
+     ],
+     "Each partition is copied to several brokers (replication factor, usually 3): one leader and followers. Producer setting acks=all waits until all in-sync replicas have the message, so a broker crash loses nothing. Enable the idempotent producer to avoid duplicates on retry. Kafka 4 uses its built-in KRaft mode instead of ZooKeeper to manage the cluster."
+    ],
+    [
+     "Kafka vs RabbitMQ (or Azure Service Bus)?",
+     "Core",
+     [
+      "log",
+      "high throughput",
+      "replay",
+      "consumer groups",
+      "classic queue",
+      "message removed",
+      "flexible routing"
+     ],
+     "Kafka: a log. Huge throughput, messages kept and replayable, many independent consumer groups, ordering per partition. Great for event streaming and event-driven microservices.\nRabbitMQ / Service Bus: classic queues. Message removed once handled, flexible routing, per-message acknowledgement, easy work queues and delayed retries. Great for task distribution."
+    ],
+    [
+     "Show a producer and consumer in .NET",
+     "Code",
+     [
+      "BackgroundService",
+      "Confluent.Kafka",
+      "package",
+      "producer"
+     ],
+     "Using the Confluent.Kafka package:\n\n```\nvar producer = new ProducerBuilder(\nnew ProducerConfig { BootstrapServers = \"kafka:9092\", Acks = Acks.All }).Build();\nawait producer.ProduceAsync(\"orders\",\nnew Message { Key = order.Id.ToString(), Value = json });\n\nvar consumer = new ConsumerBuilder(new ConsumerConfig {\nBootstrapServers = \"kafka:9092\", GroupId = \"notify\",\nEnableAutoCommit = false, AutoOffsetReset = AutoOffsetReset.Earliest }).Build();\nconsumer.Subscribe(\"orders\");\nwhile (!ct.IsCancellationRequested) {\nvar result = consumer.Consume(ct);\nawait HandleAsync(result.Message.Value); // must be idempotent\nconsumer.Commit(result);\n}\n```\nIn ASP.NET Core the consumer loop runs in a BackgroundService."
+    ],
+    [
+     "How do you handle message schema changes?",
+     "Deep",
+     [
+      "Avro Protobuf or JSON Schema",
+      "Schema Registry",
+      "compatibility checks",
+      "optional fields with defaults",
+      "never remove used fields"
+     ],
+     "Use a schema (Avro, Protobuf or JSON Schema) with a Schema Registry that checks compatibility. Add new fields as optional with defaults; never remove or rename a field that consumers rely on. Include a version in the event if needed."
+    ],
+    [
+     "Consumer lag is growing. What do you do?",
+     "Scenario",
+     [
+      "how far behind",
+      "slow processing",
+      "rebalancing",
+      "add consumers up to partitions",
+      "add partitions",
+      "batch",
+      "monitor lag"
+     ],
+     "Lag = how far consumers are behind. Check: is processing slow (a slow DB call, external API)? Are consumers crashing and rebalancing? Fixes: add consumers (up to partition count), add partitions, batch work, make handlers faster, move slow work elsewhere. Monitor lag with tools like Burrow, Kafka UI, or Prometheus exporters."
+    ],
+    [
+     "Retention and log compaction?",
+     "Deep",
+     [
+      "Compaction",
+      "Retention",
+      "deletes",
+      "messages"
+     ],
+     "Retention deletes old messages after a time or size limit (say 7 days). Compaction instead keeps only the latest message per key, so a topic acts like a table of current state (latest status per order)."
+    ],
+    [
+     "What is message replay in Kafka?",
+     "Core",
+     [
+      "reset offsets",
+      "earlier offset or timestamp",
+      "reprocess after a bug fix",
+      "idempotent consumers"
+     ],
+     "Because Kafka keeps messages for the retention period, a consumer can go back and reprocess them: reset the consumer group's offset to an earlier offset or timestamp (kafka-consumer-groups --reset-offsets). Used after fixing a bug or to fill a new service's database. Consumers must be idempotent for this to be safe."
+    ],
+    [
+     "Azure Service Bus: queue vs topic vs subscription?",
+     "Core",
+     [
+      "point-to-point",
+      "publish/subscribe",
+      "each subscription gets a copy",
+      "filter rules",
+      "message broker"
+     ],
+     "A queue is point-to-point: each message goes to one receiver (work distribution). A topic is publish/subscribe: the publisher sends once, and each subscription gets its own copy, optionally filtered by rules (e.g. only claims over 1 lakh). Service Bus is the message broker: the middleman that stores and delivers messages between publishers and consumers."
+    ],
+    [
+     "Peek-lock, message lock and retries in Service Bus?",
+     "Core",
+     [
+      "receive-and-delete",
+      "peek-lock default",
+      "Complete Abandon Dead-letter Defer",
+      "lock duration",
+      "DeliveryCount",
+      "MaxDeliveryCount"
+     ],
+     "Receive-and-delete: removed on receipt; lost if you crash. Peek-lock (default): the message is locked (hidden from others) for a lock duration while you process it. Then you Complete (delete), Abandon (release for retry), Dead-letter it, or Defer it. If the lock expires, it becomes available again. Each delivery increases DeliveryCount; after MaxDeliveryCount (default 10) it moves to the dead letter queue automatically."
+    ],
+    [
+     "Duplicate detection, sessions and scheduled messages?",
+     "Deep",
+     [
+      "Duplicate detection",
+      "Sessions",
+      "Scheduled messages",
+      "MessageId",
+      "ScheduledEnqueueTime"
+     ],
+     "- Duplicate detection: Service Bus drops messages with a MessageId it saw within a time window, helping with publisher retries.\n- Sessions: messages with the same SessionId are handled in order by one receiver at a time, giving FIFO per claim or customer.\n- Scheduled messages: send now, deliver later (ScheduledEnqueueTime), e.g. a reminder in 24 hours."
+    ],
+    [
+     "Kafka vs Azure Service Bus: which and when?",
+     "Core",
+     [
+      "event log vs queue",
+      "throughput",
+      "replay",
+      "ordering per partition vs session",
+      "DLQ and scheduling built in",
+      "fully managed",
+      "Event Hubs Kafka protocol"
+     ],
+     "| Kafka | Service Bus\nModel | event log, kept for days | message queue, deleted when done\nThroughput | very high (millions/sec) | moderate\nReplay | yes | no\nOrdering | per partition | per session\nBuilt in | streaming, many consumer groups | DLQ, scheduling, duplicate detection, transactions\nOps | run cluster (or Confluent, Event Hubs) | fully managed\nChoose Kafka for event streaming, analytics, high volume and replay. Choose Service Bus for business commands and workflows (process this payment) needing reliable delivery features. Azure Event Hubs also speaks the Kafka protocol."
+    ]
+   ]
+  },
+  {
+   "name": "SQL Server and Oracle",
+   "description": "Indexes, plans, transactions, concurrency and must-write queries.",
+   "questions": [
+    [
+     "SQL vs NoSQL",
+     "Senior",
+     [
+      "tables and relationships",
+      "transactions and joins",
+      "document key-value column graph",
+      "flexible structure",
+      "choose by access patterns"
+     ],
+     "In plain words:\nSQL (relational) databases store data in tables with rows, columns and relationships. NoSQL databases use other shapes: documents (JSON), key-value pairs, column families or graphs.\n\nJargon explained:\n\n- Relational: Tables linked by keys\n- Schema: The defined structure of the data\n- Document database: Stores JSON-like documents (MongoDB, Cosmos DB)\n- Key-value store: Stores a value under a key (Redis)\n- Column-family: Wide rows grouped by columns, built for huge write volumes (Cassandra)\n- Graph database: Stores nodes and relationships (Neo4j)\n\nReal scenario:\nAn insurance platform keeps policies, payments and claims in SQL Server because they need transactions, constraints and joins. Millions of activity logs might go into a document or other NoSQL store, and Redis caches hot data.\n\nSay this:\n\"SQL databases store structured, related data in tables with keys and give strong transactions and complex queries. NoSQL covers document, key-value, column-family and graph models, suited to flexible structures, specific access patterns or massive distributed scale. For an insurance app I'd keep policies, payments and claims in SQL Server, use Redis for caching and maybe a document store for flexible data. I choose by access patterns, consistency needs and transaction boundaries, not popularity.\"\n\nMistakes to avoid:\n\n- \"NoSQL has no schema\" (it's just less strictly enforced)\n- \"SQL can't scale horizontally\"\n- Choosing NoSQL just because traffic will be high"
+    ],
+    [
+     "Normalization (1NF, 2NF, 3NF)",
+     "Senior",
+     [
+      "Redundancy",
+      "Data integrity",
+      "1NF",
+      "2NF",
+      "3NF",
+      "Update anomaly"
+     ],
+     "In plain words:\nNormalization means organising tables so each fact is stored once. That avoids duplicated data getting out of sync.\n\nJargon explained:\n\n- Redundancy: The same data stored in several places\n- Data integrity: Data staying accurate and consistent\n- 1NF: Each column holds a single value; no lists in one cell\n- 2NF: Every non-key column depends on the whole composite key, not part of it\n- 3NF: Non-key columns depend only on the key, not on other non-key columns\n- Update anomaly: Changing a repeated value in some rows but not others\n- Insert / delete anomaly: Can't add one fact without another, or deleting one fact loses another\n\nReal scenario:\nAn Orders table repeats Sam's name and phone on every order. When Sam changes number, one missed row leaves conflicting data. Splitting into Customers and Orders (linked by CustomerId) stores the phone once.\n\nSay this:\n\"Normalization organises relational data to cut duplication and protect integrity. Instead of repeating customer details on every order, I keep a Customers table referenced by CustomerId. 1NF means atomic values, 2NF removes partial dependencies on a composite key, 3NF removes transitive dependencies between non-key columns. It prevents insert, update and delete anomalies. I normalise transactional systems first, and only denormalise selectively after measuring a real read problem.\"\n\nMistakes to avoid:\n\n- Mixing up 2NF and 3NF\n- Thinking normalization always improves performance"
+    ],
+    [
+     "Denormalization",
+     "Senior",
+     [
+      "Summary table",
+      "Materialized / indexed view",
+      "Read model"
+     ],
+     "In plain words:\nDenormalization is deliberately duplicating or pre-calculating data so reads are faster, usually when reads vastly outnumber writes.\n\nJargon explained:\n\n- Summary table: A table holding pre-calculated totals\n- Materialized / indexed view: A stored query result the database keeps up to date\n- Read model: A separate data shape built just for fast reading (often with CQRS)\n\nReal scenario:\nAn e-commerce dashboard shows total revenue and spend per customer by scanning millions of orders on every load. A CustomerSummary table updated when orders change makes the page instant, but now you need a reliable way to keep it in sync.\n\nSay this:\n\"Denormalization is intentional duplication or pre-computation to speed up reads, through summary tables, indexed views or read models. For example, a customer summary table instead of totalling orders on every dashboard load. The cost is keeping duplicated data consistent, so I define clear update rules. I measure the bottleneck first and denormalise selectively, never by default.\"\n\nMistakes to avoid:\n\n- Denormalizing before measuring\n- Duplicating data with no plan to keep it updated\n- Treating the summary as the source of truth"
+    ],
+    [
+     "SQL vs SQL Server, keys and the basics",
+     "Senior",
+     [
+      "RDBMS",
+      "Primary key",
+      "Foreign key",
+      "Unique constraint",
+      "Composite key",
+      "Candidate key"
+     ],
+     "In plain words:\nSQL is the language for talking to relational databases. SQL Server is Microsoft's database system (RDBMS) that stores data and runs SQL. Keys define identity and relationships between tables.\n\nJargon explained:\n\n- RDBMS: Relational Database Management System: stores data in related tables\n- Primary key: Uniquely identifies each row; one per table\n- Foreign key: A column pointing to another table's key, so you can't insert a claim for a customer who doesn't exist (referential integrity)\n- Unique constraint: Blocks duplicate values, such as email\n- Composite key: A key made of two or more columns, such as (EmployeeId, ProjectId)\n- Candidate key: Any minimal set of columns that could uniquely identify a row\n- Surrogate key: An artificial ID (identity number or GUID) rather than a business value like a name\n- Query optimizer / storage engine: The optimizer picks a plan; the storage engine reads and writes the data\n\nReal scenario:\nA Claims query is instant with 10,000 rows and crawls at 20 million rows three years later. That's when indexing, statistics and execution plans matter. A foreign key stops claims being saved with an invalid CustomerId, but note it does not create an index on that column by itself.\n\nSay this:\n\"SQL is the query language; SQL Server is Microsoft's RDBMS that executes it. From ASP.NET Core I use EF Core, Dapper or ADO.NET. The query optimizer chooses an execution plan and the storage engine runs it. A primary key identifies a row, a foreign key enforces relationships, a unique constraint prevents duplicates, and a composite key spans several columns. I usually use stable surrogate keys and enforce business uniqueness with unique constraints. In production I focus on schema design, indexing, short transactions and plan analysis.\"\n\nMistakes to avoid:\n\n- Using names as primary keys\n- Assuming a foreign key automatically indexes the column"
+    ],
+    [
+     "Indexes: what they are, clustered vs nonclustered",
+     "Senior",
+     [
+      "B+ tree",
+      "Clustered index",
+      "Nonclustered index",
+      "Table scan",
+      "Statistics",
+      "Page split / fragmentation"
+     ],
+     "In plain words:\nAn index is like a book's index: SQL Server can jump to matching rows instead of reading every page. A clustered index is the table itself, kept in key order (one per table). A nonclustered index is a separate lookup structure pointing back to the rows (many allowed).\n\nJargon explained:\n\n- B+ tree: The balanced tree structure indexes use so searches take few steps\n- Clustered index: Its leaf level holds the actual data rows\n- Nonclustered index: Holds key values plus a pointer (row locator) to the full row\n- Table scan: Reading the whole table\n- Statistics: Data about value distribution the optimizer uses to estimate rows\n- Page split / fragmentation: Random keys (like random GUIDs) inserted into a clustered index cause pages to split and data to scatter\n- Selectivity: How few rows a value matches; high selectivity makes a good index key\n\nReal scenario:\nThe Claims API searches by status and slows as the table grows. The plan shows a scan, you add an index on the filter columns, then compare duration and logical reads. Claims might have a clustered index on ClaimId and a nonclustered index on CustomerId. Every extra index slows inserts and updates, so you don't index every column.\n\nSay this:\n\"An index helps SQL Server find rows without scanning the whole table; rowstore indexes use B+ trees. A clustered index orders the table's data by its key and its leaf level is the data, so there's one per table. Nonclustered indexes are separate structures with keys and row locators, and you can have many. Indexes cost storage and slow writes, so I design them from real query patterns and selectivity and validate with execution plans and measurements. An index existing doesn't guarantee the optimizer uses it.\"\n\nMistakes to avoid:\n\n- Indexing every column\n- \"Clustered means physically sorted on disk\" (it's logical order)\n- Random GUID clustered keys without thinking about fragmentation\n- Duplicate overlapping indexes"
+    ],
+    [
+     "Composite and covering indexes (INCLUDE)",
+     "Senior",
+     [
+      "column order matters",
+      "leftmost rule",
+      "all columns the query needs",
+      "INCLUDE columns",
+      "avoid key lookups"
+     ],
+     "In plain words:\nA composite index has several key columns, and their order matters: it's sorted by the first column, then the second. A covering index contains every column a query needs, so SQL Server never has to go back to the table.\n\nJargon explained:\n\n- Key column order: An index on (CustomerId, ClaimStatus) helps queries filtering by CustomerId, or by both, but not by ClaimStatus alone\n- INCLUDE: Adds extra columns to the leaf of a nonclustered index without making them part of the key\n- Key lookup: After using a nonclustered index, going back to the clustered index to fetch missing columns; expensive when repeated many times\n\nReal scenario:\nA dashboard shows a customer's claim status and amount. An index on CustomerId with INCLUDE (ClaimStatus, ClaimAmount) answers the query from the index alone, with no key lookups.\n\nSay this:\n\"A composite index has multiple key columns, and order matters because the index is sorted by that sequence; an index on CustomerId then ClaimStatus serves queries on CustomerId or both, not ClaimStatus alone. I pick the order from common filters, selectivity and sorting. A covering index holds all columns a query needs; I put filter columns in the key and extra selected columns in INCLUDE, which avoids key lookups. I balance that against storage and write cost.\"\n\nMistakes to avoid:\n\n- Assuming column order doesn't matter\n- Putting every selected column in the key\n- Including huge columns without measuring"
+    ],
+    [
+     "Execution plans and analysing a slow query",
+     "Senior",
+     [
+      "Estimated vs actual plan",
+      "Cost",
+      "Cardinality estimate",
+      "SET STATISTICS IO / TIME",
+      "Spill",
+      "SSMS"
+     ],
+     "In plain words:\nAn execution plan is SQL Server's route map for a query: which indexes it uses, how it joins, sorts and filters. Like Google Maps, it picks what it thinks is the cheapest route, based on estimates.\n\nJargon explained:\n\n- Estimated vs actual plan: The planned route versus what really happened when it ran\n- Cost: SQL Server's internal estimate of effort, not actual time\n- Cardinality estimate: How many rows SQL Server expects at each step; big misses cause bad plans\n- SET STATISTICS IO / TIME: Commands that show logical reads and CPU or elapsed time for a query\n- Spill: A sort or hash that ran out of memory and wrote to tempdb (slow)\n- SSMS: SQL Server Management Studio, where you view plans\n\nReal scenario:\nSearching claims by PolicyId takes 8 seconds. The actual plan shows a large scan, high logical reads and an expensive sort. You check the WHERE clause, indexes, returned columns and data distribution, add an index on PolicyId, and prove the improvement with before-and-after logical reads and timings.\n\nSay this:\n\"I reproduce and measure first. Then I read the actual execution plan for scans, key lookups, sorts, expensive joins, estimated vs actual row mismatches and spills, and check logical reads and CPU with STATISTICS IO and TIME. I review predicates, indexes, returned columns, statistics and parameter sensitivity. I make one targeted change, then compare plan and performance before and after with representative data.\"\n\nMistakes to avoid:\n\n- Looking only at cost percentages\n- Ignoring actual row counts\n- Adding indexes on assumption"
+    ],
+    [
+     "Index seek vs index scan",
+     "Senior",
+     [
+      "navigate to keys",
+      "read pages",
+      "seek for selective queries",
+      "scan for large share",
+      "key lookup cost"
+     ],
+     "In plain words:\nA seek jumps straight to the matching keys or range (like using a library catalogue). A scan reads through the index pages (like walking the shelves).\n\nJargon explained:\n\n- Seek: Navigates the B+ tree to specific keys\n- Scan: Reads all or a large part of the index\n- Key lookup cost: Many seeks plus lookups can cost more than one scan\n\nReal scenario:\nFetching one customer's claims: a seek is ideal. A monthly report reading most of the table: a scan is actually cheaper than thousands of individual seeks and lookups.\n\nSay this:\n\"A seek navigates the index to matching keys or ranges; a scan reads index pages to find rows. Seeks suit selective queries; scans can be more efficient when you need a large share of the table. I judge the whole plan and actual resource use rather than assuming seeks are always good and scans always bad.\"\n\nMistakes to avoid:\n\n- \"Scans are always bad\"\n- Ignoring key lookup cost"
+    ],
+    [
+     "JOINs",
+     "Senior",
+     [
+      "NULL",
+      "Cardinality / row multiplication",
+      "Anti-join"
+     ],
+     "In plain words:\nA JOIN combines rows from tables using a matching column. INNER returns only matches; LEFT keeps every row from the left table (with NULLs where there's no match); RIGHT is the reverse; FULL OUTER keeps everything from both; CROSS gives every combination.\n\nJargon explained:\n\n- NULL: \"No value\"; what unmatched columns show in outer joins\n- Cardinality / row multiplication: Joining one-to-many relationships multiplies rows\n- Anti-join: Finding rows with no match, such as customers with no claims\n\nReal scenario:\nA dashboard must list all customers, including those with no claims, so it uses a LEFT JOIN. A classic bug: LEFT JOIN Orders then WHERE o.Amount > 5000 silently removes customers with no orders, because NULL fails the WHERE. Put that condition in the ON clause instead.\n\nSay this:\n\"JOINs combine related rows using a condition. INNER returns matches only, LEFT preserves all left rows, RIGHT all right rows, FULL OUTER unmatched rows from both, and CROSS every combination. In production I mostly use INNER and LEFT, choose by business need, index join columns, watch for row multiplication, and am careful that filtering the right-side table in WHERE turns a LEFT JOIN into an INNER JOIN.\"\n\nMistakes to avoid:\n\n- Forgetting the join condition\n- Filtering a LEFT JOIN's right table in WHERE\n- Joining columns of mismatched types"
+    ],
+    [
+     "WHERE vs HAVING, GROUP BY and aggregates",
+     "Senior",
+     [
+      "filter rows before grouping",
+      "filter groups after",
+      "COUNT SUM AVG",
+      "COUNT(*) vs COUNT(column)"
+     ],
+     "In plain words:\nWHERE filters individual rows before grouping. GROUP BY bundles rows with the same values. HAVING filters those groups after totals are calculated. Aggregates (COUNT, SUM, AVG, MIN, MAX) turn many rows into one number.\n\nJargon explained:\n\n- Aggregate function: Calculates one value from many rows\n- COUNT(*) vs COUNT(column): COUNT(*) counts rows; COUNT(column) counts only non-NULL values\n- NULL in aggregates: Most aggregates ignore NULLs\n\nReal scenario:\nFinance wants customers whose total approved claims exceed ₹100,000: WHERE ClaimStatus = 'Approved', GROUP BY CustomerId, HAVING SUM(ClaimAmount) > 100000.\n\nSay this:\n\"WHERE filters rows before grouping; HAVING filters groups after aggregation. For example, WHERE keeps approved claims, GROUP BY groups them by customer, and HAVING keeps customers whose SUM exceeds a threshold. I use GROUP BY with COUNT, SUM, AVG, MIN and MAX for dashboards and reports.\"\n\nMistakes to avoid:\n\n- Putting aggregate conditions in WHERE\n- Confusing COUNT(*) with COUNT(column)\n- Selecting columns not in GROUP BY"
+    ],
+    [
+     "Window functions (ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD)",
+     "Senior",
+     [
+      "OVER()",
+      "PARTITION BY",
+      "ORDER BY inside OVER",
+      "ROW_NUMBER",
+      "RANK",
+      "DENSE_RANK"
+     ],
+     "In plain words:\nA window function calculates across related rows (a \"window\") but, unlike GROUP BY, keeps every row in the result. Great for rankings, running totals and \"latest per group\".\n\nJargon explained:\n\n- OVER(): Marks a function as a window function\n- PARTITION BY: Splits rows into groups, such as per customer\n- ORDER BY inside OVER: Order within each group\n- ROW_NUMBER: 1, 2, 3, 4 with no ties\n- RANK: Ties share a rank and leave gaps (1, 1, 3)\n- DENSE_RANK: Ties share a rank with no gaps (1, 1, 2)\n- LAG / LEAD: Value from the previous or next row\n- Window frame: Which rows count for a running total, such as ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n\nReal scenario:\nA finance dashboard needs each customer's latest payment. ROW_NUMBER() OVER (PARTITION BY CustomerId ORDER BY CreatedDate DESC, PaymentId DESC), then keep rows where the number is 1. No messy self-joins. The PaymentId tie-breaker keeps the result deterministic.\n\nSay this:\n\"Window functions compute across related rows while keeping each row. I use ROW_NUMBER with PARTITION BY CustomerId ordered by date descending to get the latest claim per customer, RANK and DENSE_RANK for rankings (RANK leaves gaps after ties, DENSE_RANK doesn't), LAG and LEAD to compare with neighbouring rows, and SUM OVER for running totals. I always add a unique tie-breaker so results are deterministic.\"\n\nMistakes to avoid:\n\n- Forgetting PARTITION BY\n- Mixing up RANK and DENSE_RANK\n- No tie-breaker in ORDER BY"
+    ],
+    [
+     "CTEs vs temporary tables",
+     "Senior",
+     [
+      "named query",
+      "recursion",
+      "not necessarily stored",
+      "tempdb",
+      "indexed and reused"
+     ],
+     "In plain words:\nA CTE (WITH ... AS) is a named sub-query that makes a complex query readable, and can be recursive. A temporary table (#Temp) actually stores intermediate results in tempdb, can be indexed and reused by several statements.\n\nJargon explained:\n\n- CTE: Common Table Expression; exists only for one statement\n- Temp table: A real table in tempdb for the session\n- tempdb: SQL Server's shared scratch database\n- Materialise: Physically store a result instead of recomputing it\n\nReal scenario:\nA report filters approved claims and then uses that set in five later queries. A temp table computed once (perhaps indexed) is cheaper than repeating a CTE five times.\n\nSay this:\n\"A CTE is a named query expression for readability and recursion; it isn't necessarily stored. A temp table physically stores intermediate results, can be indexed and reused across statements. I use CTEs to break down logic and temp tables when materialising or reusing results helps, deciding from the execution plan and measurements.\"\n\nMistakes to avoid:\n\n- Assuming a CTE is faster or always materialised\n- Overusing temp tables and loading tempdb"
+    ],
+    [
+     "Transactions and ACID",
+     "Senior",
+     [
+      "BEGIN TRAN / COMMIT / ROLLBACK",
+      "Atomicity, Consistency, Isolation, Durability",
+      "TRY/CATCH"
+     ],
+     "In plain words:\nA transaction groups several database changes so they all succeed or all get rolled back.\n\nJargon explained:\n\n- BEGIN TRAN / COMMIT / ROLLBACK: Start, save permanently, undo\n- Atomicity, Consistency, Isolation, Durability: All-or-nothing; rules kept; concurrent transactions controlled; committed data survives crashes\n- TRY/CATCH: SQL error handling used to roll back on failure\n\nReal scenario:\nA ₹5,000 premium payment must insert the payment, update the policy status and reduce the outstanding balance together. If the policy update fails, the payment insert rolls back too. But calling the external payment gateway inside that transaction is a mistake: it holds locks while waiting on the network, and SQL can't roll back the gateway anyway.\n\nSay this:\n\"A transaction groups operations into one logical unit that commits or rolls back together, with ACID guarantees. Recording a payment and updating policy status belong in one transaction. In .NET I use EF Core's transaction APIs or ADO.NET. I keep transactions short to limit locking, never hold one open while calling external services, and for cross-system work I use outbox, idempotency and reconciliation instead.\"\n\nMistakes to avoid:\n\n- Long-running transactions\n- External API calls inside a transaction\n- Missing rollback handling"
+    ],
+    [
+     "Isolation levels and dirty reads",
+     "Senior",
+     [
+      "Dirty read",
+      "Non-repeatable read",
+      "Phantom read",
+      "READ UNCOMMITTED",
+      "READ COMMITTED",
+      "REPEATABLE READ"
+     ],
+     "In plain words:\nIsolation levels decide what one transaction can see of another's unfinished or recent changes. Stronger isolation prevents more odd reads but causes more blocking.\n\nJargon explained:\n\n- Dirty read: Reading data another transaction hasn't committed and may roll back\n- Non-repeatable read: Reading the same row twice in one transaction and getting different values\n- Phantom read: Re-running a query and new matching rows appear\n- READ UNCOMMITTED: Allows dirty reads (what NOLOCK does)\n- READ COMMITTED: The default; no dirty reads\n- REPEATABLE READ: Rows you've read can't change until you finish; phantoms still possible\n- SERIALIZABLE: Strongest locking; blocks phantoms with range locks; least concurrency\n- SNAPSHOT: Reads a consistent versioned copy as of the start of the transaction\n- RCSI: Read Committed Snapshot Isolation: Read Committed using row versions so readers don't block writers\n- Version store: Where old row versions are kept (in tempdb)\n\nReal scenario:\nTwo officers both read a claim as Pending and both approve it. You prevent this with a rowversion concurrency check, or a conditional update (UPDATE ... WHERE Status = 'Pending'), not by switching the whole database to Serializable. A reporting API being blocked by writers can be fixed with RCSI, at the cost of version-store overhead.\n\nSay this:\n\"Isolation levels control what concurrent transactions see. Read Uncommitted allows dirty reads; Read Committed, the default, prevents them but allows non-repeatable and phantom reads; Repeatable Read stops changes to rows already read but allows phantoms; Serializable prevents phantoms with range locks but reduces concurrency; Snapshot uses row versions for a consistent view. For read-heavy apps with reader-writer blocking I'd evaluate RCSI. I choose per business requirement; I'd never use Read Uncommitted for financial data and I don't default to Serializable everywhere.\"\n\nMistakes to avoid:\n\n- Using NOLOCK as a speed trick\n- Confusing Snapshot with RCSI\n- Assuming Serializable is always safest"
+    ],
+    [
+     "Locks, blocking and deadlocks",
+     "Senior",
+     [
+      "shared and exclusive locks",
+      "blocking is waiting",
+      "circular wait",
+      "deadlock victim 1205",
+      "deadlock graph",
+      "same access order",
+      "retry the whole transaction"
+     ],
+     "In plain words:\nSQL Server uses locks to stop transactions trampling each other. Blocking is one transaction waiting for another's lock, which is normal and temporary. A deadlock is two transactions each waiting for the other's lock forever; SQL Server kills one (the \"victim\", error 1205).\n\nJargon explained:\n\n- Shared (S) lock: Taken for reading\n- Exclusive (X) lock: Taken for writing\n- Update (U) lock: Used during updates to reduce deadlocks\n- Blocking chain: A queue of sessions waiting behind one long transaction\n- DMVs: Dynamic Management Views: system views showing live sessions, waits and blocking\n- Deadlock graph: A diagram of which sessions and resources were involved, captured with Extended Events\n- Extended Events: SQL Server's lightweight event tracing tool\n\nReal scenario:\nOne process updates Order then Inventory; another updates Inventory then Order. Under load they deadlock. Fix: always touch tables in the same order (Order first, then Inventory), keep transactions short, add indexes so fewer rows get locked, and retry the whole transaction a limited number of times with backoff when chosen as victim.\n\nSay this:\n\"SQL Server uses locks for consistency; blocking is waiting for an incompatible lock, and I investigate it with DMVs to find the blocking session and why its transaction is long. A deadlock is a circular wait; SQL Server picks a victim and rolls it back. I read the deadlock graph from Extended Events, then fix the root cause: consistent access order, shorter transactions, suitable indexes and appropriate isolation. Where safe, I retry the entire transaction with bounded retries and backoff.\"\n\nMistakes to avoid:\n\n- Treating blocking and deadlocks as the same\n- Retrying only the failed statement instead of the whole transaction\n- Infinite retries\n- NOLOCK as a universal fix"
+    ],
+    [
+     "Optimistic vs pessimistic concurrency",
+     "Senior",
+     [
+      "check version on save",
+      "rowversion",
+      "DbUpdateConcurrencyException",
+      "lock while working",
+      "lost update"
+     ],
+     "In plain words:\nOptimistic: let everyone edit, and at save time check whether someone else changed the row first. Pessimistic: lock the row while you work so nobody else can change it.\n\nJargon explained:\n\n- rowversion: A SQL Server column that changes automatically on every update; used as a version check, not a timestamp\n- Concurrency token: The value EF Core compares on save to detect conflicts\n- DbUpdateConcurrencyException: EF Core's error when the row changed since you read it\n- Lost update: One user's save silently overwrites another's\n\nReal scenario:\nTwo employees open the same claim. A saves a new amount. B then saves; EF Core sees the rowversion changed and throws, so B reloads and decides instead of silently overwriting A. For a hotly contested stock reservation you may need pessimistic locking or an atomic conditional update instead.\n\nSay this:\n\"Optimistic concurrency assumes conflicts are rare: users work concurrently and the version is checked on save. In SQL Server with EF Core I use a rowversion column, and EF Core throws DbUpdateConcurrencyException on conflict, which I handle by reloading or asking the user. Pessimistic concurrency locks data during the transaction. For typical web apps with many readers and occasional same-record updates I prefer optimistic; for highly contested operations I evaluate pessimistic locking. It depends on conflict frequency and the cost of a conflict.\"\n\nMistakes to avoid:\n\n- Ignoring DbUpdateConcurrencyException\n- Holding locks while a user edits a form\n- Blindly retrying and overwriting someone's work"
+    ],
+    [
+     "Stored procedures vs functions",
+     "Senior",
+     [
+      "multiple statements",
+      "change data",
+      "transactions",
+      "returns value or table",
+      "used in SELECT",
+      "not all logic in the database"
+     ],
+     "In plain words:\nA stored procedure is named SQL saved in the database and called by name; it can run several statements, change data and manage transactions. A function returns a value or a table and can be used inside a SELECT, but has limits on changing data.\n\nJargon explained:\n\n- Parameterised: Values passed separately from the SQL text, which blocks SQL injection\n- Plan caching: SQL Server may reuse a procedure's compiled plan\n- Scalar function: Returns a single value\n- Table-valued function: Returns a table you can query\n\nReal scenario:\nA claim settlement procedure validates status, updates the claim, inserts a payment record and updates settlement status in one transaction. It still can't include the external payment provider call. A function like GetClaimCount(@CustomerId) can be used inside a SELECT.\n\nSay this:\n\"A stored procedure is reusable SQL stored in the database; it can take parameters, run multiple statements and handle transactions. I use them for complex joins, reporting or database-heavy operations and existing enterprise integrations, called through ADO.NET, Dapper or EF Core. I don't move all business logic into the database because of maintainability and testability, and performance still depends on query design and indexes. A function returns a scalar or table and can be used inside queries, with restrictions on side effects.\"\n\nMistakes to avoid:\n\n- \"Stored procedures are always faster\"\n- Concatenating user input into dynamic SQL\n- Huge procedures with too many jobs\n- Not version-controlling them"
+    ],
+    [
+     "Parameter sniffing and Query Store",
+     "Senior",
+     [
+      "Cached plan",
+      "Data skew",
+      "OPTION (RECOMPILE)",
+      "OPTIMIZE FOR",
+      "Plan regression",
+      "Plan forcing"
+     ],
+     "In plain words:\nParameter sniffing: SQL Server builds and caches a plan using the first parameter values it sees; that plan can be terrible for very different values later. Query Store records queries, their plans and runtime stats over time, so you can spot when a plan changed and things got slower.\n\nJargon explained:\n\n- Cached plan: A compiled plan SQL Server reuses to save CPU\n- Data skew: Some values have far more rows than others\n- OPTION (RECOMPILE): Compile a fresh plan every run (costs CPU)\n- OPTIMIZE FOR: Compile the plan for a chosen representative value\n- Plan regression: A query getting slower because its plan changed\n- Plan forcing: Telling SQL Server to always use a specific known-good plan\n\nReal scenario:\nA procedure usually runs in 100 ms but takes 15 seconds for one big corporate customer with 2 million claims, because the cached plan was built for a customer with 2 claims. Query Store shows two different plans and when the slow one appeared. Options: recompile that statement, OPTIMIZE FOR a typical value, restructure the query, or update statistics.\n\nSay this:\n\"Parameter sniffing is when SQL Server compiles a parameterised query using the first parameter values and caches that plan, which can be poor for values with very different data distribution. I check actual plans, Query Store history, statistics and parameter distribution, then choose between restructuring, OPTION RECOMPILE, OPTIMIZE FOR or other plan management, based on measured workload. Query Store captures query text, plans and runtime stats over time; I use it to find expensive queries and plan regressions after deployments, and I force plans only cautiously.\"\n\nMistakes to avoid:\n\n- Recompiling everything\n- Assuming every slow query is parameter sniffing\n- Forcing a plan without understanding why it's better"
+    ],
+    [
+     "Pagination for large datasets",
+     "Senior",
+     [
+      "Offset pagination",
+      "Keyset / cursor pagination",
+      "Deterministic order",
+      "Max page size"
+     ],
+     "In plain words:\nDon't return 100,000 rows at once; return a page (say 20). Offset pagination skips N rows; keyset (cursor) pagination continues \"after the last ID I saw\".\n\nJargon explained:\n\n- Offset pagination: Skip(page × size).Take(size); simple but slow for deep pages\n- Keyset / cursor pagination: WHERE Id > @lastId ORDER BY Id; fast at any depth\n- Deterministic order: A unique tie-breaker so pages don't overlap or skip rows\n- Max page size: A server-side cap so nobody requests a million rows\n\nReal scenario:\nA claims search over millions of rows uses offset for normal numbered pages. An infinite-scroll activity feed uses keyset pagination, because page 5,000 with offset would make SQL read and throw away 100,000 rows.\n\nSay this:\n\"I never return a whole large dataset. For page-based navigation I use OrderBy with a unique tie-breaker, then Skip and Take. For large datasets browsed sequentially I use keyset pagination to avoid expensive large offsets. I project only needed columns, index the sort columns and enforce a maximum page size.\"\n\nMistakes to avoid:\n\n- Skip without OrderBy\n- Non-unique sort with no tie-breaker\n- No maximum page size"
+    ],
+    [
+     "SQL injection, DELETE vs TRUNCATE vs DROP, UNION vs UNION ALL, EXISTS vs IN, partitioning",
+     "Senior",
+     [
+      "SQL injection",
+      "DELETE",
+      "TRUNCATE",
+      "DROP",
+      "UNION vs UNION ALL",
+      "EXISTS vs IN"
+     ],
+     "In plain words:\nQuick-fire SQL questions that often come up together.\n\nJargon explained:\n\n- SQL injection: User input changes your SQL's meaning, for example ' OR 1=1 --; prevented by parameterised queries, EF Core LINQ and least-privilege accounts\n- DELETE: Removes chosen rows (WHERE allowed), logs each row\n- TRUNCATE: Removes all rows quickly, resets the identity counter, no WHERE, restricted with foreign keys; can still be rolled back in a transaction\n- DROP: Removes the whole table definition\n- UNION vs UNION ALL: UNION removes duplicates (extra work); UNION ALL keeps them and is usually faster\n- EXISTS vs IN: EXISTS checks whether a match exists; IN compares to a list. Beware NOT IN with NULLs, which can return nothing; prefer NOT EXISTS\n- Partitioning: Splitting one big table into partitions (for example by year) inside one database; helps archiving, maintenance and partition elimination. Different from sharding, which spreads data across servers\n\nReal scenario:\nA login query built as \"...WHERE Email = '\" + input + \"'\" lets an attacker log in as anyone. Rewriting it with a Dapper parameter (@Email) treats the input as data, never as SQL. A finance company partitions 500 million transactions by year so old years can be archived by switching partitions out.\n\nSay this:\nAnswer each in one or two sentences with one practical consequence, for example: \"NOT IN returns no rows if the subquery contains a NULL, so for anti-joins I use NOT EXISTS.\"\n\nMistakes to avoid:\n\n- Building SQL with string concatenation\n- Assuming TRUNCATE can't be rolled back\n- Confusing partitioning with sharding"
+    ],
+    [
+     "Second-highest amount?",
+     "Quick-fire",
+     [
+      "Second-highest amount",
+      "SELECT MAX(ClaimAmount) FROM Claims WHER"
+     ],
+     "Answer: SELECT MAX(ClaimAmount) FROM Claims WHERE ClaimAmount < (SELECT MAX(ClaimAmount) FROM Claims), or DENSE_RANK = 2\n\nReal scenario (for this group of questions): Interviewers often hand you a whiteboard and two tables (Customers, Claims) and ask for two or three of these in a row."
+    ],
+    [
+     "Duplicate emails?",
+     "Quick-fire",
+     [
+      "Duplicate emails",
+      "GROUP BY Email HAVING COUNT(*) > 1"
+     ],
+     "Answer: GROUP BY Email HAVING COUNT(*) > 1\n\nReal scenario (for this group of questions): Interviewers often hand you a whiteboard and two tables (Customers, Claims) and ask for two or three of these in a row."
+    ],
+    [
+     "Customers with no claims?",
+     "Quick-fire",
+     [
+      "Customers with no claims",
+      "LEFT JOIN Claims and WHERE ClaimId IS NU"
+     ],
+     "Answer: LEFT JOIN Claims and WHERE ClaimId IS NULL, or NOT EXISTS\n\nReal scenario (for this group of questions): Interviewers often hand you a whiteboard and two tables (Customers, Claims) and ask for two or three of these in a row."
+    ],
+    [
+     "Latest claim per customer?",
+     "Quick-fire",
+     [
+      "Latest claim per customer",
+      "ROW_NUMBER() OVER (PARTITION BY Customer"
+     ],
+     "Answer: ROW_NUMBER() OVER (PARTITION BY CustomerId ORDER BY CreatedDate DESC, ClaimId DESC) and keep rn = 1\n\nReal scenario (for this group of questions): Interviewers often hand you a whiteboard and two tables (Customers, Claims) and ask for two or three of these in a row."
+    ],
+    [
+     "Top 3 claims per customer?",
+     "Quick-fire",
+     [
+      "Top 3 claims per customer",
+      "Same pattern ordered by amount, keep rn "
+     ],
+     "Answer: Same pattern ordered by amount, keep rn <= 3\n\nReal scenario (for this group of questions): Interviewers often hand you a whiteboard and two tables (Customers, Claims) and ask for two or three of these in a row."
+    ],
+    [
+     "Total approved per customer?",
+     "Quick-fire",
+     [
+      "Total approved per customer",
+      "WHERE Status = 'Approved' GROUP BY Custo"
+     ],
+     "Answer: WHERE Status = 'Approved' GROUP BY CustomerId with SUM(ClaimAmount)\n\nReal scenario (for this group of questions): Interviewers often hand you a whiteboard and two tables (Customers, Claims) and ask for two or three of these in a row."
+    ],
+    [
+     "Salary above department average?",
+     "Quick-fire",
+     [
+      "Salary above department average",
+      "AVG(Salary) OVER (PARTITION BY Departmen"
+     ],
+     "Answer: AVG(Salary) OVER (PARTITION BY DepartmentId) in a subquery, then filter Salary > average\n\nReal scenario (for this group of questions): Interviewers often hand you a whiteboard and two tables (Customers, Claims) and ask for two or three of these in a row."
+    ],
+    [
+     "More than five claims?",
+     "Quick-fire",
+     [
+      "More than five claims",
+      "GROUP BY CustomerId HAVING COUNT(*) > 5"
+     ],
+     "Answer: GROUP BY CustomerId HAVING COUNT(*) > 5\n\nReal scenario (for this group of questions): Interviewers often hand you a whiteboard and two tables (Customers, Claims) and ask for two or three of these in a row."
+    ],
+    [
+     "Find the second (or Nth) highest salary",
+     "Code",
+     [
+      "DENSE_RANK",
+      "OVER ORDER BY Salary DESC",
+      "ties share a rank",
+      "MAX with subquery"
+     ],
+     "```\n-- SQL Server and Oracle (window function)\nSELECT Salary FROM (\nSELECT Salary, DENSE_RANK() OVER (ORDER BY Salary DESC) AS rnk\nFROM Employees) t\nWHERE rnk = 2;\n\n-- simple version\nSELECT MAX(Salary) FROM Employees\nWHERE Salary Explain why DENSE_RANK: ties share a rank and the next rank isn't skipped."
+    ],
+    [
+     "Find and delete duplicate rows",
+     "Code",
+     [
+      "GROUP BY HAVING",
+      "ROW_NUMBER PARTITION BY",
+      "CTE",
+      "DELETE WHERE rn > 1"
+     ],
+     "```\nSELECT Email, COUNT(*) FROM Users\nGROUP BY Email HAVING COUNT(*) > 1;\n\nWITH d AS (\nSELECT *, ROW_NUMBER() OVER (PARTITION BY Email ORDER BY Id) AS rn\nFROM Users)\nDELETE FROM d WHERE rn > 1; -- SQL Server\n```"
+    ],
+    [
+     "SQL Server vs Oracle differences you've met?",
+     "Core",
+     [
+      "T-SQL vs PL/SQL",
+      "TOP vs FETCH FIRST",
+      "IDENTITY vs SEQUENCE",
+      "NVARCHAR vs VARCHAR2",
+      "ISNULL vs NVL",
+      "empty string is NULL in Oracle"
+     ],
+     "Topic | SQL Server | Oracle\nLanguage | T-SQL | PL/SQL\nFirst N rows | TOP 10 | FETCH FIRST 10 ROWS ONLY\nAuto id | IDENTITY, SEQUENCE | SEQUENCE, IDENTITY (12c+)\nStrings | NVARCHAR | VARCHAR2\nNull check | ISNULL | NVL\nEmpty string | is a value | treated as NULL"
+    ],
+    [
+     "Views, triggers?",
+     "Basic",
+     [
+      "view",
+      "indexed view",
+      "trigger"
+     ],
+     "A view is a saved SELECT that acts like a virtual table: hides complexity and limits which columns users see. An indexed view stores the result for speed. A trigger is code that runs automatically on INSERT, UPDATE or DELETE (e.g. writing an audit row). Use triggers sparingly: hidden logic, harder debugging, performance cost."
+    ],
+    [
+     "Subqueries and correlated subqueries?",
+     "Core",
+     [
+      "query inside a query",
+      "refers to the outer row",
+      "runs per row",
+      "rewrite as JOIN or EXISTS"
+     ],
+     "A subquery is a query inside another: WHERE PolicyId IN (SELECT Id FROM Policies WHERE Type = 'Health'). A correlated subquery refers to the outer row and runs per row, which can be slow; often rewritten as a JOIN, EXISTS or window function."
+    ],
+    [
+     "Find customers without claims",
+     "Code",
+     [
+      "NOT IN",
+      "LEFT",
+      "JOIN",
+      "keep"
+     ],
+     "```\n-- LEFT JOIN, keep rows with no match\nSELECT c.Id, c.Name\nFROM Customers c\nLEFT JOIN Claims cl ON cl.CustomerId = c.Id\nWHERE cl.Id IS NULL;\n\n-- or NOT EXISTS (handles NULLs safely, often fastest)\nSELECT c.Id, c.Name FROM Customers c\nWHERE NOT EXISTS (SELECT 1 FROM Claims cl WHERE cl.CustomerId = c.Id);\n```\nAvoid NOT IN with a subquery that can return NULL: it returns no rows at all."
+    ],
+    [
+     "Transaction management in SQL Server?",
+     "Core",
+     [
+      "XACT_ABORT ON",
+      "XACT",
+      "ABORT",
+      "BEGIN"
+     ],
+     "```\nSET XACT_ABORT ON;\nBEGIN TRY\nBEGIN TRANSACTION;\nUPDATE Accounts SET Balance -= 100 WHERE Id = 1;\nUPDATE Accounts SET Balance += 100 WHERE Id = 2;\nCOMMIT;\nEND TRY\nBEGIN CATCH\nIF @@TRANCOUNT > 0 ROLLBACK;\nTHROW;\nEND CATCH\n```\nXACT_ABORT ON makes any error roll back the whole transaction. Keep transactions short to reduce locking."
+    ]
+   ]
+  }
+ ]
+}

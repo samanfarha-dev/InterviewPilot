@@ -1,0 +1,581 @@
+{
+ "id": "azure",
+ "title": "Microsoft Azure for developers",
+ "icon": "☁️",
+ "minutesPerDay": 60,
+ "summary": "Build, deploy and run .NET apps on Azure, following the Azure developer certification skills, plus Azure AI services.",
+ "phases": [
+  {
+   "name": "Azure basics",
+   "days": "1–10",
+   "source": "Microsoft Learn: Azure fundamentals",
+   "description": "Accounts, regions, resource groups, the portal, CLI and infrastructure as code."
+  },
+  {
+   "name": "Compute and hosting",
+   "days": "11–24",
+   "source": "Microsoft Learn: Azure developer path",
+   "description": "App Service, Functions, containers, Container Apps and AKS for .NET apps."
+  },
+  {
+   "name": "Data and storage",
+   "days": "25–36",
+   "source": "Microsoft Learn: Azure developer path",
+   "description": "Blob storage, Azure SQL, Cosmos DB, Redis and messaging."
+  },
+  {
+   "name": "Security, monitoring and DevOps",
+   "days": "37–50",
+   "source": "Microsoft Learn: Azure developer path",
+   "description": "Entra ID, Key Vault, managed identity, Application Insights and CI/CD."
+  },
+  {
+   "name": "Azure AI and certification prep",
+   "days": "51–60",
+   "source": "Microsoft Learn: Azure AI",
+   "description": "Azure OpenAI, AI Search, a full project, and practice exams."
+  }
+ ],
+ "days": [
+  {
+   "day": 1,
+   "phase": 0,
+   "title": "What Azure is and how it is organised",
+   "reference": "Learn: Azure fundamentals",
+   "learn": "Tenants, subscriptions, resource groups, regions, availability zones.",
+   "practice": "Create a free account and a resource group in the portal.",
+   "lesson": null
+  },
+  {
+   "day": 2,
+   "phase": 0,
+   "title": "Azure CLI and PowerShell",
+   "reference": "Learn: Azure CLI",
+   "learn": "Sign in, set subscription, create and list resources from the terminal.",
+   "practice": "Create and delete a storage account using only the CLI.",
+   "lesson": null
+  },
+  {
+   "day": 3,
+   "phase": 0,
+   "title": "Pricing and cost management",
+   "reference": "Learn: cost management",
+   "learn": "Pricing calculator, budgets, alerts, tags.",
+   "practice": "Set a budget alert of a small amount on your subscription.",
+   "lesson": null
+  },
+  {
+   "day": 4,
+   "phase": 0,
+   "title": "Azure Resource Manager and Bicep",
+   "reference": "Learn: Bicep",
+   "learn": "Declarative templates, parameters, modules, what-if.",
+   "practice": "Write a Bicep file that creates a storage account.",
+   "lesson": null
+  },
+  {
+   "day": 5,
+   "phase": 0,
+   "title": "Networking basics",
+   "reference": "Learn: virtual networks",
+   "learn": "VNets, subnets, NSGs, private endpoints, DNS.",
+   "practice": "Draw a VNet with a web subnet and a data subnet.",
+   "lesson": null
+  },
+  {
+   "day": 6,
+   "phase": 0,
+   "title": "Identity basics: Entra ID",
+   "reference": "Learn: Microsoft Entra ID",
+   "learn": "Users, groups, app registrations, service principals.",
+   "practice": "Register an app in Entra ID and note its IDs.",
+   "lesson": null
+  },
+  {
+   "day": 7,
+   "phase": 0,
+   "title": "Role-based access control",
+   "reference": "Learn: Azure RBAC",
+   "learn": "Roles, scopes, least privilege, built-in vs custom roles.",
+   "practice": "Give a test user Reader on one resource group.",
+   "lesson": null
+  },
+  {
+   "day": 8,
+   "phase": 0,
+   "title": "Azure Developer CLI (azd)",
+   "reference": "Learn: azd",
+   "learn": "Templates, azd up, environments.",
+   "practice": "Deploy a sample .NET template with azd up, then azd down.",
+   "lesson": null
+  },
+  {
+   "day": 9,
+   "phase": 0,
+   "title": "Well-Architected Framework",
+   "reference": "Azure Well-Architected",
+   "learn": "Reliability, security, cost, operations, performance pillars.",
+   "practice": "Review a past project against the five pillars.",
+   "lesson": null
+  },
+  {
+   "day": 10,
+   "phase": 0,
+   "title": "Review week",
+   "reference": "Your notes",
+   "learn": "Summarise each service you met in one line.",
+   "practice": "Rebuild days 4 and 8 from memory.",
+   "lesson": null
+  },
+  {
+   "day": 11,
+   "phase": 1,
+   "title": "App Service fundamentals",
+   "reference": "Learn: App Service",
+   "learn": "Plans, tiers, deployment, configuration, scaling.",
+   "practice": "Deploy an ASP.NET Core API to App Service.",
+   "lesson": null
+  },
+  {
+   "day": 12,
+   "phase": 1,
+   "title": "App Service: slots and settings",
+   "reference": "Learn: App Service",
+   "learn": "Deployment slots, swap, app settings, connection strings.",
+   "practice": "Deploy to a staging slot and swap to production.",
+   "lesson": null
+  },
+  {
+   "day": 13,
+   "phase": 1,
+   "title": "App Service: scaling and diagnostics",
+   "reference": "Learn: App Service",
+   "learn": "Autoscale rules, health checks, log streaming.",
+   "practice": "Add an autoscale rule and a health check endpoint.",
+   "lesson": null
+  },
+  {
+   "day": 14,
+   "phase": 1,
+   "title": "Azure Functions basics",
+   "reference": "Learn: Azure Functions",
+   "learn": "Triggers, bindings, isolated worker model, plans.",
+   "practice": "Write an HTTP-triggered C# function and run it locally.",
+   "lesson": null
+  },
+  {
+   "day": 15,
+   "phase": 1,
+   "title": "Functions with queues and timers",
+   "reference": "Learn: Azure Functions",
+   "learn": "Queue, timer and Blob triggers, retries, poison queues.",
+   "practice": "Build a function that processes uploaded files from Blob storage.",
+   "lesson": null
+  },
+  {
+   "day": 16,
+   "phase": 1,
+   "title": "Durable Functions",
+   "reference": "Learn: Durable Functions",
+   "learn": "Orchestrations, activities, fan-out/fan-in, human approval.",
+   "practice": "Build an approval workflow with a timeout.",
+   "lesson": null
+  },
+  {
+   "day": 17,
+   "phase": 1,
+   "title": "Containers and Docker for .NET",
+   "reference": "Docker + .NET docs",
+   "learn": "Dockerfile, multi-stage builds, images, tags.",
+   "practice": "Containerise your API and run it locally.",
+   "lesson": null
+  },
+  {
+   "day": 18,
+   "phase": 1,
+   "title": "Azure Container Registry",
+   "reference": "Learn: ACR",
+   "learn": "Push, pull, tasks, managed identity pull.",
+   "practice": "Push your API image to ACR.",
+   "lesson": null
+  },
+  {
+   "day": 19,
+   "phase": 1,
+   "title": "Azure Container Apps",
+   "reference": "Learn: Container Apps",
+   "learn": "Revisions, ingress, scaling rules, Dapr basics.",
+   "practice": "Deploy your image to Container Apps with HTTP scaling.",
+   "lesson": null
+  },
+  {
+   "day": 20,
+   "phase": 1,
+   "title": "AKS fundamentals",
+   "reference": "Learn: AKS",
+   "learn": "Clusters, node pools, pods, deployments, services.",
+   "practice": "Create a small AKS cluster and deploy your image.",
+   "lesson": null
+  },
+  {
+   "day": 21,
+   "phase": 1,
+   "title": "AKS operations",
+   "reference": "Learn: AKS",
+   "learn": "Ingress, autoscaling, workload identity, upgrades.",
+   "practice": "Add an ingress and an HPA to your deployment.",
+   "lesson": null
+  },
+  {
+   "day": 22,
+   "phase": 1,
+   "title": "API Management",
+   "reference": "Learn: API Management",
+   "learn": "Gateways, policies, rate limits, versioning, developer portal.",
+   "practice": "Put your API behind APIM with a rate-limit policy.",
+   "lesson": null
+  },
+  {
+   "day": 23,
+   "phase": 1,
+   "title": "Event Grid and event-driven apps",
+   "reference": "Learn: Event Grid",
+   "learn": "Topics, subscriptions, filters, CloudEvents.",
+   "practice": "React to Blob uploads with Event Grid and a function.",
+   "lesson": null
+  },
+  {
+   "day": 24,
+   "phase": 1,
+   "title": "Review: compute choice",
+   "reference": "Azure compute decision tree",
+   "learn": "When to choose each hosting option.",
+   "practice": "Pick hosting for 5 example apps and justify.",
+   "lesson": null
+  },
+  {
+   "day": 25,
+   "phase": 2,
+   "title": "Blob storage",
+   "reference": "Learn: Blob storage",
+   "learn": "Containers, tiers, SAS, lifecycle rules, SDK.",
+   "practice": "Upload and download blobs from a .NET app.",
+   "lesson": null
+  },
+  {
+   "day": 26,
+   "phase": 2,
+   "title": "Azure SQL Database",
+   "reference": "Learn: Azure SQL",
+   "learn": "Tiers, serverless, elastic pools, firewall, backups.",
+   "practice": "Create Azure SQL and connect EF Core to it.",
+   "lesson": null
+  },
+  {
+   "day": 27,
+   "phase": 2,
+   "title": "Azure SQL performance and security",
+   "reference": "Learn: Azure SQL",
+   "learn": "Query Store, indexes, Entra auth, TDE.",
+   "practice": "Switch your app to passwordless Entra authentication.",
+   "lesson": null
+  },
+  {
+   "day": 28,
+   "phase": 2,
+   "title": "Cosmos DB basics",
+   "reference": "Learn: Cosmos DB",
+   "learn": "APIs, containers, partition keys, request units.",
+   "practice": "Store and query orders in Cosmos DB from .NET.",
+   "lesson": null
+  },
+  {
+   "day": 29,
+   "phase": 2,
+   "title": "Cosmos DB design",
+   "reference": "Learn: Cosmos DB",
+   "learn": "Choosing partition keys, consistency levels, change feed.",
+   "practice": "Pick a partition key for a chat app and test it.",
+   "lesson": null
+  },
+  {
+   "day": 30,
+   "phase": 2,
+   "title": "Azure Cache for Redis",
+   "reference": "Learn: Redis",
+   "learn": "Cache-aside, sessions, expiration, IDistributedCache.",
+   "practice": "Add Redis caching to your API.",
+   "lesson": null
+  },
+  {
+   "day": 31,
+   "phase": 2,
+   "title": "Service Bus",
+   "reference": "Learn: Service Bus",
+   "learn": "Queues, topics, sessions, dead-lettering, transactions.",
+   "practice": "Send and process order messages with retries.",
+   "lesson": null
+  },
+  {
+   "day": 32,
+   "phase": 2,
+   "title": "Event Hubs",
+   "reference": "Learn: Event Hubs",
+   "learn": "Partitions, consumer groups, capture, Kafka endpoint.",
+   "practice": "Stream telemetry events and read them back.",
+   "lesson": null
+  },
+  {
+   "day": 33,
+   "phase": 2,
+   "title": "Choosing a data store",
+   "reference": "Azure data store decision guide",
+   "learn": "Relational vs document vs key-value vs blob.",
+   "practice": "Choose storage for 5 example features.",
+   "lesson": null
+  },
+  {
+   "day": 34,
+   "phase": 2,
+   "title": "Backup, DR and geo-replication",
+   "reference": "Learn: business continuity",
+   "learn": "RPO, RTO, geo-redundant storage, failover groups.",
+   "practice": "Design DR for your API and database.",
+   "lesson": null
+  },
+  {
+   "day": 35,
+   "phase": 2,
+   "title": "Data project day",
+   "reference": "Your app",
+   "learn": "Combine SQL, Blob and Redis.",
+   "practice": "Build an upload-and-list feature using all three.",
+   "lesson": null
+  },
+  {
+   "day": 36,
+   "phase": 2,
+   "title": "Review week",
+   "reference": "Your notes",
+   "learn": "Revise storage limits and pricing models.",
+   "practice": "Quiz yourself on 20 data questions.",
+   "lesson": null
+  },
+  {
+   "day": 37,
+   "phase": 3,
+   "title": "Managed identity",
+   "reference": "Learn: managed identities",
+   "learn": "System vs user-assigned, DefaultAzureCredential.",
+   "practice": "Remove all secrets from your app using managed identity.",
+   "lesson": null
+  },
+  {
+   "day": 38,
+   "phase": 3,
+   "title": "Key Vault",
+   "reference": "Learn: Key Vault",
+   "learn": "Secrets, keys, certificates, access policies vs RBAC.",
+   "practice": "Load app configuration from Key Vault.",
+   "lesson": null
+  },
+  {
+   "day": 39,
+   "phase": 3,
+   "title": "App Configuration and feature flags",
+   "reference": "Learn: App Configuration",
+   "learn": "Central settings, feature flags, refresh.",
+   "practice": "Turn a feature on and off without redeploying.",
+   "lesson": null
+  },
+  {
+   "day": 40,
+   "phase": 3,
+   "title": "Authentication for APIs",
+   "reference": "Learn: Microsoft identity platform",
+   "learn": "MSAL, scopes, JWT validation, Microsoft.Identity.Web.",
+   "practice": "Protect your API with Entra ID tokens.",
+   "lesson": null
+  },
+  {
+   "day": 41,
+   "phase": 3,
+   "title": "Application Insights",
+   "reference": "Learn: Application Insights",
+   "learn": "Requests, dependencies, exceptions, live metrics.",
+   "practice": "Add App Insights and find your slowest request.",
+   "lesson": null
+  },
+  {
+   "day": 42,
+   "phase": 3,
+   "title": "Log Analytics and KQL",
+   "reference": "Learn: KQL",
+   "learn": "Workspaces, KQL queries, alerts, workbooks.",
+   "practice": "Write 5 KQL queries for errors and latency.",
+   "lesson": null
+  },
+  {
+   "day": 43,
+   "phase": 3,
+   "title": "OpenTelemetry on Azure",
+   "reference": "Azure Monitor OpenTelemetry docs",
+   "learn": "Distro setup, custom spans and metrics.",
+   "practice": "Add a custom span around a slow operation.",
+   "lesson": null
+  },
+  {
+   "day": 44,
+   "phase": 3,
+   "title": "Azure DevOps pipelines",
+   "reference": "Learn: Azure Pipelines",
+   "learn": "YAML pipelines, stages, environments, approvals.",
+   "practice": "Build and deploy your API with a YAML pipeline.",
+   "lesson": null
+  },
+  {
+   "day": 45,
+   "phase": 3,
+   "title": "GitHub Actions to Azure",
+   "reference": "GitHub Actions docs",
+   "learn": "OIDC federation, azure/login, deploy actions.",
+   "practice": "Deploy on push with no stored secrets.",
+   "lesson": null
+  },
+  {
+   "day": 46,
+   "phase": 3,
+   "title": "Infrastructure as code in pipelines",
+   "reference": "Learn: Bicep in pipelines",
+   "learn": "What-if, deploy stages, environments.",
+   "practice": "Deploy your Bicep files from the pipeline.",
+   "lesson": null
+  },
+  {
+   "day": 47,
+   "phase": 3,
+   "title": "Defender for Cloud and security posture",
+   "reference": "Learn: Defender for Cloud",
+   "learn": "Secure score, recommendations, policies.",
+   "practice": "Fix three security recommendations in your subscription.",
+   "lesson": null
+  },
+  {
+   "day": 48,
+   "phase": 3,
+   "title": "Azure Policy and governance",
+   "reference": "Learn: Azure Policy",
+   "learn": "Policies, initiatives, tags, management groups.",
+   "practice": "Require a tag on all new resources.",
+   "lesson": null
+  },
+  {
+   "day": 49,
+   "phase": 3,
+   "title": "Production readiness checklist",
+   "reference": "Azure Well-Architected",
+   "learn": "Health checks, alerts, scaling, backups, runbooks.",
+   "practice": "Write a go-live checklist for your API.",
+   "lesson": null
+  },
+  {
+   "day": 50,
+   "phase": 3,
+   "title": "Review week",
+   "reference": "Your notes",
+   "learn": "Revise identity and monitoring.",
+   "practice": "Explain managed identity to a friend in 3 minutes.",
+   "lesson": null
+  },
+  {
+   "day": 51,
+   "phase": 4,
+   "title": "Azure OpenAI and AI Foundry basics",
+   "reference": "Learn: Azure AI Foundry",
+   "learn": "Deployments, models, quotas, content filters.",
+   "practice": "Call a deployed model from a .NET console app.",
+   "lesson": null
+  },
+  {
+   "day": 52,
+   "phase": 4,
+   "title": "Azure AI Search",
+   "reference": "Learn: Azure AI Search",
+   "learn": "Indexes, vector fields, hybrid search, semantic ranker.",
+   "practice": "Index a set of PDFs and search them.",
+   "lesson": null
+  },
+  {
+   "day": 53,
+   "phase": 4,
+   "title": "RAG on Azure",
+   "reference": "Azure RAG reference architecture",
+   "learn": "Chunking, embeddings, retrieval, grounding, citations.",
+   "practice": "Build a small 'chat with your docs' API.",
+   "lesson": null
+  },
+  {
+   "day": 54,
+   "phase": 4,
+   "title": "Other Azure AI services",
+   "reference": "Learn: Azure AI services",
+   "learn": "Document Intelligence, Speech, Language, Vision.",
+   "practice": "Extract fields from an invoice with Document Intelligence.",
+   "lesson": null
+  },
+  {
+   "day": 55,
+   "phase": 4,
+   "title": "Responsible AI on Azure",
+   "reference": "Microsoft Responsible AI",
+   "learn": "Content safety, evaluation, monitoring, data privacy.",
+   "practice": "Add Content Safety checks to your chat API.",
+   "lesson": null
+  },
+  {
+   "day": 56,
+   "phase": 4,
+   "title": "Capstone: plan",
+   "reference": "Your idea",
+   "learn": "Design an end-to-end Azure app.",
+   "practice": "Write the architecture and a Bicep outline.",
+   "lesson": null
+  },
+  {
+   "day": 57,
+   "phase": 4,
+   "title": "Capstone: build",
+   "reference": "Your idea",
+   "learn": "Build the core feature.",
+   "practice": "Deploy the first version with a pipeline.",
+   "lesson": null
+  },
+  {
+   "day": 58,
+   "phase": 4,
+   "title": "Capstone: finish and document",
+   "reference": "Your idea",
+   "learn": "Monitoring, README, diagram.",
+   "practice": "Publish the repo and a short demo video.",
+   "lesson": null
+  },
+  {
+   "day": 59,
+   "phase": 4,
+   "title": "Practice exam 1",
+   "reference": "Microsoft Learn practice assessment",
+   "learn": "Timed practice questions.",
+   "practice": "Note every wrong answer and revise it.",
+   "lesson": null
+  },
+  {
+   "day": 60,
+   "phase": 4,
+   "title": "Practice exam 2 and plan the real exam",
+   "reference": "Microsoft Learn practice assessment",
+   "learn": "Second attempt, then book the exam if ready.",
+   "practice": "Check the current exam code and skills outline before booking.",
+   "lesson": null
+  }
+ ]
+}

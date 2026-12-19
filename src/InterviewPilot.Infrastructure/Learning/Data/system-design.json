@@ -1,0 +1,581 @@
+{
+ "id": "system-design",
+ "title": "System design",
+ "icon": "🏗️",
+ "minutesPerDay": 60,
+ "summary": "Design systems the way senior engineers do: fundamentals, building blocks, classic interview designs, and AI-era systems.",
+ "phases": [
+  {
+   "name": "Fundamentals",
+   "days": "1–12",
+   "source": "DDIA Part I, System Design Interview Vol 1",
+   "description": "How to approach a design question, scale, latency, storage and the trade-offs behind them."
+  },
+  {
+   "name": "Building blocks",
+   "days": "13–28",
+   "source": "DDIA Part II, ByteByteGo",
+   "description": "Caching, queues, databases, sharding, replication and consistency: the parts every design is built from."
+  },
+  {
+   "name": "Classic designs",
+   "days": "29–44",
+   "source": "System Design Interview Vol 1 and 2",
+   "description": "Practise the designs interviewers ask most, out loud, with numbers."
+  },
+  {
+   "name": "Distributed and .NET at scale",
+   "days": "45–54",
+   "source": "DDIA Part III, Microsoft architecture guides",
+   "description": "Microservices, events, sagas, observability and running .NET systems on Azure."
+  },
+  {
+   "name": "AI-era systems and mock interviews",
+   "days": "55–60",
+   "source": "Anthropic and Azure AI docs",
+   "description": "Design RAG and agent systems, then run full mock interviews."
+  }
+ ],
+ "days": [
+  {
+   "day": 1,
+   "phase": 0,
+   "title": "How to answer a design question",
+   "reference": "SDI Vol 1 Ch 3",
+   "learn": "The 4-step framework: clarify, estimate, design, deep dive.",
+   "practice": "Write your own one-page checklist for any design question.",
+   "lesson": null
+  },
+  {
+   "day": 2,
+   "phase": 0,
+   "title": "Back-of-the-envelope estimates",
+   "reference": "SDI Vol 1 Ch 2",
+   "learn": "Powers of two, latency numbers, QPS and storage maths.",
+   "practice": "Estimate QPS and storage for a photo-sharing app with 10M users.",
+   "lesson": null
+  },
+  {
+   "day": 3,
+   "phase": 0,
+   "title": "Scaling from one user to millions",
+   "reference": "SDI Vol 1 Ch 1",
+   "learn": "Vertical vs horizontal scaling, load balancers, stateless web tier.",
+   "practice": "Draw the journey from one server to a multi-region setup.",
+   "lesson": null
+  },
+  {
+   "day": 4,
+   "phase": 0,
+   "title": "Latency, throughput and percentiles",
+   "reference": "DDIA Ch 1",
+   "learn": "p50, p95, p99, tail latency and why averages lie.",
+   "practice": "Explain why p99 matters for a checkout API in 5 sentences.",
+   "lesson": null
+  },
+  {
+   "day": 5,
+   "phase": 0,
+   "title": "Reliability, availability and SLAs",
+   "reference": "DDIA Ch 1",
+   "learn": "Faults vs failures, nines of availability, SLO, SLA, error budgets.",
+   "practice": "Work out allowed downtime per month for 99.9% and 99.99%.",
+   "lesson": null
+  },
+  {
+   "day": 6,
+   "phase": 0,
+   "title": "Data models: relational vs document vs graph",
+   "reference": "DDIA Ch 2",
+   "learn": "When each model fits, joins vs embedding, schema-on-read.",
+   "practice": "Model an online course platform in SQL and as JSON documents.",
+   "lesson": null
+  },
+  {
+   "day": 7,
+   "phase": 0,
+   "title": "Storage engines and indexes",
+   "reference": "DDIA Ch 3",
+   "learn": "B-trees vs LSM-trees, write amplification, covering indexes.",
+   "practice": "Explain why Cassandra writes fast and SQL Server reads fast.",
+   "lesson": null
+  },
+  {
+   "day": 8,
+   "phase": 0,
+   "title": "Encoding and API contracts",
+   "reference": "DDIA Ch 4",
+   "learn": "JSON, Protobuf, Avro, schema evolution and compatibility.",
+   "practice": "Design a versioned order event that old consumers can still read.",
+   "lesson": null
+  },
+  {
+   "day": 9,
+   "phase": 0,
+   "title": "REST vs gRPC vs GraphQL",
+   "reference": "Microsoft gRPC docs",
+   "learn": "Contracts, HTTP/2, streaming, browser support, when to pick each.",
+   "practice": "Build a tiny gRPC service in ASP.NET Core with one unary call.",
+   "lesson": null
+  },
+  {
+   "day": 10,
+   "phase": 0,
+   "title": "Networking basics for designers",
+   "reference": "ByteByteGo networking",
+   "learn": "DNS, TCP vs UDP, HTTP/1.1 vs 2 vs 3, TLS, CDNs.",
+   "practice": "Trace what happens when you type a URL, step by step.",
+   "lesson": null
+  },
+  {
+   "day": 11,
+   "phase": 0,
+   "title": "Load balancing in depth",
+   "reference": "SDI Vol 1 Ch 1",
+   "learn": "L4 vs L7, round robin, least connections, consistent hashing, health checks.",
+   "practice": "Compare Azure Front Door, Application Gateway and Load Balancer.",
+   "lesson": null
+  },
+  {
+   "day": 12,
+   "phase": 0,
+   "title": "Review: fundamentals mock",
+   "reference": "Your checklist",
+   "learn": "Re-read weak notes, list open questions.",
+   "practice": "Do a 30-minute mock: design a URL shortener out loud.",
+   "lesson": null
+  },
+  {
+   "day": 13,
+   "phase": 1,
+   "title": "Caching strategies",
+   "reference": "SDI Vol 1 Ch 1",
+   "learn": "Cache-aside, write-through, write-back, TTLs, eviction (LRU, LFU).",
+   "practice": "Add Redis cache-aside to an ASP.NET Core endpoint.",
+   "lesson": null
+  },
+  {
+   "day": 14,
+   "phase": 1,
+   "title": "Cache problems",
+   "reference": "ByteByteGo caching",
+   "learn": "Stampede, penetration, hot keys, invalidation, HybridCache.",
+   "practice": "Write how you would stop a cache stampede on a sale page.",
+   "lesson": null
+  },
+  {
+   "day": 15,
+   "phase": 1,
+   "title": "CDNs and edge caching",
+   "reference": "Azure Front Door docs",
+   "learn": "Static vs dynamic content, cache keys, purging, signed URLs.",
+   "practice": "Design image delivery for an e-commerce site.",
+   "lesson": null
+  },
+  {
+   "day": 16,
+   "phase": 1,
+   "title": "Message queues and pub/sub",
+   "reference": "DDIA Ch 11",
+   "learn": "Queues vs topics, at-least-once, ordering, back-pressure.",
+   "practice": "Compare Azure Service Bus queue and topic for order processing.",
+   "lesson": null
+  },
+  {
+   "day": 17,
+   "phase": 1,
+   "title": "Kafka and event streaming",
+   "reference": "Kafka docs, DDIA Ch 11",
+   "learn": "Partitions, offsets, consumer groups, retention, replay.",
+   "practice": "Decide partition keys for an order events topic and justify them.",
+   "lesson": null
+  },
+  {
+   "day": 18,
+   "phase": 1,
+   "title": "Replication",
+   "reference": "DDIA Ch 5",
+   "learn": "Leader-follower, multi-leader, leaderless, replication lag.",
+   "practice": "Explain read-your-writes and how to give it to users.",
+   "lesson": null
+  },
+  {
+   "day": 19,
+   "phase": 1,
+   "title": "Partitioning and sharding",
+   "reference": "DDIA Ch 6",
+   "learn": "Key range vs hash partitioning, hot spots, rebalancing.",
+   "practice": "Shard a multi-tenant SaaS database and plan a reshard.",
+   "lesson": null
+  },
+  {
+   "day": 20,
+   "phase": 1,
+   "title": "Transactions and isolation",
+   "reference": "DDIA Ch 7",
+   "learn": "ACID, isolation levels, lost updates, write skew, serializable.",
+   "practice": "Find the race in a seat-booking flow and fix it two ways.",
+   "lesson": null
+  },
+  {
+   "day": 21,
+   "phase": 1,
+   "title": "Distributed systems trouble",
+   "reference": "DDIA Ch 8",
+   "learn": "Unreliable networks, clocks, process pauses, split brain.",
+   "practice": "List what can go wrong between two services and a fix for each.",
+   "lesson": null
+  },
+  {
+   "day": 22,
+   "phase": 1,
+   "title": "Consistency and consensus",
+   "reference": "DDIA Ch 9",
+   "learn": "Linearizability, CAP, PACELC, Raft basics, leader election.",
+   "practice": "Explain CAP with a bank balance and a shopping cart example.",
+   "lesson": null
+  },
+  {
+   "day": 23,
+   "phase": 1,
+   "title": "Rate limiting",
+   "reference": "SDI Vol 1 Ch 4",
+   "learn": "Token bucket, leaky bucket, sliding window, distributed limits.",
+   "practice": "Design a rate limiter for a public API using Redis.",
+   "lesson": null
+  },
+  {
+   "day": 24,
+   "phase": 1,
+   "title": "Unique IDs at scale",
+   "reference": "SDI Vol 1 Ch 7",
+   "learn": "UUIDs, Snowflake IDs, database sequences, ordering needs.",
+   "practice": "Pick an ID scheme for orders and defend it.",
+   "lesson": null
+  },
+  {
+   "day": 25,
+   "phase": 1,
+   "title": "Search and inverted indexes",
+   "reference": "Elasticsearch / Azure AI Search docs",
+   "learn": "Tokenising, inverted index, ranking (BM25), relevance.",
+   "practice": "Design product search with filters and typo tolerance.",
+   "lesson": null
+  },
+  {
+   "day": 26,
+   "phase": 1,
+   "title": "Blob storage and big files",
+   "reference": "Azure Blob docs",
+   "learn": "Object storage, chunked upload, SAS tokens, lifecycle tiers.",
+   "practice": "Design resumable video upload for a learning site.",
+   "lesson": null
+  },
+  {
+   "day": 27,
+   "phase": 1,
+   "title": "Batch vs stream processing",
+   "reference": "DDIA Ch 10–11",
+   "learn": "MapReduce ideas, streams, windows, exactly-once claims.",
+   "practice": "Design daily sales reports and live dashboards for the same data.",
+   "lesson": null
+  },
+  {
+   "day": 28,
+   "phase": 1,
+   "title": "Review: building blocks quiz",
+   "reference": "Your notes",
+   "learn": "Summarise each block in one line with one trade-off.",
+   "practice": "Explain caching, queues and sharding to a friend in 10 minutes.",
+   "lesson": null
+  },
+  {
+   "day": 29,
+   "phase": 2,
+   "title": "Design a URL shortener",
+   "reference": "SDI Vol 1 Ch 8",
+   "learn": "Hashing vs counters, redirects, analytics, caching.",
+   "practice": "Full design with estimates, then list three failure cases.",
+   "lesson": null
+  },
+  {
+   "day": 30,
+   "phase": 2,
+   "title": "Design a news feed",
+   "reference": "SDI Vol 1 Ch 11",
+   "learn": "Fan-out on write vs read, ranking, celebrity problem.",
+   "practice": "Design the feed and explain the hybrid fan-out.",
+   "lesson": null
+  },
+  {
+   "day": 31,
+   "phase": 2,
+   "title": "Design a chat system",
+   "reference": "SDI Vol 1 Ch 12",
+   "learn": "WebSockets, SignalR, presence, message storage, ordering.",
+   "practice": "Design 1-to-1 and group chat with delivery receipts.",
+   "lesson": null
+  },
+  {
+   "day": 32,
+   "phase": 2,
+   "title": "Design a notification service",
+   "reference": "SDI Vol 1 Ch 10",
+   "learn": "Push, SMS, email providers, retries, preferences, dedup.",
+   "practice": "Design notifications for an insurance claims app.",
+   "lesson": null
+  },
+  {
+   "day": 33,
+   "phase": 2,
+   "title": "Design search autocomplete",
+   "reference": "SDI Vol 1 Ch 13",
+   "learn": "Tries, top-k caching, data collection, latency targets.",
+   "practice": "Design autocomplete that answers in under 100 ms.",
+   "lesson": null
+  },
+  {
+   "day": 34,
+   "phase": 2,
+   "title": "Design a web crawler",
+   "reference": "SDI Vol 1 Ch 9",
+   "learn": "URL frontier, politeness, dedup, distributed workers.",
+   "practice": "Design a crawler for 1 billion pages a month.",
+   "lesson": null
+  },
+  {
+   "day": 35,
+   "phase": 2,
+   "title": "Design YouTube-style video",
+   "reference": "SDI Vol 1 Ch 14",
+   "learn": "Upload, transcoding pipeline, CDN streaming, adaptive bitrate.",
+   "practice": "Design the upload-to-playback pipeline.",
+   "lesson": null
+  },
+  {
+   "day": 36,
+   "phase": 2,
+   "title": "Design Google Drive / Dropbox",
+   "reference": "SDI Vol 1 Ch 15",
+   "learn": "Chunking, sync, conflict handling, metadata service.",
+   "practice": "Design file sync across laptop and phone.",
+   "lesson": null
+  },
+  {
+   "day": 37,
+   "phase": 2,
+   "title": "Design a payment system",
+   "reference": "SDI Vol 2 Ch 11",
+   "learn": "Idempotency keys, ledgers, reconciliation, PSP integration.",
+   "practice": "Design checkout payments that never double-charge.",
+   "lesson": null
+  },
+  {
+   "day": 38,
+   "phase": 2,
+   "title": "Design a digital wallet",
+   "reference": "SDI Vol 2 Ch 12",
+   "learn": "Balances, event sourcing, consistency, audit trails.",
+   "practice": "Design wallet transfers between users.",
+   "lesson": null
+  },
+  {
+   "day": 39,
+   "phase": 2,
+   "title": "Design hotel / ticket booking",
+   "reference": "SDI Vol 2 Ch 7",
+   "learn": "Inventory, double booking, holds with expiry, overselling.",
+   "practice": "Design seat booking for a cinema chain.",
+   "lesson": null
+  },
+  {
+   "day": 40,
+   "phase": 2,
+   "title": "Design a distributed message queue",
+   "reference": "SDI Vol 2 Ch 4",
+   "learn": "Storage, replication, consumer offsets, delivery guarantees.",
+   "practice": "Explain how your queue survives a broker crash.",
+   "lesson": null
+  },
+  {
+   "day": 41,
+   "phase": 2,
+   "title": "Design metrics and monitoring",
+   "reference": "SDI Vol 2 Ch 5",
+   "learn": "Time-series storage, scraping vs push, alerting, downsampling.",
+   "practice": "Design monitoring for 500 microservices.",
+   "lesson": null
+  },
+  {
+   "day": 42,
+   "phase": 2,
+   "title": "Design an ad click aggregator",
+   "reference": "SDI Vol 2 Ch 6",
+   "learn": "Stream aggregation, windows, late events, reconciliation.",
+   "practice": "Design click counts per ad per minute.",
+   "lesson": null
+  },
+  {
+   "day": 43,
+   "phase": 2,
+   "title": "Design proximity / nearby search",
+   "reference": "SDI Vol 2 Ch 1–2",
+   "learn": "Geohash, quadtrees, location updates, caching.",
+   "practice": "Design 'restaurants near me'.",
+   "lesson": null
+  },
+  {
+   "day": 44,
+   "phase": 2,
+   "title": "Review: two timed mocks",
+   "reference": "Your designs",
+   "learn": "Pick two designs you found hardest.",
+   "practice": "Do two 40-minute mocks and record yourself.",
+   "lesson": null
+  },
+  {
+   "day": 45,
+   "phase": 3,
+   "title": "Microservices: when and how",
+   "reference": "Microsoft .NET microservices guide",
+   "learn": "Bounded contexts, team ownership, the cost of distribution.",
+   "practice": "Split a monolith of your choice into services on paper.",
+   "lesson": null
+  },
+  {
+   "day": 46,
+   "phase": 3,
+   "title": "Service communication",
+   "reference": "Microsoft .NET microservices guide",
+   "learn": "Sync vs async, gRPC between services, API gateway, BFF.",
+   "practice": "Design the calls for placing an order across 4 services.",
+   "lesson": null
+  },
+  {
+   "day": 47,
+   "phase": 3,
+   "title": "Sagas and the outbox pattern",
+   "reference": "microservices.io",
+   "learn": "Choreography vs orchestration, compensation, outbox, inbox.",
+   "practice": "Write the saga steps and compensations for a travel booking.",
+   "lesson": null
+  },
+  {
+   "day": 48,
+   "phase": 3,
+   "title": "Event sourcing and CQRS",
+   "reference": "Microsoft CQRS docs",
+   "learn": "Events as source of truth, projections, read models.",
+   "practice": "Design an account history with event sourcing.",
+   "lesson": null
+  },
+  {
+   "day": 49,
+   "phase": 3,
+   "title": "Resilience patterns",
+   "reference": "Polly / Microsoft resilience docs",
+   "learn": "Timeouts, retries with jitter, circuit breakers, bulkheads.",
+   "practice": "Add a resilience pipeline to an HttpClient in .NET.",
+   "lesson": null
+  },
+  {
+   "day": 50,
+   "phase": 3,
+   "title": "Observability",
+   "reference": "OpenTelemetry .NET docs",
+   "learn": "Logs, metrics, traces, correlation IDs, dashboards, alerts.",
+   "practice": "Add OpenTelemetry tracing to two services and follow a request.",
+   "lesson": null
+  },
+  {
+   "day": 51,
+   "phase": 3,
+   "title": "Security in design",
+   "reference": "OWASP, Microsoft identity docs",
+   "learn": "OAuth 2.0, OIDC, JWT, secrets, zero trust, multi-tenancy.",
+   "practice": "Design auth for a B2B SaaS with many customer companies.",
+   "lesson": null
+  },
+  {
+   "day": 52,
+   "phase": 3,
+   "title": "Deploying at scale on Azure",
+   "reference": "Azure Architecture Center",
+   "learn": "App Service vs AKS vs Container Apps, multi-region, failover.",
+   "practice": "Pick hosting for three apps and explain why.",
+   "lesson": null
+  },
+  {
+   "day": 53,
+   "phase": 3,
+   "title": "Cost-aware design",
+   "reference": "Azure Well-Architected cost pillar",
+   "learn": "Right-sizing, autoscale, reserved capacity, storage tiers.",
+   "practice": "Cut the monthly cost of a sample design by 30% on paper.",
+   "lesson": null
+  },
+  {
+   "day": 54,
+   "phase": 3,
+   "title": "Review: architecture decision records",
+   "reference": "ADR templates",
+   "learn": "How to write and defend decisions.",
+   "practice": "Write 3 ADRs for decisions in your current project.",
+   "lesson": null
+  },
+  {
+   "day": 55,
+   "phase": 4,
+   "title": "Design a RAG question-answering system",
+   "reference": "Anthropic and Azure AI Search docs",
+   "learn": "Chunking, embeddings, vector + keyword search, citations, evals.",
+   "practice": "Design 'ask our company documents' for 50,000 PDFs.",
+   "lesson": null
+  },
+  {
+   "day": 56,
+   "phase": 4,
+   "title": "Design an AI agent platform",
+   "reference": "Anthropic 'Building effective agents'",
+   "learn": "Tool calling, workflows vs agents, guardrails, human approval.",
+   "practice": "Design an agent that triages support tickets safely.",
+   "lesson": null
+  },
+  {
+   "day": 57,
+   "phase": 4,
+   "title": "LLM systems at scale",
+   "reference": "Anthropic docs: caching, batching",
+   "learn": "Latency, cost per request, prompt caching, batching, fallbacks.",
+   "practice": "Estimate the monthly cost of your RAG design and cut it.",
+   "lesson": null
+  },
+  {
+   "day": 58,
+   "phase": 4,
+   "title": "Mock interview 1",
+   "reference": "Any classic design",
+   "learn": "Full 45 minutes, timed.",
+   "practice": "Record it, list three things to improve.",
+   "lesson": null
+  },
+  {
+   "day": 59,
+   "phase": 4,
+   "title": "Mock interview 2",
+   "reference": "An AI-era design",
+   "learn": "Full 45 minutes, timed.",
+   "practice": "Record it, compare with mock 1.",
+   "lesson": null
+  },
+  {
+   "day": 60,
+   "phase": 4,
+   "title": "Final review and cheat sheet",
+   "reference": "All notes",
+   "learn": "Your one-page system design cheat sheet.",
+   "practice": "Teach one design to someone else.",
+   "lesson": null
+  }
+ ]
+}

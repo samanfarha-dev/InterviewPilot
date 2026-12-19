@@ -1,0 +1,1014 @@
+{
+ "topics": [
+  {
+   "name": "Azure cloud",
+   "description": "Core Azure services and when to choose each.",
+   "questions": [
+    [
+     "What is cloud computing? IaaS vs PaaS vs SaaS?",
+     "Basic",
+     [
+      "rent computing",
+      "pay for what you use",
+      "virtual machines",
+      "deploy your code",
+      "finished product"
+     ],
+     "Renting computing (servers, storage, databases) over the internet and paying for what you use, instead of buying hardware.\n\n- IaaS (Infrastructure): you rent virtual machines and networks and manage the OS yourself. Azure VMs.\n- PaaS (Platform): you deploy your code; the provider runs the servers and OS. App Service, Azure SQL, Functions.\n- SaaS (Software): a finished product you just use. Microsoft 365, Salesforce.\nPizza analogy: IaaS is a rented kitchen, PaaS is a takeaway pizza you serve, SaaS is eating at the restaurant."
+    ],
+    [
+     "Public vs private vs hybrid cloud?",
+     "Basic",
+     [
+      "shared provider data centres",
+      "one organisation",
+      "both connected",
+      "Azure Arc or ExpressRoute"
+     ],
+     "Public: shared provider data centres (Azure, AWS). Private: cloud setup used by one organisation, often in its own data centre. Hybrid: both connected, e.g. sensitive data on-premises and apps in Azure (Azure Arc, VPN or ExpressRoute links them)."
+    ],
+    [
+     "Regions, availability zones, subscriptions, resource groups, ARM?",
+     "Core",
+     [
+      "Region",
+      "Availability zone",
+      "Subscription",
+      "Resource group",
+      "Azure Resource Manager (ARM)",
+      "Bicep"
+     ],
+     "- Region: a geographic area with data centres (Central India, South India, East US).\n- Availability zone: physically separate data centres inside one region, with their own power and cooling. Spread replicas across zones to survive one failing.\n- Subscription: a billing and access boundary (often one per environment or team).\n- Resource group: a folder for related resources that share a lifecycle (all of \"claims-prod\").\n- Azure Resource Manager (ARM): the management layer every request goes through; you describe infrastructure as code with ARM templates, Bicep or Terraform."
+    ],
+    [
+     "App Service vs Azure Functions vs VMs vs AKS?",
+     "Core",
+     [
+      "managed web hosting",
+      "serverless on a trigger",
+      "full OS control",
+      "managed Kubernetes",
+      "deployment slots"
+     ],
+     "Service | What | Use when\nApp Service | managed web hosting (PaaS) | a web app or API without managing servers; slots for staging\nFunctions | serverless: code runs on a trigger, pay per run | small event-driven jobs: queue messages, timers, blob uploads\nVirtual Machines | full servers (IaaS) | legacy apps, full OS control\nAKS | managed Kubernetes | many containerised microservices"
+    ],
+    [
+     "Azure Storage and Blob Storage?",
+     "Core",
+     [
+      "Blobs",
+      "Queues",
+      "Tables",
+      "Files"
+     ],
+     "A Storage account offers Blobs (files: documents, images, backups), Queues (simple messages), Tables (simple NoSQL) and Files (network file shares). Blob tiers: Hot, Cool, Cold, Archive (cheaper storage, slower or costlier access). Use SAS tokens or managed identity for access, never public containers for private data. Example: claim documents uploaded to Blob, a Function triggered to scan them."
+    ],
+    [
+     "Azure SQL Database?",
+     "Core",
+     [
+      "EnableRetryOnFailure",
+      "Managed",
+      "Server",
+      "PaaS"
+     ],
+     "Managed SQL Server (PaaS): Microsoft handles patching, backups, high availability. Options: single database, elastic pool (many databases sharing resources), Managed Instance (near full SQL Server compatibility for lift-and-shift). Features: point-in-time restore, geo-replication, failover groups, zone redundancy, Query Store on by default. Handle transient errors with retries (EnableRetryOnFailure)."
+    ],
+    [
+     "Azure Key Vault and Managed Identity?",
+     "Core",
+     [
+      "Key Vault",
+      "Managed Identity",
+      "without any password in config"
+     ],
+     "Key Vault stores secrets, keys and certificates safely, with access control and audit logs. Managed Identity gives your app (App Service, AKS pod, Function) its own identity in Entra ID, so it can access Key Vault, SQL or Storage without any password in config.\n\n```\nbuilder.Configuration.AddAzureKeyVault(\nnew Uri(vaultUrl), new DefaultAzureCredential());\n```"
+    ],
+    [
+     "Azure Service Bus, Monitor and Application Insights?",
+     "Core",
+     [
+      "Service Bus",
+      "Azure Monitor",
+      "Application Insights"
+     ],
+     "Service Bus: enterprise message broker with queues and topics (see the Kafka section). Azure Monitor: the umbrella for metrics, logs (Log Analytics, queried with KQL) and alerts. Application Insights: its application part: requests, dependencies, exceptions, traces, live metrics, application map, with OpenTelemetry support."
+    ],
+    [
+     "Microsoft Entra ID?",
+     "Core",
+     [
+      "Microsoft.Identity.Web",
+      "Microsoft",
+      "cloud",
+      "identity"
+     ],
+     "Microsoft's cloud identity service (the new name for Azure Active Directory). It handles user sign-in, single sign-on, MFA, app registrations, roles and groups, and issues OAuth 2.0 / OpenID Connect tokens. In .NET use Microsoft.Identity.Web for APIs and MSAL in React."
+    ],
+    [
+     "High availability, scalability, load balancing, auto scaling in Azure?",
+     "Core",
+     [
+      "High availability",
+      "Scalability",
+      "scale out",
+      "Load balancing",
+      "Auto scaling"
+     ],
+     "- High availability: keep running when parts fail: multiple instances, availability zones, zone-redundant SQL.\n- Scalability: handle more load. Scale up (bigger machine) or scale out (more instances, preferred).\n- Load balancing: Azure Load Balancer (network level), Application Gateway (HTTP, with WAF firewall), Front Door (global, multi-region), Traffic Manager (DNS based).\n- Auto scaling: App Service autoscale rules, VM Scale Sets, AKS HPA and cluster autoscaler."
+    ],
+    [
+     "Disaster recovery, backup and recovery?",
+     "Deep",
+     [
+      "RTO",
+      "RPO"
+     ],
+     "Two key numbers: RTO (how long can we be down) and RPO (how much data can we lose). Tools: Azure SQL automated backups and point-in-time restore, geo-replication and failover groups, geo-redundant storage (GRS), Azure Backup and Site Recovery for VMs, a secondary region with infrastructure as code so you can rebuild. Test the DR plan regularly."
+    ],
+    [
+     "Monitoring and logging in Azure?",
+     "Core",
+     [
+      "Application",
+      "Insights",
+      "telemetry",
+      "Analytics"
+     ],
+     "Application Insights for app telemetry, Log Analytics workspace for central logs (query with KQL), Azure Monitor alerts (error rate, latency, CPU) sent to email or Teams, dashboards and workbooks, Container Insights for AKS. Use structured logging with correlation ids."
+    ],
+    [
+     "Azure networking fundamentals?",
+     "Deep",
+     [
+      "VNet",
+      "subnets",
+      "NSG",
+      "Private endpoints",
+      "VNet peering",
+      "VPN Gateway / ExpressRoute"
+     ],
+     "VNet: your private network in Azure, split into subnets. NSG: firewall rules on subnets or NICs. Private endpoints: reach SQL or Storage over a private IP instead of the internet. VNet peering connects VNets; VPN Gateway / ExpressRoute connect to on-premises. DNS and Application Gateway for incoming traffic."
+    ]
+   ]
+  },
+  {
+   "name": "React, JavaScript, HTML and CSS",
+   "description": "Front-end fundamentals for the full stack role.",
+   "questions": [
+    [
+     "What is the virtual DOM?",
+     "Basic",
+     [
+      "in-memory copy",
+      "compare old and new",
+      "reconciliation",
+      "update only what changed"
+     ],
+     "React keeps a lightweight copy of the UI in memory. When state changes, it renders a new copy, compares it with the old one (reconciliation), and updates only the parts of the real DOM that changed. That's faster and simpler than changing the DOM by hand."
+    ],
+    [
+     "Props vs state?",
+     "Basic",
+     [
+      "passed from parent",
+      "read-only",
+      "owned by component",
+      "useState",
+      "re-render",
+      "lift state up"
+     ],
+     "Props are inputs passed from a parent and read-only. State is data a component owns and can change with useState; changing it re-renders. If two siblings need the same data, lift the state up to their parent."
+    ],
+    [
+     "Explain useEffect and its dependency array",
+     "Core",
+     [
+      "side effects after render",
+      "no array every render",
+      "empty array once",
+      "runs when dependency changes",
+      "cleanup function",
+      "TanStack Query"
+     ],
+     "useEffect runs side effects after render: fetching data, subscriptions, timers.\n\n- No array: runs after every render.\n- []: once after the first render.\n- [id]: whenever id changes.\nReturn a cleanup function to unsubscribe or cancel (for example abort a fetch). Many teams now use TanStack Query for data fetching instead of raw effects."
+    ],
+    [
+     "useMemo vs useCallback vs React.memo?",
+     "Core",
+     [
+      "remember a value",
+      "remember a function",
+      "skip re-render",
+      "measure first",
+      "React Compiler"
+     ],
+     "useMemo remembers a computed value. useCallback remembers a function so it keeps the same identity. React.memo skips re-rendering a component if its props didn't change. Use them when you measure a performance problem, not everywhere. The React Compiler can now add much of this automatically."
+    ],
+    [
+     "Why do lists need keys?",
+     "Basic",
+     [
+      "match items between renders",
+      "stable unique id",
+      "not the array index"
+     ],
+     "Keys let React match items between renders. Use a stable unique id, not the array index, or React can mix up items when the list is reordered or filtered (wrong input values, lost state)."
+    ],
+    [
+     "How do you manage state in a bigger app?",
+     "Core",
+     [
+      "Redux Toolkit",
+      "TanStack Query"
+     ],
+     "Local state for one component; Context for things like the logged-in user or theme; Redux Toolkit or Zustand for complex shared client state; TanStack Query (React Query) for server data, with caching, refetching and loading states. Keep server data and UI state separate."
+    ],
+    [
+     "Controlled vs uncontrolled components?",
+     "Basic",
+     [
+      "value in React state",
+      "onChange",
+      "DOM keeps the value",
+      "ref",
+      "React Hook Form"
+     ],
+     "Controlled: the input's value lives in React state and updates through onChange. Uncontrolled: the DOM keeps the value and you read it with a ref. Controlled is usual for forms with validation; libraries like React Hook Form mix both for performance."
+    ],
+    [
+     "How does your React app call the .NET API securely?",
+     "Core",
+     [
+      "fetch or axios",
+      "Bearer token",
+      "MSAL or OIDC",
+      "httpOnly cookies",
+      "avoid localStorage",
+      "handle 401",
+      "CORS"
+     ],
+     "fetch or axios to the API, with the JWT in the Authorization header (often added by an axios interceptor). Tokens from an identity provider via MSAL or OIDC library. Storing tokens: httpOnly secure cookies are safest against XSS; avoid long-lived tokens in localStorage. Handle 401 by refreshing or redirecting to login. The API must allow the app's origin in CORS."
+    ],
+    [
+     "What are custom hooks?",
+     "Core",
+     [
+      "start with use",
+      "reuse stateful logic",
+      "rules of hooks",
+      "top level only"
+     ],
+     "Functions starting with use that reuse stateful logic between components, like useOrders(customerId) returning {data, loading, error}. Rules of hooks: only call them at the top level of components or other hooks, never in loops or conditions."
+    ],
+    [
+     "What's new in recent React (19)?",
+     "Deep",
+     [
+      "Actions",
+      "useActionState",
+      "useOptimistic",
+      "use()",
+      "Server Components",
+      "React Compiler"
+     ],
+     "Actions and useActionState for form submissions with pending and error state, useOptimistic for instant UI updates, the use() API to read promises and context, Server Components (mostly via frameworks like Next.js), and ref as a normal prop. The React Compiler handles memoization automatically."
+    ],
+    [
+     "How do you make a React app fast?",
+     "Core",
+     [
+      "code splitting",
+      "React.lazy and Suspense",
+      "virtualisation",
+      "avoid re-renders",
+      "debounce",
+      "Profiler and Lighthouse"
+     ],
+     "Code splitting with React.lazy and Suspense, list virtualisation for long lists, avoid unnecessary re-renders (memo, split context), debounce search inputs, cache server data, optimise images, and measure with React DevTools Profiler and Lighthouse."
+    ],
+    [
+     "Error boundaries?",
+     "Deep",
+     [
+      "Components",
+      "catch",
+      "render",
+      "errors"
+     ],
+     "Components that catch render errors in their children and show a fallback instead of a blank page. Still written as a class component (or with the react-error-boundary package). They don't catch errors in event handlers or async code; handle those with try/catch."
+    ],
+    [
+     "JavaScript: closures, == vs ===, var/let/const",
+     "Core",
+     [
+      "remembers outer variables",
+      "=== compares type",
+      "== converts types",
+      "var function-scoped",
+      "let and const block-scoped"
+     ],
+     "Closure: a function remembers variables from where it was created, even after that function returned (used for private state, callbacks, hooks).\n=== compares value and type; == converts types first (\"5\" == 5 is true). Always use ===.\nvar is function-scoped and hoisted; let and const are block-scoped; const can't be reassigned (but an object's contents can change)."
+    ],
+    [
+     "Explain the event loop, promises and async/await in JS",
+     "Core",
+     [
+      "single thread",
+      "call stack",
+      "microtasks before macrotasks",
+      "Promise.all",
+      "try/catch"
+     ],
+     "JS runs on one thread. Slow work (network, timers) is handed off; when done, callbacks queue up. The event loop runs them when the call stack is empty. Promise callbacks (microtasks) run before setTimeout callbacks (macrotasks). async/await is nicer syntax for promises; use Promise.all for parallel calls and try/catch for errors."
+    ],
+    [
+     "Debounce vs throttle?",
+     "Basic",
+     [
+      "wait until activity stops",
+      "at most once per interval",
+      "search box",
+      "scroll handler"
+     ],
+     "Debounce waits until the user stops (search box: call API 300 ms after the last keystroke). Throttle runs at most once every X ms (scroll or resize handlers)."
+    ],
+    [
+     "HTML5: semantic tags and accessibility",
+     "Basic",
+     [
+      "header nav main footer",
+      "screen readers",
+      "labels",
+      "alt text",
+      "keyboard focus",
+      "ARIA only when needed"
+     ],
+     "Use header, nav, main, section, article, footer, button instead of div soup: better for screen readers and SEO. Label form inputs, add alt text to images, keep keyboard focus visible, and use ARIA only when native elements can't do it."
+    ],
+    [
+     "CSS: box model, flexbox vs grid, specificity",
+     "Core",
+     [
+      "content padding border margin",
+      "border-box",
+      "one direction",
+      "two dimensions",
+      "inline id class element",
+      "media queries"
+     ],
+     "Box model: content, padding, border, margin; box-sizing: border-box makes width include padding and border.\nFlexbox lays things out in one direction (a nav bar, aligning buttons). Grid does two dimensions (page layouts, card grids).\nSpecificity: inline style beats id beats class beats element. Responsive design with media queries and relative units (rem, %, fr)."
+    ],
+    [
+     "Components, functional components and hooks?",
+     "Basic",
+     [
+      "reusable UI",
+      "functions returning JSX",
+      "class components",
+      "useState and useEffect"
+     ],
+     "A component is a reusable piece of UI, a function that takes props and returns JSX. Functional components are plain functions (the modern standard); older class components used this.state and lifecycle methods. Hooks (functions starting with use) let functional components have state and side effects: useState, useEffect, useContext, useRef, useMemo, useCallback, useReducer."
+    ],
+    [
+     "Component lifecycle with hooks?",
+     "Core",
+     [
+      "mount",
+      "update",
+      "unmount",
+      "useEffect(() => {...}, [])",
+      "useEffect(..., [value])"
+     ],
+     "Three phases: mount (first appears), update (re-renders after state or props change), unmount (removed).\n\n- Mount: useEffect(() => {...}, []) (was componentDidMount).\n- Update: useEffect(..., [value]) (componentDidUpdate).\n- Unmount: the cleanup function returned from useEffect (componentWillUnmount)."
+    ],
+    [
+     "Context API vs Redux Toolkit?",
+     "Core",
+     [
+      "avoid prop drilling",
+      "rarely changing global data",
+      "consumers re-render",
+      "central store",
+      "createSlice",
+      "RTK Query"
+     ],
+     "Context passes data down the tree without \"prop drilling\" (passing props through many levels). Good for rarely changing global data: logged-in user, theme, language. Downside: every consumer re-renders when the value changes.\nRedux Toolkit: one central store, changes through actions and reducers (createSlice), great DevTools, good for large, frequently changing shared state. RTK Query handles API calls and caching. For small apps, Context plus useReducer is enough."
+    ],
+    [
+     "Promise.all vs Promise.allSettled?",
+     "Core",
+     [
+      "all-or-nothing",
+      "rejects on any failure",
+      "result for each",
+      "Promise.race",
+      "Promise.any"
+     ],
+     "Promise.all waits for all; if any fails it rejects immediately (all-or-nothing). Promise.allSettled waits for all and gives each result as fulfilled or rejected, so one failure doesn't lose the others. Also Promise.race (first to settle) and Promise.any (first success)."
+    ],
+    [
+     "Callback queue vs microtask queue?",
+     "Deep",
+     [
+      "microtasks first",
+      "promise then and await",
+      "setTimeout is a macrotask",
+      "sync promise timeout order"
+     ],
+     "After the current code finishes, the event loop first empties the microtask queue (promise .then, await continuations, queueMicrotask), then takes one task from the callback (macrotask) queue (setTimeout, events, I/O). So:\n\n```\nsetTimeout(() => console.log(\"timeout\"), 0);\nPromise.resolve().then(() => console.log(\"promise\"));\nconsole.log(\"sync\");\n// prints: sync, promise, timeout\n```"
+    ],
+    [
+     "Array methods: map, filter, reduce, find?",
+     "Basic",
+     [
+      "transform each",
+      "keep matching",
+      "combine into one value",
+      "first match",
+      "return new arrays"
+     ],
+     "```\nconst claims = [{amt: 500, open: true}, {amt: 900, open: false}];\nclaims.map(c => c.amt); // [500, 900] transform each\nclaims.filter(c => c.open); // keep matching items\nclaims.reduce((s, c) => s + c.amt, 0); // 1400 combine into one value\nclaims.find(c => c.amt > 600); // first match\nclaims.some(c => c.open); // true if any match\n```\nmap and filter return new arrays and don't change the original, which is why React likes them."
+    ],
+    [
+     "Responsive design?",
+     "Basic",
+     [
+      "@media (max-width: 600px)",
+      "layout",
+      "adapts",
+      "screen"
+     ],
+     "The layout adapts to screen size: fluid widths (%, fr, rem), flexbox and grid that wrap, media queries (@media (max-width: 600px)), responsive images, the viewport meta tag, and a mobile-first approach (style for small screens, add rules for larger)."
+    ]
+   ]
+  },
+  {
+   "name": "Docker, Kubernetes and DevOps",
+   "description": "Containers, AKS, CI/CD pipelines and deployments.",
+   "questions": [
+    [
+     "What is Docker, and image vs container?",
+     "Senior",
+     [
+      "Image",
+      "Container",
+      "Registry",
+      "Tag vs digest",
+      "Writable layer"
+     ],
+     "In plain words:\nDocker packages your app together with everything it needs (the .NET runtime, libraries, config) into an image. A container is a running copy of that image. \"It works on my machine\" stops being a problem because the machine comes with the app.\n\nJargon explained:\n\n- Image: A read-only, versioned template of the app (like a C# class)\n- Container: A running instance of an image with its own writable layer (like an object)\n- Registry: Where images are stored, such as Docker Hub or Azure Container Registry\n- Tag vs digest: A tag (v1.2, latest) can be moved; a digest (sha256:...) always points to exactly one image\n- Writable layer: Data written inside a container; lost when the container is removed unless you use a volume\n\nReal scenario:\nPolicy, Claims and Payment services each get their own image. Updating Claims means building and deploying only the Claims image. You need three instances of Claims? Run three containers from the same image.\n\nSay this:\n\"Docker packages an application and its dependencies into a portable image, which keeps development, testing and production consistent. An image is the reusable template; a container is a running instance with its own state, and one image can run many containers. In production we version images, push them to a registry and deploy from there, preferably using immutable references rather than 'latest'. In microservices each service has its own image, so it can be deployed and scaled independently.\"\n\nMistakes to avoid:\n\n- Calling a container a virtual machine\n- Putting passwords in a Dockerfile\n- Huge base images\n- Running as root\n- Keeping important data only inside the container"
+    ],
+    [
+     "Dockerfile and multi-stage builds",
+     "Senior",
+     [
+      "FROM",
+      "WORKDIR",
+      "COPY",
+      "RUN",
+      "ENV / ARG",
+      "EXPOSE"
+     ],
+     "In plain words:\nA Dockerfile is the recipe for building an image. A multi-stage build uses a big SDK image to compile the app, then copies only the published output into a small runtime image.\n\nJargon explained:\n\n- FROM: The base image to start from\n- WORKDIR: Sets the folder inside the image\n- COPY: Copies files into the image\n- RUN: Runs a command while building the image (such as dotnet restore or dotnet publish)\n- ENV / ARG: An environment variable at runtime / a variable only at build time\n- EXPOSE: Documents which port the app listens on\n- CMD vs ENTRYPOINT: ENTRYPOINT is the fixed start command; CMD supplies default arguments you can override\n- Layer caching: Each instruction is a cached layer; copying the .csproj and restoring before copying the code makes rebuilds faster\n\nReal scenario:\nStage 1 uses mcr.microsoft.com/dotnet/sdk to restore, build and publish. Stage 2 uses the much smaller mcr.microsoft.com/dotnet/aspnet runtime image and copies in only the published files. The production image has no compilers or source code: smaller, faster to pull and less to attack.\n\nSay this:\n\"A Dockerfile defines how an image is built: base image, working directory, file copies, build commands, environment settings and the startup command. For .NET I use multi-stage builds, where the SDK stage restores, builds and publishes and the runtime stage uses the small ASP.NET Core image. I order layers so dependency restore is cached, never bake secrets into the image, and run as a non-root user.\"\n\nMistakes to avoid:\n\n- Shipping the SDK in production images\n- Secrets in ENV lines\n- Copying everything before restore (breaks caching)"
+    ],
+    [
+     "Docker Compose",
+     "Senior",
+     [
+      "YAML",
+      "docker-compose.yml",
+      "depends_on"
+     ],
+     "In plain words:\nDocker Compose starts several related containers together from one YAML file, such as your API plus SQL Server plus Redis, with a shared network.\n\nJargon explained:\n\n- YAML: A human-readable configuration format based on indentation\n- docker-compose.yml: The file listing your services, ports, environment and dependencies\n- depends_on: Start order between services (not the same as waiting until a service is ready)\n\nReal scenario:\nA new developer runs docker compose up and gets the Claims API, SQL Server, Redis and RabbitMQ running locally in one command, instead of installing each by hand.\n\nSay this:\n\"Docker Compose defines multiple related containers in a YAML file and runs them together. I use it for local development and integration tests to spin up an ASP.NET Core API with SQL Server, Redis or RabbitMQ. It's not a substitute for Kubernetes in production, because it doesn't schedule across machines or self-heal.\"\n\nMistakes to avoid:\n\n- Using Compose as a production orchestrator"
+    ],
+    [
+     "What is Kubernetes? Pods, Deployments, Services",
+     "Senior",
+     [
+      "Cluster",
+      "Node",
+      "Control plane",
+      "Pod",
+      "Sidecar",
+      "Deployment"
+     ],
+     "In plain words:\nKubernetes (K8s) runs and manages containers across many machines. You declare what you want (\"3 copies of Claims API\") and it keeps reality matching that: placing, restarting, scaling and networking containers.\n\nJargon explained:\n\n- Cluster: A group of machines managed by Kubernetes\n- Node: One machine in the cluster\n- Control plane: The \"brain\" that schedules work and stores desired state\n- Pod: The smallest unit Kubernetes runs; one or more containers sharing network (localhost) and storage\n- Sidecar: A helper container in the same pod, such as a log shipper or proxy\n- Deployment: Manages stateless pods, keeps the replica count and does rolling updates and rollbacks\n- ReplicaSet: Keeps N identical pods running (a Deployment manages these for you)\n- Service: A stable name and IP in front of changing pods\n- ClusterIP / NodePort / LoadBalancer: Internal-only service / a port on every node / an external cloud load balancer\n- Desired state / reconciliation: Kubernetes constantly compares actual state with desired state and fixes the difference\n\nReal scenario:\nClaims API should always run 3 replicas. One pod crashes; the ReplicaSet notices only 2 are running and starts a new one. The replacement gets a new IP, but other services keep calling the stable Service name claims-api, so nothing breaks.\n\nSay this:\n\"Kubernetes is a container orchestration platform. Docker builds and runs containers; Kubernetes manages them across a cluster. A Pod runs the container, usually one main container per pod. A Deployment manages pods through a ReplicaSet, keeps the desired replica count and supports rolling updates and rollback. A Service gives a stable endpoint and DNS name so callers don't depend on pod IPs. Kubernetes continuously reconciles actual state with desired state and also provides service discovery, health checks and autoscaling.\"\n\nMistakes to avoid:\n\n- Thinking Kubernetes builds images\n- Confusing pods with containers\n- Relying on a pod's IP or identity\n- No resource limits or probes\n- Thinking Kubernetes fixes application bugs"
+    ],
+    [
+     "ConfigMaps and Secrets",
+     "Senior",
+     [
+      "base64",
+      "Encryption at rest",
+      "Azure Key Vault",
+      "Secrets Store CSI driver",
+      "Least privilege"
+     ],
+     "In plain words:\nA ConfigMap holds normal settings (environment name, feature flags, URLs). A Secret holds sensitive values (passwords, keys). Kubernetes Secrets are only base64-encoded by default, which is not encryption.\n\nJargon explained:\n\n- base64: A text encoding anyone can decode; not security\n- Encryption at rest: Data encrypted where it's stored\n- Azure Key Vault: Azure's managed, audited store for secrets, keys and certificates\n- Secrets Store CSI driver: A common way to mount Key Vault secrets into AKS pods\n- Least privilege: Give each identity only the access it needs\n\nReal scenario:\nThe Claims API needs a database connection string. Instead of hard-coding it or committing it in a YAML Secret, it lives in Key Vault, AKS accesses it through a managed identity, and the app reads it through normal .NET configuration.\n\nSay this:\n\"ConfigMaps hold non-sensitive configuration and Secrets hold sensitive values. Kubernetes Secrets are only base64-encoded unless encryption at rest and access controls are configured, so in production AKS I prefer Azure Key Vault, accessed with managed identity, rather than credentials in manifests, with least-privilege access.\"\n\nMistakes to avoid:\n\n- Treating base64 as encryption\n- Committing secrets in YAML to Git"
+    ],
+    [
+     "Liveness, readiness and startup probes",
+     "Senior",
+     [
+      "/health/live vs /health/ready",
+      "failureThreshold / periodSeconds",
+      "Restart loop"
+     ],
+     "In plain words:\nProbes are health checks Kubernetes runs on your container. Liveness: is it alive, or should it be restarted? Readiness: should it receive traffic right now? Startup: has a slow-starting app finished booting yet?\n\nJargon explained:\n\n- /health/live vs /health/ready: Typical ASP.NET Core health-check endpoints for liveness and readiness\n- failureThreshold / periodSeconds: How many failures are allowed and how often to check\n- Restart loop: Kubernetes restarting a healthy app again and again because of a bad probe\n\nReal scenario:\nSQL Server has a 30-second blip. If the liveness probe checks SQL, Kubernetes restarts every Claims pod for no reason, making things worse. Correct design: liveness only checks the process is responsive; readiness checks SQL, so pods are just taken out of traffic until SQL is back.\n\nSay this:\n\"Liveness decides whether a container needs restarting, readiness decides whether it receives traffic, and startup protects slow-starting apps from being killed early. In ASP.NET Core I expose separate health endpoints and point the probes at them. I keep liveness independent of external dependencies like SQL Server, so a temporary outage doesn't cause restart loops; dependencies belong in readiness.\"\n\nMistakes to avoid:\n\n- Checking the database in the liveness probe\n- No probes at all\n- Disabling probes to make pods look healthy"
+    ],
+    [
+     "Autoscaling: HPA and Cluster Autoscaler; requests and limits",
+     "Senior",
+     [
+      "Request",
+      "Limit",
+      "250m / 256Mi",
+      "CPU throttling",
+      "OOMKilled",
+      "Node pool"
+     ],
+     "In plain words:\nHPA (Horizontal Pod Autoscaler) adds or removes pods based on metrics like CPU. Cluster Autoscaler adds or removes machines (nodes) when pods don't fit. Requests are what a pod is guaranteed and scheduled by; limits are the most it may use.\n\nJargon explained:\n\n- Request: The CPU and memory Kubernetes reserves when placing a pod\n- Limit: The maximum a container may use\n- 250m / 256Mi: 250 millicores (a quarter of a CPU) / 256 mebibytes\n- CPU throttling: What happens when CPU goes over the limit; the container slows down\n- OOMKilled: The container was killed for exceeding its memory limit\n- Node pool: A group of nodes with the same machine size in AKS\n\nReal scenario:\nClaims API runs 3 pods normally. At peak, CPU passes 70%, so HPA scales towards 10 pods. The nodes only fit 6, so Cluster Autoscaler adds nodes. A pod keeps showing OOMKilled; rather than just raising the memory limit, you profile and find a memory leak.\n\nSay this:\n\"HPA adjusts pod replicas from metrics like CPU, memory or custom metrics, and needs resource requests and a metrics pipeline. Cluster Autoscaler adjusts the number of worker nodes when capacity is short or idle, and the two work together in AKS. Requests drive scheduling; limits cap usage. Going over the CPU limit causes throttling and going over the memory limit causes OOMKilled. I set them from observed usage and load tests, not guesses.\"\n\nMistakes to avoid:\n\n- No requests, so HPA can't calculate utilisation\n- Raising limits without investigating\n- Assuming more pods means more nodes automatically"
+    ],
+    [
+     "AKS, ACR and Ingress",
+     "Senior",
+     [
+      "Managed control plane",
+      "Helm chart",
+      "Ingress controller",
+      "Host and path routing",
+      "Gateway API",
+      "Image scanning"
+     ],
+     "In plain words:\nAKS is Azure's managed Kubernetes: Azure runs the control plane, you run your workloads. ACR (Azure Container Registry) is your private image store that AKS pulls from. Ingress is the set of HTTP routing rules that send outside traffic to the right service.\n\nJargon explained:\n\n- Managed control plane: Azure operates the Kubernetes \"brain\" for you\n- Helm chart: A package of Kubernetes YAML templates with configurable values\n- Ingress controller: The component, such as NGINX or Application Gateway, that actually applies Ingress rules\n- Host and path routing: Routing by domain or URL path, such as /claims or /policy\n- Gateway API: The newer, more powerful successor to Ingress\n- Image scanning: Checking images for known vulnerabilities\n\nReal scenario:\nThe pipeline builds the Claims image and pushes it to ACR. AKS pulls it (authenticated by managed identity, no passwords) and runs pods. Ingress routes api.company.com/claims to the Claims Service and /policy to the Policy Service.\n\nSay this:\n\"AKS is Azure's managed Kubernetes service; Azure manages the control plane while we manage workloads and node configuration. We build Docker images, push them to ACR, a private registry with scanning and managed-identity access, and deploy to AKS with manifests or Helm charts. Ingress, implemented by an ingress controller, gives host- and path-based HTTP routing into the cluster through one entry point. AKS integrates with Azure Monitor, Key Vault and identity.\"\n\nMistakes to avoid:\n\n- Confusing AKS with Azure App Service\n- Assuming Azure manages everything in the cluster\n- Pulling images with stored passwords"
+    ],
+    [
+     "Azure DevOps, CI/CD, pipelines, build vs release",
+     "Senior",
+     [
+      "Repos Boards Pipelines",
+      "continuous integration",
+      "continuous delivery vs deployment",
+      "YAML stages jobs steps",
+      "same artifact promoted",
+      "approval gate"
+     ],
+     "In plain words:\nAzure DevOps is Microsoft's toolset for code (Repos), work tracking (Boards), automation (Pipelines), tests and packages. CI automatically builds and tests every change. Continuous Delivery keeps every tested build ready to release (with a manual approval). Continuous Deployment releases it to production automatically.\n\nJargon explained:\n\n- Pipeline: An automated workflow written in YAML, made of stages, then jobs, then steps\n- Build agent: The machine that runs the pipeline jobs\n- Artifact: The output of a build, such as published files or an image\n- Build vs release: Build makes the artifact; release deploys that same artifact to Dev, UAT and Production\n- Approval gate: A required sign-off before a stage runs\n- Service connection: A stored, secured link from Azure DevOps to Azure, ACR or AKS\n- Variable group: Shared pipeline variables, which can be linked to Key Vault\n\nReal scenario:\nA push to main triggers the pipeline: restore, build in Release, run tests, build the Docker image, push it to ACR. The same image is promoted through Dev, then UAT, then Production, with an approval gate before Production, never rebuilt per environment.\n\nSay this:\n\"Azure DevOps provides Repos, Boards, Pipelines, Test Plans and Artifacts. Continuous Integration builds and tests every change; Continuous Delivery keeps tested software ready to release, often with manual production approval; Continuous Deployment releases automatically. I define YAML pipelines with stages, jobs and steps. The build produces one artifact or image, and release promotes that same tested artifact through environments rather than rebuilding it.\"\n\nMistakes to avoid:\n\n- Rebuilding separately for each environment\n- Storing secrets as plain pipeline variables"
+    ],
+    [
+     "Deployment strategies: rolling, blue-green, canary",
+     "Senior",
+     [
+      "Zero-downtime deployment",
+      "Rollback",
+      "Backward compatibility",
+      "kubectl rollout undo"
+     ],
+     "In plain words:\nRolling replaces old instances with new ones a few at a time. Blue-green runs two full environments and flips all traffic from old (blue) to new (green). Canary sends a small slice of traffic (say 10%) to the new version first and increases it if things look healthy.\n\nJargon explained:\n\n- Zero-downtime deployment: Releasing without users noticing an outage\n- Rollback: Returning to the previous version\n- Backward compatibility: The new and old versions working with the same database schema and messages during the switch\n- kubectl rollout undo: The command to roll a Kubernetes Deployment back\n\nReal scenario:\nA rolling update means old and new Claims pods run side by side for a few minutes, so a database column can't simply be renamed in the same release: add the new column first, deploy, then remove the old one later. A risky payment change goes canary: 10% of traffic for an hour while watching error rates, then 50%, then 100%.\n\nSay this:\n\"Rolling gradually replaces instances and is Kubernetes' default; old and new versions coexist, so APIs, messages and schemas must stay compatible. Blue-green keeps two environments and switches traffic after validating the new one, giving fast rollback at higher infrastructure cost. Canary exposes a small share of traffic and increases it based on monitoring, limiting the blast radius. I choose based on architecture, cost, rollback needs and database compatibility.\"\n\nMistakes to avoid:\n\n- Breaking database changes during a rolling update\n- Canary without good monitoring"
+    ],
+    [
+     "Deploying a .NET microservice to AKS end to end",
+     "Senior",
+     [
+      "kubectl rollout status",
+      "Azure Monitor / Log Analytics"
+     ],
+     "In plain words:\nThe classic \"walk me through it\" question. Tell it as a story from git push to healthy pods.\n\nJargon explained:\n\n- kubectl rollout status: Waits and reports whether a deployment succeeded\n- Azure Monitor / Log Analytics: Azure's place to collect and query logs and metrics\n\nReal scenario:\n1) Developer pushes to Azure Repos. 2) The pipeline triggers on main. 3) dotnet restore and dotnet build -c Release. 4) dotnet test. 5) Build the Docker image. 6) Push it to ACR. 7) Deploy manifests or a Helm chart to AKS. 8) Kubernetes pulls the image and creates pods. 9) A Service gives a stable internal endpoint and Ingress exposes it. 10) Key Vault supplies secrets and probes report health. 11) HPA scales. 12) Verify the rollout and watch logs, metrics and traces.\n\nSay this:\n\"Code lives in Azure Repos. Azure Pipelines restores, builds, runs tests, builds a Docker image and pushes it to ACR. The deployment stage authenticates to AKS through a service connection and applies manifests or Helm charts; Kubernetes creates pods from the Deployment. Services provide internal networking, Ingress handles external routing, Key Vault provides secrets, and readiness and liveness probes guard health. Finally I verify rollout status and watch logs, metrics and traces to confirm the release is healthy.\"\n\nMistakes to avoid:\n\n- Skipping the verification step\n- Forgetting secrets and probes"
+    ],
+    [
+     "Production troubleshooting: container unreachable, CrashLoopBackOff",
+     "Senior",
+     [
+      "CrashLoopBackOff",
+      "ImagePullBackOff",
+      "Pending",
+      "Running but not Ready",
+      "kubectl get pods / describe pod / logs / logs --previous",
+      "Port mapping"
+     ],
+     "In plain words:\nWhen things fail, work systematically from the inside out: status, then events, then logs, then config, then dependencies. Never just restart and hope.\n\nJargon explained:\n\n- CrashLoopBackOff: The container keeps crashing and Kubernetes waits longer between restarts\n- ImagePullBackOff: Kubernetes can't pull the image (wrong name or tag, or no registry permission)\n- Pending: The pod can't be scheduled (not enough resources, or constraints)\n- Running but not Ready: The readiness probe is failing\n- kubectl get pods / describe pod / logs / logs --previous: Show status / show events / current logs / logs from the crashed container\n- Port mapping: -p 8080:8080 maps a host port to a container port\n- 0.0.0.0 vs localhost: The app must listen on 0.0.0.0 inside the container to be reachable from outside\n\nReal scenario:\nAfter a deployment, claims-api shows 0/1 CrashLoopBackOff. kubectl logs --previous shows \"SqlException: Login failed for user\". You check the connection string, the secret, Key Vault access and network rules, find the wrong credential reference, fix it and verify the rollout. Separately, a local container \"runs\" but the API isn't reachable: the app was listening on localhost inside the container instead of 0.0.0.0.\n\nSay this:\n\"I troubleshoot systematically. For a container that runs but isn't reachable, I check status and logs, port mapping, that the app listens on 0.0.0.0 and not localhost, and the configuration. For CrashLoopBackOff I use kubectl get pods, describe pod for events, then current and previous logs, and check environment variables, secrets, Key Vault access, resource limits (OOMKilled), probes and dependencies. I fix the root cause, for example a bad connection string, rather than restarting pods or loosening probes.\"\n\nMistakes to avoid:\n\n- Restarting without reading logs\n- Ignoring pod events\n- Raising memory limits blindly\n- Disabling probes"
+    ],
+    [
+     "Docker vs VM?",
+     "Quick-fire",
+     [
+      "Docker",
+      "VM",
+      "A container shares the host OS kernel an"
+     ],
+     "Answer: A container shares the host OS kernel and is light and fast to start; a VM runs a full guest OS\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "Docker volume?",
+     "Quick-fire",
+     [
+      "Docker volume",
+      "Storage that outlives the container"
+     ],
+     "Answer: Storage that outlives the container\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "Docker networking?",
+     "Quick-fire",
+     [
+      "Docker networking",
+      "Virtual networks letting containers reac"
+     ],
+     "Answer: Virtual networks letting containers reach each other by name\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "Docker vs Kubernetes vs AKS vs ACR vs Azure DevOps?",
+     "Quick-fire",
+     [
+      "packages",
+      "orchestrates",
+      "managed Kubernetes on Azure",
+      "stores images",
+      "automates delivery"
+     ],
+     "Answer: Docker packages; Kubernetes orchestrates; AKS is managed Kubernetes on Azure; ACR stores images; Azure DevOps automates delivery\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "Container vs Pod vs Node vs Cluster?",
+     "Quick-fire",
+     [
+      "process",
+      "wrapper of containers",
+      "machine",
+      "group of machines"
+     ],
+     "Answer: Process; wrapper of one or more containers; machine; group of machines\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "DaemonSet?",
+     "Quick-fire",
+     [
+      "DaemonSet",
+      "Runs one pod on every node (for example "
+     ],
+     "Answer: Runs one pod on every node (for example log collectors)\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "StatefulSet?",
+     "Quick-fire",
+     [
+      "StatefulSet",
+      "For stateful apps needing stable names a"
+     ],
+     "Answer: For stateful apps needing stable names and storage (databases, Kafka)\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "Persistent Volume / Claim?",
+     "Quick-fire",
+     [
+      "Persistent Volume",
+      "Claim",
+      "Cluster storage, and a pod's request for"
+     ],
+     "Answer: Cluster storage, and a pod's request for it\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "Helm?",
+     "Quick-fire",
+     [
+      "Helm",
+      "A package manager for Kubernetes YAML wi"
+     ],
+     "Answer: A package manager for Kubernetes YAML with templating and versioned releases\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "Namespace?",
+     "Quick-fire",
+     [
+      "Namespace",
+      "A logical partition of a cluster (dev, t"
+     ],
+     "Answer: A logical partition of a cluster (dev, test, or per team)\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "Init container?",
+     "Quick-fire",
+     [
+      "Init container",
+      "Runs to completion before the main conta"
+     ],
+     "Answer: Runs to completion before the main container starts (for example waiting for a dependency or running migrations)\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "Job / CronJob?",
+     "Quick-fire",
+     [
+      "Job",
+      "CronJob",
+      "A run-to-completion task / the same on a"
+     ],
+     "Answer: A run-to-completion task / the same on a schedule\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "Managed identity?",
+     "Quick-fire",
+     [
+      "Managed identity",
+      "An Azure-managed identity for your app, "
+     ],
+     "Answer: An Azure-managed identity for your app, so no stored secrets\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "Application Gateway?",
+     "Quick-fire",
+     [
+      "Application Gateway",
+      "Azure's layer-7 load balancer with an op"
+     ],
+     "Answer: Azure's layer-7 load balancer with an optional web application firewall; can act as AKS ingress\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "App Service vs AKS?",
+     "Quick-fire",
+     [
+      "App Service",
+      "AKS",
+      "App Service is simple managed web hostin"
+     ],
+     "Answer: App Service is simple managed web hosting; AKS gives full Kubernetes control for many microservices at higher complexity\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "Securing pipeline secrets?",
+     "Quick-fire",
+     [
+      "Securing pipeline secrets",
+      "Key Vault-linked variable groups, secret"
+     ],
+     "Answer: Key Vault-linked variable groups, secret variables, service connections, never in YAML\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "Roll back AKS?",
+     "Quick-fire",
+     [
+      "Roll back AKS",
+      "kubectl rollout undo, redeploy the previ"
+     ],
+     "Answer: kubectl rollout undo, redeploy the previous image tag, or the previous Helm release\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "Zero-downtime?",
+     "Quick-fire",
+     [
+      "Zero-downtime",
+      "Rolling or blue-green deployments, readi"
+     ],
+     "Answer: Rolling or blue-green deployments, readiness probes, enough replicas, graceful shutdown and backward-compatible schema changes\n\nReal scenario (for this group of questions): If asked \"App Service or AKS for our 3 APIs?\", a strong answer is: App Service for a few services and a small team wanting simplicity; AKS when you have many microservices, need fine control over scaling and networking, and have the skills to operate Kubernetes."
+    ],
+    [
+     "Connecting it all: a slow API after deployment",
+     "Senior",
+     [
+      "Layers",
+      "Monitoring"
+     ],
+     "In plain words:\nYour document ends by tying the layers together. A senior engineer checks every layer before blaming one.\n\nJargon explained:\n\n- Layers: Deployment (Docker, Kubernetes, AKS), Database (SQL Server, EF Core, Dapper), Runtime (C#, CLR, GC, async/await)\n- Monitoring: What tells you which layer is responsible\n\nReal scenario:\nThe Claims API (5,000 requests per minute) is slow after a release. AKS: are pods CPU-throttled or near memory limits? Application: excessive allocations or thread-pool starvation? EF Core: a new N+1 query? SQL Server: blocking or a changed execution plan (check Query Store)? Monitoring and traces tell you which layer actually owns the delay.\n\nSay this:\n\"I'd use telemetry to find which layer owns the latency before changing anything. I check pod CPU and memory and throttling in AKS, GC and thread-pool health in the app, query counts and generated SQL in EF Core, and blocking and plan changes in SQL Server via Query Store. Then I fix that layer and measure again. That cross-layer thinking is what separates knowing tools from running production systems.\"\n\nMistakes to avoid:\n\n- Blaming one layer without evidence"
+    ],
+    [
+     "Describe a pipeline you've worked with",
+     "Story",
+     [
+      "steps",
+      "above.",
+      "Name",
+      "tool"
+     ],
+     "Use the steps above. Name your tool (Azure DevOps, GitHub Actions, Jenkins, GitLab CI). Example GitHub Actions job:\n\n```\non: [push]\njobs:\nbuild:\nruns-on: ubuntu-latest\nsteps:\n- uses: actions/checkout@v4\n- uses: actions/setup-dotnet@v4\nwith: { dotnet-version: '10.0.x' }\n- run: dotnet test --collect:\"XPlat Code Coverage\"\n- run: docker build -t myacr.azurecr.io/orders:$GITHUB_SHA .\n```\nThen push the image and deploy with Helm or kubectl, with approvals before production."
+    ],
+    [
+     "How do you keep secrets out of pipelines?",
+     "Core",
+     [
+      "pipeline secret store",
+      "Key Vault",
+      "managed or workload identity",
+      "mask in logs",
+      "never in YAML"
+     ],
+     "Store them in the pipeline's secret store (GitHub secrets, Azure DevOps variable groups linked to Key Vault), never in YAML or code. Prefer managed identities or workload identity so there's no password at all. Mask them in logs."
+    ],
+    [
+     "A release broke production. What do you do?",
+     "Scenario",
+     [
+      "restore service first",
+      "rollback or feature flag",
+      "logs and traces",
+      "reproduce with a test",
+      "blameless review"
+     ],
+     "First restore service: roll back (redeploy the previous image tag, or kubectl rollout undo, or switch blue-green back), or turn off the feature flag. Then find the cause from logs and traces, write a test that reproduces it, fix, and hold a blameless review: what check would have caught it?"
+    ],
+    [
+     "Docker volumes and networks?",
+     "Core",
+     [
+      "volume",
+      "Networks",
+      "sqlserver:1433"
+     ],
+     "Containers are disposable; files inside are lost when removed. A volume stores data outside the container (database files, uploads) so it survives restarts. Networks let containers talk: on a user-defined bridge network (what Compose creates) they find each other by service name, e.g. the API connects to sqlserver:1433."
+    ],
+    [
+     "ReplicaSet, Persistent Volumes and load balancing in Kubernetes?",
+     "Core",
+     [
+      "N identical pods",
+      "managed by Deployment",
+      "PV and PVC",
+      "Service spreads traffic",
+      "LoadBalancer type",
+      "Ingress"
+     ],
+     "ReplicaSet: ensures N identical pods are running; you don't create it directly, a Deployment manages ReplicaSets (one per version, which is how rollback works). Persistent Volume (PV) and Persistent Volume Claim (PVC): storage that outlives pods (backed by Azure Disk or Files). Load balancing: a Service spreads traffic across healthy pods; type LoadBalancer gets an Azure load balancer; Ingress routes HTTP by host or path."
+    ],
+    [
+     "How do you deploy without downtime?",
+     "Core",
+     [
+      "maxUnavailable: 0",
+      "maxSurge: 1"
+     ],
+     "Rolling update with maxUnavailable: 0 and maxSurge: 1, readiness probes so new pods only get traffic when ready, at least 2 replicas, graceful shutdown (handle SIGTERM, finish in-flight requests), a PodDisruptionBudget, and backward-compatible database changes (add columns first, remove later). Or blue-green / canary."
+    ],
+    [
+     "Build pipeline vs release pipeline? YAML pipelines?",
+     "Core",
+     [
+      "build compiles tests publishes",
+      "release deploys",
+      "multi-stage YAML",
+      "stored in the repo",
+      "environments with approvals"
+     ],
+     "Classic setup: a build pipeline compiles, tests and publishes an artifact; a separate release pipeline (designed in the UI) deploys it through environments. Modern way: one multi-stage YAML pipeline stored in the repo, reviewed like code.\n\n```\ntrigger: [ main ]\nstages:\n- stage: Build\njobs:\n- job: build\npool: { vmImage: ubuntu-latest }\nsteps:\n- task: DotNetCoreCLI@2\ninputs: { command: test, projects: '**/*Tests.csproj' }\n- task: Docker@2\ninputs:\ncontainerRegistry: acr-connection\nrepository: claims-api\ncommand: buildAndPush\ntags: $(Build.BuildId)\n- stage: DeployProd\ndependsOn: Build\njobs:\n- deployment: aks\nenvironment: prod # approvals are set on this environment\nstrategy:\nrunOnce:\ndeploy:\nsteps:\n- task: KubernetesManifest@1\ninputs:\naction: deploy\nkubernetesServiceConnection: aks-prod\nmanifests: k8s/deployment.yaml\ncontainers: myacr.azurecr.io/claims-api:$(Build.BuildId)\n```"
+    ],
+    [
+     "Variables, variable groups and service connections?",
+     "Core",
+     [
+      "Pipeline variables",
+      "Variable groups",
+      "Environment variables",
+      "Service connections",
+      "$(name)"
+     ],
+     "Pipeline variables: values used in the YAML, $(name); mark secret ones as secret (masked in logs). Variable groups: shared sets across pipelines, can link to Key Vault. Environment variables: variables are exposed to scripts as env vars. Service connections: saved, permission-controlled credentials for Azure, ACR or AKS so pipelines can deploy without storing passwords in YAML (ideally workload identity federation)."
+    ],
+    [
+     "Approval gates and rollback strategy?",
+     "Core",
+     [
+      "approvals on environments",
+      "business-hours checks",
+      "redeploy previous tag",
+      "rollout undo",
+      "swap slots",
+      "backward-compatible migrations"
+     ],
+     "Approvals and checks are set on an Environment (prod): named approvers, business-hours windows, required health checks, before the stage runs. Rollback: redeploy the previous image tag (re-run the old pipeline run), kubectl rollout undo, swap App Service slots back, or switch blue-green traffic. Keep database migrations backward compatible so rolling back code is safe."
+    ]
+   ]
+  },
+  {
+   "name": "Automated testing",
+   "description": "Unit, integration, end-to-end and performance testing.",
+   "questions": [
+    [
+     "What is the test pyramid?",
+     "Basic",
+     [
+      "many unit tests",
+      "fewer integration tests",
+      "few end-to-end tests",
+      "cheap and fast at the bottom"
+     ],
+     "Many fast unit tests at the bottom, fewer integration tests in the middle, a few end-to-end UI tests at the top. Lower tests are cheap and fast; higher ones are slow and brittle but prove the whole thing works."
+    ],
+    [
+     "How do you unit test a service with dependencies?",
+     "Core",
+     [
+      "interfaces injected",
+      "mocks with Moq or NSubstitute",
+      "xUnit",
+      "Arrange Act Assert"
+     ],
+     "Because dependencies are injected as interfaces, replace them with mocks (Moq or NSubstitute). Test framework: xUnit or NUnit. Arrange, Act, Assert:\n\n```\n[Fact]\npublic async Task PlaceOrder_Fails_WhenOutOfStock()\n{\nvar stock = new Mock();\nstock.Setup(s => s.IsAvailableAsync(1)).ReturnsAsync(false);\nvar sut = new OrderService(stock.Object);\n\nvar result = await sut.PlaceOrderAsync(productId: 1);\n\nAssert.False(result.Success);\n}\n```"
+    ],
+    [
+     "How do you write integration tests for an API?",
+     "Deep",
+     [
+      "WebApplicationFactory",
+      "HttpClient",
+      "Testcontainers",
+      "real database",
+      "run in pipeline"
+     ],
+     "WebApplicationFactory<Program> starts the real API in memory; call it with an HttpClient and check responses. For a real database or Kafka, use Testcontainers to start them in Docker during the test. Run these in the pipeline."
+    ],
+    [
+     "What do you test on the front end?",
+     "Core",
+     [
+      "Jest or Vitest",
+      "React Testing Library",
+      "what the user sees",
+      "mock API with MSW",
+      "Playwright or Cypress"
+     ],
+     "Component tests with Jest or Vitest and React Testing Library, testing what the user sees (\"click Save, the message appears\"), not internals. Mock API calls (MSW). A few end-to-end tests with Playwright or Cypress for key journeys like login and checkout."
+    ],
+    [
+     "What is TDD? Do you use it?",
+     "Basic",
+     [
+      "failing test first",
+      "minimum code",
+      "refactor",
+      "red green refactor",
+      "be honest"
+     ],
+     "Test-driven development: write a failing test, write the minimum code to pass, refactor. Red, green, refactor. Be honest about how much you use it. Bonus: it pairs well with AI; write the tests yourself, let AI write code until they pass."
+    ],
+    [
+     "Is 100% code coverage the goal?",
+     "Opinion",
+     [
+      "coverage shows what ran",
+      "not that it was checked",
+      "70 to 80 percent",
+      "meaningful assertions"
+     ],
+     "No. Coverage shows what code ran, not that it was checked properly. Aim for good coverage (teams often set 70 to 80%) on business logic, and care more about meaningful assertions and edge cases."
+    ],
+    [
+     "Unit vs integration vs end-to-end tests?",
+     "Basic",
+     [
+      "one class in isolation",
+      "real parts together",
+      "whole system through the UI",
+      "Playwright"
+     ],
+     "Unit: one class or method alone, dependencies mocked; milliseconds. Integration: several real parts together (API plus real database); seconds. End-to-end (E2E): the whole system through the UI like a user (Playwright, Selenium, Cypress); slow but highest confidence."
+    ],
+    [
+     "xUnit vs NUnit? Arrange-Act-Assert?",
+     "Basic",
+     [
+      "Fact and Theory",
+      "InlineData",
+      "Test and TestCase",
+      "SetUp",
+      "arrange act assert"
+     ],
+     "Both are popular .NET test frameworks. xUnit: [Fact] and [Theory] with [InlineData], new class instance per test, constructor for setup; default in .NET templates. NUnit: [Test], [TestCase], [SetUp]. AAA: Arrange (set up data and mocks), Act (call the method), Assert (check the result). Keeps tests readable."
+    ],
+    [
+     "What is mocking? Moq basics?",
+     "Core",
+     [
+      "fake dependency",
+      "Setup ReturnsAsync",
+      "Verify Times.Once",
+      "stub",
+      "fake"
+     ],
+     "A mock is a fake object that replaces a real dependency (database, email, external API) so the test is fast and isolated, and lets you check it was called correctly.\n\n```\nvar repo = new Mock();\nrepo.Setup(r => r.GetAsync(5)).ReturnsAsync(new Claim { Id = 5 });\n// ... act ...\nrepo.Verify(r => r.SaveAsync(It.IsAny()), Times.Once);\n```\nRelated words: stub (just returns canned data), fake (simple working version, like in-memory repository)."
+    ],
+    [
+     "Regression testing and API testing?",
+     "Core",
+     [
+      "re-run after changes",
+      "every bug gets a test",
+      "status codes and bodies",
+      "Postman or .http files",
+      "contract tests"
+     ],
+     "Regression testing: re-running tests after changes to make sure old features still work. Your automated suite in the pipeline is your regression safety net; every fixed bug gets a test.\nAPI testing: calling endpoints and checking status codes, bodies, headers, auth. Tools: Postman/Newman, .http files, integration tests with WebApplicationFactory, contract tests."
+    ],
+    [
+     "Performance testing vs load testing?",
+     "Core",
+     [
+      "how fast",
+      "expected peak",
+      "stress to breaking point",
+      "soak for leaks",
+      "k6 or JMeter",
+      "p95 latency"
+     ],
+     "Performance testing (umbrella): how fast and resource-efficient is it. Load testing: expected peak traffic, e.g. 500 users for 30 minutes; check response times and errors. Stress testing: push beyond limits to find the breaking point. Soak testing: normal load for hours to find leaks. Tools: k6, JMeter, NBomber (.NET), Azure Load Testing. Watch p95 latency, throughput, error rate, CPU and database."
+    ]
+   ]
+  }
+ ]
+}

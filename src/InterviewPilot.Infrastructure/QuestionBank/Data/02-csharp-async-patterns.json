@@ -1,0 +1,902 @@
+{
+ "topics": [
+  {
+   "name": "C# and .NET",
+   "description": "Language fundamentals and runtime internals.",
+   "questions": [
+    [
+     "Class vs struct vs record: when do you use each?",
+     "Senior",
+     [
+      "identity and lifecycle",
+      "small values copied",
+      "value-based equality",
+      "DTOs",
+      "keep structs small"
+     ],
+     "In plain words:\nA class is a blueprint for objects that have an identity and a life in the system (a Customer). A struct is a small value that gets copied when you assign it (a Point or Money). A record is a type built for carrying data, and two records with the same values count as equal.\n\nJargon explained:\n\n- Reference type: The variable holds an address pointing to the object, so two variables can point to the same thing\n- Value type: The variable holds the actual data, so assigning it makes a copy\n- Value-based equality: Two objects are equal when their contents match, not when they are the same object in memory\n- DTO (Data Transfer Object): A plain object used only to carry data between layers, such as an API response\n\nReal scenario:\nIn an insurance app, Customer and InsuranceClaim are classes because each has an ID and a changing status. Money (amount plus currency) is a struct because two ₹500 values are simply the same value. ClaimResponse sent to the React frontend is a record because it is just data. If you copy a Customer and change the name on the copy, the original changes too, because both variables point to one object. Copy a struct and change it, and the original stays the same.\n\nSay this:\n\"I choose based on identity, copy behaviour and equality. Classes for entities like Customer or Claim that have identity and a lifecycle. Structs for small values like Money or Coordinates, where copying makes sense. Records for DTOs, API responses and messages, because they give value-based equality for free. I also keep structs small, because copying a large struct is expensive. I don't decide just on value type versus reference type.\"\n\nMistakes to avoid:\n\n- \"Structs are always faster\": a large struct is expensive to copy\n- \"All structs live on the stack\": a struct inside a class or an array lives on the heap\n- \"Records are always immutable\": only if you define them that way\n- \"Classes compare their data automatically\": by default they compare references"
+    ],
+    [
+     "Why can two records with the same values still be unequal?",
+     "Senior",
+     [
+      "member-wise equality",
+      "List uses reference equality",
+      "custom Equals and GetHashCode",
+      "stable ID"
+     ],
+     "In plain words:\nA record compares each of its members using that member's own idea of equality. If a member is a List, the List compares by reference, so two records holding two separate lists with identical items are not equal.\n\nJargon explained:\n\n- Reference equality: Two variables point to the exact same object\n- Structural equality: Two objects count as equal because their contents match\n- GetHashCode: The number hash-based collections (HashSet, Dictionary) use to find items; it must agree with your equality logic\n\nReal scenario:\nYou use a HashSet<Order> to drop duplicate order messages. Two orders both say ORD-1 with Laptop and Mouse, but each has its own List, so the HashSet keeps both and you get duplicate orders in the database.\n\nSay this:\n\"Records give value-based equality, but the generated Equals compares each member with that member's own equality. A List uses reference equality, so two records with separate but identical lists compare as unequal, which also affects HashSet and Dictionary. If I need content equality, I write custom equality (and GetHashCode) or redesign the model. For business duplicate detection I prefer a stable ID such as Order ID or an idempotency key.\"\n\nMistakes to avoid:\n\n- Assuming records compare every nested collection item\n- Assuming an immutable collection automatically compares by content\n- Overriding equality without overriding GetHashCode"
+    ],
+    [
+     "What is boxing and unboxing?",
+     "Senior",
+     [
+      "value type to object",
+      "heap allocation",
+      "GC pressure",
+      "generic collections",
+      "profile first"
+     ],
+     "In plain words:\nBoxing is wrapping a value type (like an int) inside an object so it can be treated as an object or interface. This creates a new object on the heap. Unboxing takes the value back out.\n\nJargon explained:\n\n- Heap: The memory area for objects that the garbage collector cleans up\n- Allocation: Reserving memory for something new\n- Garbage Collector (GC): The .NET feature that finds objects nobody uses and frees their memory\n- Non-generic collection: Old collections like ArrayList that store everything as object, so every int gets boxed\n\nReal scenario:\nAn old reporting job stores millions of transaction amounts in an ArrayList. Every add boxes an int, creating millions of tiny objects and extra GC work. Switching to List<int> removes the boxing.\n\nSay this:\n\"Boxing converts a value type into an object or interface reference. It normally allocates an object on the managed heap and copies the value in. Unboxing extracts the value back out. It happens when you assign a struct to object or an interface, or use non-generic collections like ArrayList. Repeated boxing adds allocations and GC pressure, so in hot paths I use generic collections like List<int> and confirm with a profiler before optimising.\"\n\nMistakes to avoid:\n\n- Saying boxing happens whenever you use an int\n- Saying every string interpolation boxes (modern .NET often avoids it)\n- Forgetting boxing through interfaces"
+    ],
+    [
+     "Why are strings immutable in C#?",
+     "Senior",
+     [
+      "new string on change",
+      "thread safe",
+      "interning",
+      "StringBuilder in loops"
+     ],
+     "In plain words:\nOnce a string is created its contents can never change. \"Changing\" a string actually creates a brand new string and points your variable at it.\n\nJargon explained:\n\n- Immutable: Cannot be changed after it is created\n- String interning: .NET keeps one shared copy of identical literal strings to save memory\n- StringBuilder: A class with an internal buffer you can append to without creating a new string each time\n\nReal scenario:\nA monthly report joins 50,000 claim lines with + inside a loop. Each + creates a new, longer string and copies the old text, so memory and time balloon. StringBuilder appends to one buffer instead.\n\nSay this:\n\"Strings are immutable: any modification creates a new string. That makes them safe to share between threads, stable as dictionary keys, and allows interning. The cost is that repeated concatenation in big loops creates many allocations and copies, so there I use StringBuilder, which writes into an internal buffer. For a few simple joins normal concatenation is fine. I measure allocations before optimising.\"\n\nMistakes to avoid:\n\n- Saying strings are value types (they are reference types)\n- Saying always use StringBuilder\n- Saying assigning one string variable to another copies the text (it copies the reference)"
+    ],
+    [
+     "Garbage collection, the Large Object Heap and Span<T>",
+     "Senior",
+     [
+      "Managed heap",
+      "Gen 0 / Gen 1 / Gen 2",
+      "LOH (Large Object Heap)",
+      "Fragmentation",
+      "ArrayPool<T>",
+      "dotnet-counters"
+     ],
+     "In plain words:\nThe garbage collector (GC) frees memory from objects nobody uses. It sorts objects by age into generations 0, 1 and 2. Very large objects (about 85,000 bytes or more) go to a special area called the Large Object Heap. Span<T> lets you look at a slice of existing memory without copying it.\n\nJargon explained:\n\n- Managed heap: Memory the GC looks after\n- Gen 0 / Gen 1 / Gen 2: Age groups; Gen 0 is new and cleaned often, Gen 2 holds long-lived objects and is expensive to clean\n- LOH (Large Object Heap): Area for big objects, collected only with Gen 2\n- Fragmentation: Free memory broken into small gaps so big objects don't fit\n- ArrayPool<T>: A shared pool of reusable arrays so you don't allocate new big buffers\n- dotnet-counters: A command-line tool showing live GC and memory stats\n\nReal scenario:\nAn API processing 50,000 shipment records creates large byte arrays on every request and shows periodic latency spikes. You measure allocation rate and Gen 2 collections, find big temporary buffers on the LOH, reuse them with ArrayPool<byte>, and use Span to parse without copying. The spikes drop, and you prove it with before-and-after numbers.\n\nSay this:\n\".NET uses a generational GC. New objects start in Gen 0; survivors move to Gen 1 and Gen 2. Objects of about 85,000 bytes or more go to the LOH, which is collected with Gen 2. For periodic latency spikes I check allocation rate, GC pause time, Gen 2 counts and LOH allocations with dotnet-counters and a memory profiler. If allocations are the cause, I cut them, reuse buffers with ArrayPool, and use Span or ReadOnlySpan to avoid copying. I measure, and I don't call GC.Collect() manually.\"\n\nMistakes to avoid:\n\n- Thinking setting a variable to null deletes the object immediately\n- Calling GC.Collect() to \"fix\" memory\n- Optimising without measuring first"
+    ],
+    [
+     "What is the CLR? How does C# become machine code?",
+     "Senior",
+     [
+      "IL",
+      "assemblies",
+      "JIT compiler",
+      "garbage collection",
+      "type safety",
+      "Native AOT"
+     ],
+     "In plain words:\nThe CLR (Common Language Runtime) is the engine that runs .NET apps. Your C# compiles to an in-between language (IL). When the app runs, the JIT compiler turns IL into real machine code, and the CLR also handles memory, garbage collection, exceptions, threads and type safety.\n\nJargon explained:\n\n- Managed code: Code run under the CLR's control\n- IL (Intermediate Language): CPU-independent instructions produced by the C# compiler\n- Assembly: The compiled .dll or .exe holding IL and metadata\n- JIT (Just-In-Time) compiler: Converts IL to native code at runtime, method by method when first called\n- Native AOT: Compiles to machine code at publish time, with no JIT at runtime\n\nReal scenario:\nYour API handles 10,000 requests. The CLR runs your code, allocates objects, collects garbage, handles exceptions and manages the thread pool. You don't manage these by hand, but knowing them helps explain a GC pause or a slow first request (JIT warm-up).\n\nSay this:\n\"The CLR is the execution environment for managed .NET code. The C# compiler produces IL packaged into assemblies. At runtime the CLR loads them, and the JIT compiles IL into native machine code as methods are first called. The CLR also provides garbage collection, exception handling, type safety and thread management. Native AOT is an alternative that compiles to native code at publish time.\"\n\nMistakes to avoid:\n\n- Saying the CLR runs C# source directly\n- Confusing IL with machine code\n- Assuming every .NET app uses JIT"
+    ],
+    [
+     ".NET Framework vs .NET Core vs modern .NET",
+     "Senior",
+     [
+      "Windows only",
+      "cross-platform",
+      "unified from .NET 5",
+      "LTS",
+      "migration assessment"
+     ],
+     "In plain words:\n.NET Framework is the old Windows-only version (last is 4.8). .NET Core was the cross-platform, open-source rewrite. From .NET 5 onwards it's just called \".NET\", the current unified platform.\n\nJargon explained:\n\n- Cross-platform: Runs on Windows, Linux and macOS\n- LTS (Long-Term Support): Even-numbered .NET releases supported for 3 years\n- Target framework: The .NET version a project is built for\n\nReal scenario:\nMigrating a legacy ASP.NET MVC app on .NET Framework 4.8 to ASP.NET Core means checking dependencies, Windows-only APIs, authentication, configuration, hosting and third-party libraries. It isn't just changing the version number.\n\nSay this:\n\".NET Framework is the older Windows-focused implementation, .NET Core introduced a cross-platform modular runtime, and from .NET 5 the platform continued as unified .NET. For new backend work I choose a supported modern .NET (usually an LTS release) for cross-platform hosting, performance, modern ASP.NET Core and cloud-native support. Migration from Framework needs a dependency and API assessment.\"\n\nMistakes to avoid:\n\n- Assuming Framework apps migrate with no code changes\n- Thinking ASP.NET Core needs Windows"
+    ],
+    [
+     "Stack vs heap, and value vs reference types",
+     "Senior",
+     [
+      "call frames",
+      "managed heap",
+      "value semantics copy",
+      "reference semantics share",
+      "struct inside class lives on heap"
+     ],
+     "In plain words:\nThe stack tracks method calls and their local state; it's fast and cleaned up automatically when a method returns. The heap holds objects created dynamically and is cleaned by the GC. Value types copy their data on assignment; reference types copy only the reference.\n\nJargon explained:\n\n- Call stack: The list of active method calls and their local data\n- Value semantics: Assignment makes an independent copy (structs, enums, int)\n- Reference semantics: Assignment shares the same object (classes, arrays, delegates, strings)\n\nReal scenario:\nEach request creating thousands of short-lived DTOs raises GC activity. Understanding where allocations come from helps you trim them. A struct field inside a class actually lives on the heap with that object.\n\nSay this:\n\"The stack manages method execution and call frames; the managed heap stores dynamically allocated objects. I don't oversimplify it as 'value types on the stack, reference types on the heap', because a value type inside a class lives on the heap and the runtime can optimise locals. The key distinction is value semantics (copy) versus reference semantics (shared object), and I choose based on identity, size, mutability and performance.\"\n\nMistakes to avoid:\n\n- \"All value types live on the stack\"\n- Thinking assigning a class variable clones the object"
+    ],
+    [
+     "Garbage collection, Dispose and IDisposable",
+     "Senior",
+     [
+      "Reachable",
+      "Unmanaged resource",
+      "using / await using",
+      "IAsyncDisposable",
+      "Finalizer",
+      "Ownership"
+     ],
+     "In plain words:\nThe GC frees memory from objects nothing can reach any more, on its own schedule. Dispose is how you release things like files, connections and streams right now, deterministically. The GC does not call Dispose for you.\n\nJargon explained:\n\n- Reachable: An object can still be accessed from a root such as a static field, a local variable or a CPU register\n- Unmanaged resource: Something outside .NET memory, like a file handle or socket\n- using / await using: Statements that call Dispose or DisposeAsync automatically at the end of a block\n- IAsyncDisposable: Asynchronous cleanup, for example flushing a stream before closing\n- Finalizer: A last-resort cleanup method the GC may run; slow, and rarely needed\n- Ownership: Whoever creates or owns a resource is responsible for disposing it\n\nReal scenario:\nAn upload API reads documents but forgets to dispose FileStreams, so file handles stay open until some future GC, and under load the server runs out of handles. Wrapping each stream in using fixes it. A report API allocating a big byte array per request triggers frequent Gen 2 collections; streaming or reusing buffers fixes that.\n\nSay this:\n\"GC reclaims memory from unreachable managed objects whenever the runtime decides; Dispose releases resources deterministically. A FileStream or database connection should be disposed as soon as I'm done, using 'using', or 'await using' for IAsyncDisposable. The component that owns a resource disposes it at the right lifecycle boundary. I avoid finalizers unless I directly wrap unmanaged resources, and I don't call GC.Collect manually.\"\n\nMistakes to avoid:\n\n- Assuming GC closes files or connections promptly\n- Disposing an object someone else still uses\n- Unnecessary finalizers\n- Calling GC.Collect()"
+    ],
+    [
+     "Generics and generic constraints",
+     "Senior",
+     [
+      "Type-safe",
+      "Type parameter",
+      "Constraint"
+     ],
+     "In plain words:\nGenerics let you write a class or method once with a placeholder type (T) and reuse it safely for many types, with the compiler checking types for you.\n\nJargon explained:\n\n- Type-safe: The compiler stops you mixing incompatible types\n- Type parameter: The placeholder, such as T in List<T>\n- Constraint: A rule on T, such as where T : class (reference type), struct, new(), a base class, an interface, notnull or unmanaged\n\nReal scenario:\nA Repository<T> works for Customer, Policy and Claim without object and casting. But don't make abstractions so generic they hide important domain-specific queries.\n\nSay this:\n\"Generics make the type a parameter, so code like Repository<T> is reusable and type-safe without casting to object. They give compile-time safety and avoid many boxing cases, for example List<int> versus ArrayList. I use constraints to state what T must support, like where T : class or where T : IEntity.\"\n\nMistakes to avoid:\n\n- Over-generic abstractions\n- Confusing constraints with inheritance"
+    ],
+    [
+     "IEnumerable vs IQueryable, and deferred execution",
+     "Senior",
+     [
+      "expression tree",
+      "translated to SQL",
+      "in-memory",
+      "ToList too early",
+      "runs when enumerated"
+     ],
+     "In plain words:\nIQueryable builds a query (an expression tree) that EF Core translates to SQL, so filters run in the database. IEnumerable runs in memory over data already loaded. Deferred execution means a LINQ query doesn't run when you write it, only when you loop over it or call ToList.\n\nJargon explained:\n\n- Expression tree: Code represented as data that a provider can inspect and translate\n- Materialise: Actually run the query and load results (ToList, ToArray, First, Count)\n- AsEnumerable(): Switches from database-side to in-memory processing from that point on\n\nReal scenario:\nA customer search over a million rows: with IQueryable, .Where(c => c.City == \"Pune\").Take(20) becomes SQL with WHERE and TOP 20. Calling ToList() first loads all million rows and filters in C#. Enumerating the same query twice also hits the database twice.\n\nSay this:\n\"IEnumerable is an in-memory sequence; IQueryable is a provider-backed query expressed as an expression tree. With EF Core, IQueryable lets filtering, sorting, projection and pagination become SQL. After AsEnumerable or ToList, everything runs in memory. LINQ uses deferred execution: Where builds the query and ToList runs it, so I compose before materialising and avoid enumerating twice.\"\n\nMistakes to avoid:\n\n- Calling ToList() too early\n- Assuming every LINQ method translates to SQL\n- Returning IQueryable after its DbContext is disposed"
+    ],
+    [
+     "Delegates, Func, Action, Predicate and events",
+     "Senior",
+     [
+      "type-safe method reference",
+      "Func returns a value",
+      "Action returns void",
+      "Predicate returns bool",
+      "events publisher-subscriber",
+      "unsubscribe"
+     ],
+     "In plain words:\nA delegate is a type-safe pointer to a method, so you can pass behaviour around as a value. Func returns a value, Action returns nothing, Predicate returns true or false. Events use delegates to let one object notify subscribers when something happens.\n\nJargon explained:\n\n- Method signature: A method's parameter and return types\n- Callback: A method you pass in to be called later\n- Multicast delegate: One delegate invoking several methods\n- Publisher / subscriber: The object raising the event and the objects listening\n\nReal scenario:\nA pricing service takes a Func<decimal, decimal> for the discount rule; logging uses an Action<string>; an eligibility check uses a Predicate<Claim>. A ClaimApproved C# event notifies in-process listeners, but it's not durable: if the process crashes, it's gone. Between services you'd use Service Bus instead.\n\nSay this:\n\"A delegate is a type-safe method reference, used for callbacks and passing behaviour. C# provides Func (returns a value), Action (void) and Predicate (bool), used heavily in LINQ. Events build on delegates for an in-process publisher-subscriber pattern. They aren't durable messages, so for communication between services I use a broker. I unsubscribe long-lived handlers to avoid memory leaks.\"\n\nMistakes to avoid:\n\n- Forgetting to unsubscribe (a classic memory leak)\n- Treating C# events as distributed messaging"
+    ],
+    [
+     "Lambdas, expression trees and closures",
+     "Senior",
+     [
+      "anonymous function",
+      "code as data",
+      "EF Core translates to SQL",
+      "captured variables",
+      "memory retention"
+     ],
+     "In plain words:\nA lambda is a short anonymous function (x => x * 2). An expression tree is the same lambda stored as data so a framework like EF Core can read it and turn it into SQL. A closure is a lambda that captures variables from the surrounding code.\n\nJargon explained:\n\n- Anonymous function: A function without a declared name\n- Expression<Func<T,bool>>: The type that makes a lambda an expression tree instead of a compiled delegate\n- Captured variable: An outside variable a lambda uses; it lives as long as the lambda does\n\nReal scenario:\nA dynamic claims search builds filters with expression trees depending on which fields the user fills in, and EF Core turns them into one SQL WHERE clause. A closure capturing a large object inside a long-lived event handler can keep that object in memory forever.\n\nSay this:\n\"A lambda is a concise anonymous function used in LINQ, delegates and configuration. An expression tree represents code as data, which is how EF Core inspects a LINQ query and generates SQL. A closure is when a lambda captures variables from its scope; the compiler creates a hidden object to hold them, so captured variables can live longer than expected and retain memory.\"\n\nMistakes to avoid:\n\n- Assuming every lambda is an expression tree\n- Assuming every expression tree translates to SQL\n- Accidental memory retention via closures"
+    ],
+    [
+     "Reflection and attributes",
+     "Senior",
+     [
+      "Metadata",
+      "Trimming",
+      "Custom attribute"
+     ],
+     "In plain words:\nReflection lets code inspect types, properties and methods while the app is running. Attributes are labels ([Required], [Authorize]) you attach to code that frameworks read through reflection to apply behaviour.\n\nJargon explained:\n\n- Metadata: Information about types stored in the assembly\n- Trimming: Removing unused code at publish; reflection can break it\n- Custom attribute: Your own class deriving from Attribute\n\nReal scenario:\nASP.NET Core uses reflection and attributes for routing, model binding, validation and authorization; serializers use them too. Doing reflection inside a hot loop on every request is slow, and it can break with Native AOT.\n\nSay this:\n\"Reflection inspects types and members at runtime, and frameworks use it for DI, serialization, model binding and attribute-based behaviour. Attributes attach metadata that frameworks read to apply behaviour, like routing, [Authorize] and validation. I use reflection only when dynamic discovery is truly needed, avoid it in hot paths, and keep trimming and Native AOT compatibility in mind (source generators are an alternative).\"\n\nMistakes to avoid:\n\n- Reflection in performance-critical code\n- Ignoring Native AOT compatibility"
+    ],
+    [
+     "Immutability and records",
+     "Senior",
+     [
+      "init accessor",
+      "readonly",
+      "with expression",
+      "record struct",
+      "Deep vs shallow immutability"
+     ],
+     "In plain words:\nAn immutable object can't change after it's created. Records make immutable data types easy, but they're only shallowly immutable: a List inside a record can still be changed.\n\nJargon explained:\n\n- init accessor: A property that can only be set while the object is being created\n- readonly: A field that can only be set at declaration or in the constructor\n- with expression: Creates a copy of a record with some properties changed\n- record struct: A value-type record\n- Deep vs shallow immutability: Whether nested objects are also protected\n\nReal scenario:\nA PolicyNumber value object (POL-1001) should never change after creation. Configuration snapshots, financial calculations and data shared across threads are safer as immutable objects. Exposing a List<T> as IReadOnlyList<T> still lets someone holding the original list change it.\n\nSay this:\n\"An immutable object can't be modified after construction, which prevents accidental changes and makes concurrent code easier to reason about. I use records with init-only properties or value objects for data that shouldn't change. Records are reference types by default but can be record structs. They're shallowly immutable, so if I need deep immutability I protect nested collections too, for example with ImmutableList.\"\n\nMistakes to avoid:\n\n- Assuming a record is deeply immutable\n- Thinking a read-only property makes the whole object immutable"
+    ],
+    [
+     "Collections and concurrent collections",
+     "Senior",
+     [
+      "Big O",
+      "Dictionary / HashSet lookup",
+      "List search",
+      "ConcurrentDictionary",
+      "Channel<T>",
+      "BlockingCollection"
+     ],
+     "In plain words:\nPick collections by how you access data: List for ordered and indexed, Dictionary for fast key lookup, HashSet for uniqueness checks, Queue for first-in-first-out, Stack for last-in-first-out. Concurrent collections are the thread-safe versions.\n\nJargon explained:\n\n- Big O: How cost grows with data size; O(1) is constant, O(n) grows with the number of items\n- Dictionary / HashSet lookup: Average O(1)\n- List search: O(n)\n- ConcurrentDictionary: Thread-safe key-value store\n- Channel<T>: A fast async producer-consumer pipeline\n- BlockingCollection: Producer-consumer with blocking waits\n\nReal scenario:\nChecking whether 100,000 customer IDs were already processed with List.Contains is O(n) each time, which is painfully slow; a HashSet makes each check near-instant. Several background workers updating shared status use ConcurrentDictionary, but a \"check then add\" across two calls still isn't atomic (use GetOrAdd or AddOrUpdate), and it doesn't coordinate across servers.\n\nSay this:\n\"I choose collections by access pattern: List for ordered and indexed access, Dictionary for key lookups, HashSet for uniqueness checks, Queue for FIFO. For shared in-memory state across threads I use concurrent collections like ConcurrentDictionary or Channel<T>. Thread-safe single operations don't make multi-step logic atomic, and for coordination across servers I use the database or a distributed mechanism.\"\n\nMistakes to avoid:\n\n- Using List for frequent lookups\n- Modifying a collection while looping over it\n- Sharing a normal Dictionary across threads"
+    ],
+    [
+     "Span<T>, Memory<T> and ArrayPool<T>",
+     "Senior",
+     [
+      "Contiguous memory",
+      "ref struct",
+      "Rent / Return"
+     ],
+     "In plain words:\nSpan<T> is a window onto existing memory (part of an array or string) so you can slice and parse without copying. Memory<T> is the same idea but can be stored in objects and used across await. ArrayPool<T> lets you rent and return big arrays instead of allocating new ones each time.\n\nJargon explained:\n\n- Contiguous memory: Items stored side by side\n- ref struct: A stack-only type like Span; can't be stored in a class field or used across await\n- Rent / Return: Borrowing an array from the pool and giving it back\n\nReal scenario:\nA document API allocates a new 1 MB buffer for every file. Renting from ArrayPool<byte>.Shared and returning it in a finally block slashes allocations and GC pauses. A parser uses ReadOnlySpan<char> to read fields from a line without creating substrings. A network component that awaits I/O uses Memory<byte> instead of Span.\n\nSay this:\n\"Span<T> is a stack-only view over contiguous memory that allows slicing and parsing without new allocations; because it's a ref struct it can't live on the heap or cross an await. Memory<T> gives a similar view that can be stored and used across async boundaries. ArrayPool<T> lets me reuse large buffers; I always return them in a finally block, remember the rented array may be larger than requested, never touch it after returning, and clear it if it held sensitive data.\"\n\nMistakes to avoid:\n\n- Forgetting to return rented arrays\n- Assuming the rented length equals the requested size\n- Using Span across await"
+    ],
+    [
+     "Exception handling best practices",
+     "Senior",
+     [
+      "throw; vs throw ex;",
+      "Exception boundary",
+      "Problem Details"
+     ],
+     "In plain words:\nCatch exceptions where you can actually do something useful (usually at a boundary), log useful details, keep the original stack trace, and return a safe, clean error to the client.\n\nJargon explained:\n\n- throw; vs throw ex;: throw; rethrows and keeps the original stack trace; throw ex; resets it and loses where the error came from\n- Exception boundary: The place you translate errors, such as global exception middleware\n- Problem Details: The standard JSON error format for HTTP APIs (RFC 9457)\n\nReal scenario:\nThe payment API gets a SqlException. You log the full technical details internally with a correlation ID and return a clean 500 Problem Details response to the customer, never the SQL error text or stack trace.\n\nSay this:\n\"I catch exceptions at the right boundary, usually global exception-handling middleware, log useful diagnostics, preserve the stack trace with throw; when rethrowing, and translate failures into appropriate API responses like Problem Details. I don't swallow exceptions, don't catch Exception without a reason, don't use exceptions for normal control flow because throwing is expensive, and never expose internals to clients.\"\n\nMistakes to avoid:\n\n- Swallowing exceptions\n- throw ex;\n- Returning stack traces to clients\n- Exceptions as normal control flow"
+    ],
+    [
+     "Native AOT",
+     "Senior",
+     [
+      "Ahead-of-Time",
+      "Trimming",
+      "Cold start"
+     ],
+     "In plain words:\nNative AOT compiles your app to machine code at publish time, so it starts instantly with no JIT, uses less memory and ships as a single native file. The trade-off is limits on reflection and dynamic code.\n\nJargon explained:\n\n- Ahead-of-Time: Compiled before running instead of during\n- Trimming: Removing unused code to shrink the app\n- Cold start: The delay when a serverless function or container starts fresh\n\nReal scenario:\nA small serverless function that starts often and runs briefly benefits from faster cold starts. A large app relying on heavy reflection or dynamic plugins may not be compatible.\n\nSay this:\n\"Native AOT compiles a .NET app to native machine code at publish time, improving startup and memory and removing the need for a JIT, which suits serverless and small containerised services. It limits reflection, dynamic code generation and some libraries, so I evaluate compatibility before adopting it.\"\n\nMistakes to avoid:\n\n- Assuming every library works with AOT"
+    ],
+    [
+     "const vs readonly?",
+     "Quick-fire",
+     [
+      "compile-time constant",
+      "set in constructor",
+      "runtime value",
+      "baked into callers"
+     ],
+     "Answer: const is a compile-time constant set at declaration (implicitly static, baked into callers); readonly is set at declaration or in the constructor and read at runtime\n\nReal scenario (for this group of questions): A config value that never changes, like MaxRetries = 3, can be const. A value read from settings at startup must be readonly. Use SingleOrDefault when finding a user by email, because two matches would signal a data bug you want to know about."
+    ],
+    [
+     "ref vs out vs in?",
+     "Quick-fire",
+     [
+      "ref initialised and changeable",
+      "out must be assigned",
+      "in read-only reference"
+     ],
+     "Answer: ref passes an initialised variable the method can change; out must be assigned by the method; in passes a read-only reference\n\nReal scenario (for this group of questions): A config value that never changes, like MaxRetries = 3, can be const. A value read from settings at startup must be readonly. Use SingleOrDefault when finding a user by email, because two matches would signal a data bug you want to know about."
+    ],
+    [
+     "FirstOrDefault vs SingleOrDefault?",
+     "Quick-fire",
+     [
+      "first match",
+      "throws if more than one",
+      "uniqueness check"
+     ],
+     "Answer: First takes the first match; Single throws if more than one matches\n\nReal scenario (for this group of questions): A config value that never changes, like MaxRetries = 3, can be const. A value read from settings at startup must be readonly. Use SingleOrDefault when finding a user by email, because two matches would signal a data bug you want to know about."
+    ],
+    [
+     "== vs Equals()?",
+     "Quick-fire",
+     [
+      "==",
+      "Equals()",
+      "== is an operator a type can overload"
+     ],
+     "Answer: == is an operator a type can overload; Equals is a method a type can override. For plain classes both compare references by default; for strings and records they compare values\n\nReal scenario (for this group of questions): A config value that never changes, like MaxRetries = 3, can be const. A value read from settings at startup must be readonly. Use SingleOrDefault when finding a user by email, because two matches would signal a data bug you want to know about."
+    ],
+    [
+     "String vs StringBuilder?",
+     "Quick-fire",
+     [
+      "string immutable",
+      "mutable buffer",
+      "repeated changes",
+      "stream huge output"
+     ],
+     "Answer: String is immutable; StringBuilder has a mutable buffer for repeated changes; for huge output, stream instead\n\nReal scenario (for this group of questions): A config value that never changes, like MaxRetries = 3, can be const. A value read from settings at startup must be readonly. Use SingleOrDefault when finding a user by email, because two matches would signal a data bug you want to know about."
+    ],
+    [
+     "Abstract class vs interface?",
+     "Basic",
+     [
+      "contract",
+      "many interfaces",
+      "one base class",
+      "shared code",
+      "dependency injection and mocking",
+      "default interface methods"
+     ],
+     "An interface is a contract: what a class can do. A class can implement many. An abstract class is a partly-built base class: it can have fields, constructors and shared code. A class inherits only one.\nUse an interface for a capability (IPaymentGateway) and for dependency injection and mocking. Use an abstract class when several classes share real code. Since C# 8 interfaces can have default methods, but keep them simple."
+    ],
+    [
+     "What are records? What are nullable reference types?",
+     "Core",
+     [
+      "value-based equality",
+      "with expression",
+      "DTOs and events",
+      "string?",
+      "compiler warnings"
+     ],
+     "record is a type made for data: value-based equality (two records with the same values are equal), concise syntax, and with to copy with changes. Perfect for DTOs and events.\n\n```\npublic record OrderPlaced(Guid OrderId, decimal Total);\n```\nNullable reference types (on by default in new projects) make the compiler warn when something might be null, so you write string? when null is allowed. Fewer NullReferenceExceptions."
+    ],
+    [
+     "How do you make code thread-safe?",
+     "Deep",
+     [
+      "avoid shared mutable state",
+      "lock",
+      "concurrent collections",
+      "Interlocked",
+      "SemaphoreSlim for async"
+     ],
+     "Avoid shared mutable state where possible. When you can't: lock for short sections, ConcurrentDictionary and other concurrent collections, Interlocked for counters, and SemaphoreSlim to limit concurrency in async code (you can't await inside a lock)."
+    ],
+    [
+     "Encapsulation",
+     "Basic",
+     [
+      "BankAccount",
+      "Deposit()",
+      "Withdraw()"
+     ],
+     "Keep an object's data private and expose only safe methods. A BankAccount has a private balance; you can only change it through Deposit() and Withdraw(), which check the rules. Nobody can set the balance to minus a million directly. In C#: private fields, public properties with private setters, methods that enforce rules."
+    ],
+    [
+     "Abstraction",
+     "Basic",
+     [
+      "paymentGateway.Pay(amount)",
+      "Show",
+      "something",
+      "hide"
+     ],
+     "Show what something does, hide how. You call paymentGateway.Pay(amount) without knowing about HTTP calls and retries inside. In C#: interfaces and abstract classes. Like driving a car with a steering wheel without knowing the engine."
+    ],
+    [
+     "Inheritance",
+     "Basic",
+     [
+      "composition",
+      "HealthClaim : Claim"
+     ],
+     "A class reuses and extends another: HealthClaim : Claim gets all of Claim's members and adds its own. C# allows one base class but many interfaces. Prefer composition (having objects) over deep inheritance trees, which get fragile."
+    ],
+    [
+     "Polymorphism",
+     "Basic",
+     [
+      "compile-time",
+      "runtime",
+      "virtual",
+      "override"
+     ],
+     "\"Many forms\": the same call behaves differently depending on the actual object. Claim c = new HealthClaim(); c.CalculatePayout(); runs HealthClaim's version. Two kinds: compile-time (method overloading) and runtime (overriding with virtual and override, or interfaces)."
+    ],
+    [
+     "Method overloading vs overriding",
+     "Core",
+     [
+      "same name different parameters",
+      "compile time",
+      "virtual and override",
+      "runtime",
+      "new hides",
+      "sealed"
+     ],
+     "Overloading: same method name, different parameters, in the same class; chosen at compile time. Add(int, int) and Add(double, double).\nOverriding: a child class replaces a virtual or abstract method of its parent with override; chosen at runtime by the real object type.\nBonus: new hides a base method instead of overriding, so the base version runs when called through a base reference. sealed stops further overriding."
+    ],
+    [
+     "Extension methods",
+     "Core",
+     [
+      "this",
+      "services.AddXyz()"
+     ],
+     "Add methods to an existing type without changing or inheriting it: a static method in a static class whose first parameter has this.\n\n```\npublic static class StringExt\n{\npublic static bool IsValidEmail(this string s) => s.Contains('@');\n}\n// usage: \"a@b.com\".IsValidEmail()\n```\nLINQ itself is extension methods on IEnumerable. ASP.NET Core uses them for services.AddXyz()."
+    ],
+    [
+     "IEnumerable vs ICollection vs IList (and IQueryable)?",
+     "Core",
+     [
+      "foreach only",
+      "Count Add Remove",
+      "index access",
+      "provider translates",
+      "accept the most general type"
+     ],
+     "They build on each other:\n\n- IEnumerable<T>: can be looped over (foreach). Read-only, forward-only.\n- ICollection<T>: adds Count, Add, Remove, Contains.\n- IList<T>: adds index access (list[3]), Insert, IndexOf.\n- IQueryable<T>: extends IEnumerable; the query is translated and run by a provider (the database).\nRule: accept the most general type you need as a parameter (IEnumerable), return a specific one when useful."
+    ],
+    [
+     "Managed vs unmanaged memory? IAsyncDisposable and await using?",
+     "Core",
+     [
+      "GC controls managed",
+      "file handles and connections",
+      "IDisposable",
+      "DisposeAsync",
+      "await using"
+     ],
+     "Managed memory is controlled by the .NET garbage collector. Unmanaged resources live outside it: file handles, database connections, sockets, native memory. The GC doesn't know to release them promptly, so classes holding them implement IDisposable.\nIAsyncDisposable is the async version (DisposeAsync()) for cleanup that does I/O, like flushing a stream or closing a network connection. Use with await using:\n\n```\nawait using var con = new SqlConnection(conn);\nawait con.OpenAsync();\n// DisposeAsync runs automatically at the end of the scope\n```"
+    ]
+   ]
+  },
+  {
+   "name": "Multithreading and async",
+   "description": "How .NET runs many things at once, and how to keep it safe.",
+   "questions": [
+    [
+     "What is ConfigureAwait(false)?",
+     "Senior",
+     [
+      "don't capture the context",
+      "library code",
+      "ASP.NET Core has no SynchronizationContext",
+      "no new thread",
+      "async all the way"
+     ],
+     "In plain words:\nWhen you await something, .NET by default remembers the \"context\" you were in so it can continue there. ConfigureAwait(false) says \"I don't need to come back to that context, continue wherever is convenient.\"\n\nJargon explained:\n\n- Asynchronous programming: Starting a slow operation and freeing the thread to do other work while you wait\n- await: Pauses the method until the operation finishes, without blocking the thread\n- SynchronizationContext: The rule for where code resumes after await, for example the UI thread in desktop apps\n- Thread-pool starvation: All worker threads are busy or blocked, so new requests queue up\n\nReal scenario:\nYou write a reusable NuGet library that calls external APIs. Using ConfigureAwait(false) inside it means your library never depends on the caller's UI context. In a normal ASP.NET Core app there is no such context, so adding it everywhere gains little.\n\nSay this:\n\"ConfigureAwait(false) tells the awaited operation not to capture the current synchronization context. It's most useful in reusable library code. ASP.NET Core has no custom SynchronizationContext by default, so using it on every await in application code gives little benefit, and it doesn't guarantee a different thread. My bigger focus is code that is truly async end to end and never blocks with .Result or .Wait().\"\n\nMistakes to avoid:\n\n- Claiming it makes code faster by itself\n- Claiming it forces a new thread\n- Thinking it makes a synchronous operation asynchronous"
+    ],
+    [
+     "async void vs async Task",
+     "Senior",
+     [
+      "can be awaited",
+      "exceptions observed",
+      "event handlers only",
+      "can crash the process"
+     ],
+     "In plain words:\nasync Task returns a Task the caller can await, so the caller knows when it finished and sees any error. async void returns nothing, so nobody can await it or catch its exceptions.\n\nJargon explained:\n\n- Task: An object representing work that will finish in the future\n- Fire-and-forget: Starting work and not waiting for or checking its result\n- Unhandled exception: An error nobody catches; in a server it can crash the process\n\nReal scenario:\nA payment method is written as async void. The payment call fails, the API has no Task to await, the exception goes unhandled on a thread-pool thread, and the service process can crash and restart, failing other users' requests too.\n\nSay this:\n\"async Task returns a Task, so the caller can await it and observe exceptions. async void can't be awaited and its failures can't be caught by the caller. I use async Task for services, database work and API calls, and keep async void only for event handlers that require a void signature. I avoid untracked async work because it breaks error handling, logging and reliability.\"\n\nMistakes to avoid:\n\n- Using async void for service methods\n- Thinking async void is a safe fire-and-forget\n- Thinking async Task creates a new thread"
+    ],
+    [
+     "What happens when you use .Result or .Wait()?",
+     "Senior",
+     [
+      "blocks the thread",
+      "deadlock in classic ASP.NET and UI",
+      "thread-pool starvation",
+      "async all the way"
+     ],
+     "In plain words:\n.Result and .Wait() make the current thread sit and wait for an async operation, doing nothing else. That's called blocking.\n\nJargon explained:\n\n- Blocking: A thread is stuck waiting and can't do other work\n- Deadlock: Two things wait for each other forever\n- Thread pool: The set of reusable worker threads .NET keeps for running work\n- Async all the way: Using await from the controller down to the database call, with no blocking anywhere\n\nReal scenario:\nA claims API calls GetCustomerAsync().Result. At low traffic it's fine. During a busy hour, hundreds of threads sit blocked waiting on SQL, the thread pool runs dry, and response times spike even though the CPU is mostly idle. Replacing .Result with await fixes it.\n\nSay this:\n\"Using .Result or .Wait() blocks the current thread until the task finishes. In classic ASP.NET and UI apps that can deadlock, because the continuation needs the context the blocked thread is holding. ASP.NET Core has no custom SynchronizationContext, so that classic deadlock is usually not the issue, but blocking still causes thread-pool starvation under load. My approach is async all the way, from controller to database or HTTP call.\"\n\nMistakes to avoid:\n\n- \"Always causes a deadlock\" (not in ASP.NET Core)\n- Thinking async creates more threads\n- Using .Result in request code without a strong reason"
+    ],
+    [
+     "Task vs ValueTask",
+     "Senior",
+     [
+      "Task is the default",
+      "avoid allocation",
+      "synchronous completion",
+      "don't await twice",
+      "profile first"
+     ],
+     "In plain words:\nTask is the normal return type for async methods and is an object allocated on the heap. ValueTask is a lightweight value that can hold an already-ready result without allocating, or wrap a Task when real waiting is needed.\n\nJargon explained:\n\n- Synchronous completion: The result is already available, so nothing actually has to wait\n- Allocation: Creating a new object in memory, which adds GC work\n- Cache hit: The data was found in memory, no database trip needed\n\nReal scenario:\nA shipment lookup API serves millions of requests and 95% are answered from an in-memory cache. Profiling shows Task allocations are a big chunk of memory churn. Returning ValueTask avoids those allocations on cache hits. If the method usually goes to the database, ValueTask would add complexity for almost no gain.\n\nSay this:\n\"Task is the default. ValueTask can represent either a completed result or a Task-backed operation, so it avoids allocating a Task when a method often completes synchronously, like a cache lookup. It has usage rules (for example, don't await it twice) and adds complexity, so I start with Task and switch to ValueTask only when profiling shows a real allocation cost.\"\n\nMistakes to avoid:\n\n- Saying ValueTask is always faster\n- Replacing every Task with ValueTask\n- Awaiting the same ValueTask more than once"
+    ],
+    [
+     "What is CancellationToken and why use it?",
+     "Senior",
+     [
+      "cooperative cancellation",
+      "client disconnect",
+      "pass to EF Core and HttpClient",
+      "linked tokens and timeouts",
+      "OperationCanceledException"
+     ],
+     "In plain words:\nA CancellationToken is a polite \"please stop\" signal passed into an operation. It doesn't kill the code; the code has to check it and stop by itself (cooperative cancellation).\n\nJargon explained:\n\n- Cooperative cancellation: The running code checks the token and stops itself\n- OperationCanceledException: The exception thrown when work stops because of cancellation\n- Linked token: A token that cancels when any of several sources cancels, for example user disconnect or a timeout\n\nReal scenario:\nA customer opens claim details then closes the browser. Without cancellation, the API keeps querying SQL and calling an external policy service, holding connections and CPU for nobody. With the request token passed down to EF Core and HttpClient, the work stops.\n\nSay this:\n\"CancellationToken supports cooperative cancellation. When a user disconnects, ASP.NET Core signals cancellation, and I pass that token through controller, service and repository down to database queries and HTTP calls. I combine it with a timeout using linked tokens when needed. That stops wasted work under high traffic. For payments, I remember a cancellation doesn't prove the remote side didn't complete the charge.\"\n\nMistakes to avoid:\n\n- Accepting a token but not passing it to database and HTTP calls\n- Treating OperationCanceledException like a real failure and logging it as an error\n- Assuming a cancelled payment didn't go through"
+    ],
+    [
+     "How async/await works internally; Task vs Thread vs ThreadPool",
+     "Senior",
+     [
+      "State machine",
+      "Continuation",
+      "I/O-bound vs CPU-bound",
+      "Task.Run",
+      "Hosted service (BackgroundService)"
+     ],
+     "In plain words:\nThe compiler rewrites an async method into a state machine. When it hits an await on unfinished work, it saves its place, frees the thread and returns. When the work completes, it resumes from where it left off. A Thread is an actual OS execution path; a Task is a promise of work finishing; the ThreadPool is a shared set of reusable threads.\n\nJargon explained:\n\n- State machine: Compiler-generated code that remembers where the method paused\n- Continuation: The rest of the method that runs after the awaited work completes\n- I/O-bound vs CPU-bound: Waiting on disk, network or database versus doing heavy calculation\n- Task.Run: Queues CPU work onto a thread-pool thread\n- Hosted service (BackgroundService): A long-running background worker inside an ASP.NET Core app\n\nReal scenario:\n1,000 concurrent requests each wait 500 ms on SQL. With async, threads go back to the pool while waiting, so a few threads serve all requests. It doesn't make SQL faster, it just stops wasting threads. Wrapping an async database call in Task.Run adds overhead for nothing. Durable background work belongs in a hosted service fed by a queue.\n\nSay this:\n\"The compiler turns an async method into a state machine. At an incomplete await, the method suspends and returns control instead of blocking; when the operation completes, the continuation resumes it. For I/O-bound work this frees threads while waiting on the database or network. Async doesn't mean a new thread or parallelism. A Thread is an execution path, a Task represents an operation, and the ThreadPool manages reusable workers. I use native async APIs for I/O, Task.Run only for CPU-bound work, and hosted services with queues for durable background processing.\"\n\nMistakes to avoid:\n\n- Assuming async means parallel\n- Task.Run around async I/O\n- .Result or .Wait()\n- Forgetting cancellation tokens"
+    ],
+    [
+     "Cost of throwing exceptions?",
+     "Quick-fire",
+     [
+      "Cost of throwing exceptions",
+      "Throwing captures a stack trace and unwi"
+     ],
+     "Answer: Throwing captures a stack trace and unwinds the stack, which is expensive, so don't use exceptions for normal flow; use TryParse-style patterns\n\nReal scenario (for this group of questions): You need to call 50 external APIs but only 5 at a time. Use a SemaphoreSlim(5) with await WaitAsync() and Release() in a finally block, and Task.WhenAll to await them all. A thread-safe request counter uses Interlocked.Increment."
+    ],
+    [
+     "Exception in an async method?",
+     "Quick-fire",
+     [
+      "Exception in an async method",
+      "It's stored in the returned Task and ret"
+     ],
+     "Answer: It's stored in the returned Task and rethrown when you await it; with async void it can crash the process\n\nReal scenario (for this group of questions): You need to call 50 external APIs but only 5 at a time. Use a SemaphoreSlim(5) with await WaitAsync() and Release() in a finally block, and Task.WhenAll to await them all. A thread-safe request counter uses Interlocked.Increment."
+    ],
+    [
+     "Task.WaitAll vs Task.WhenAll?",
+     "Quick-fire",
+     [
+      "WaitAll blocks",
+      "WhenAll returns a Task",
+      "await it",
+      "non-blocking"
+     ],
+     "Answer: WaitAll blocks the thread; WhenAll returns a Task you await, which is non-blocking\n\nReal scenario (for this group of questions): You need to call 50 external APIs but only 5 at a time. Use a SemaphoreSlim(5) with await WaitAsync() and Release() in a finally block, and Task.WhenAll to await them all. A thread-safe request counter uses Interlocked.Increment."
+    ],
+    [
+     "lock?",
+     "Quick-fire",
+     [
+      "lock",
+      "Lets only one thread at a time into a bl"
+     ],
+     "Answer: Lets only one thread at a time into a block of code; can't contain await\n\nReal scenario (for this group of questions): You need to call 50 external APIs but only 5 at a time. Use a SemaphoreSlim(5) with await WaitAsync() and Release() in a finally block, and Task.WhenAll to await them all. A thread-safe request counter uses Interlocked.Increment."
+    ],
+    [
+     "Mutex vs Semaphore vs SemaphoreSlim?",
+     "Quick-fire",
+     [
+      "one holder across processes",
+      "N holders",
+      "lightweight in-process",
+      "WaitAsync",
+      "throttle async"
+     ],
+     "Answer: Mutex allows one holder and can work across processes; Semaphore allows N holders; SemaphoreSlim is the lightweight in-process version with WaitAsync, used to throttle async code\n\nReal scenario (for this group of questions): You need to call 50 external APIs but only 5 at a time. Use a SemaphoreSlim(5) with await WaitAsync() and Release() in a finally block, and Task.WhenAll to await them all. A thread-safe request counter uses Interlocked.Increment."
+    ],
+    [
+     "Interlocked?",
+     "Quick-fire",
+     [
+      "Interlocked",
+      "Atomic operations like Interlocked.Incre"
+     ],
+     "Answer: Atomic operations like Interlocked.Increment for a thread-safe counter without a lock\n\nReal scenario (for this group of questions): You need to call 50 external APIs but only 5 at a time. Use a SemaphoreSlim(5) with await WaitAsync() and Release() in a finally block, and Task.WhenAll to await them all. A thread-safe request counter uses Interlocked.Increment."
+    ],
+    [
+     "Deadlock (threads)?",
+     "Quick-fire",
+     [
+      "Deadlock (threads)",
+      "Two threads each holding a lock the othe"
+     ],
+     "Answer: Two threads each holding a lock the other needs; avoid by consistent lock order and not blocking on async\n\nReal scenario (for this group of questions): You need to call 50 external APIs but only 5 at a time. Use a SemaphoreSlim(5) with await WaitAsync() and Release() in a finally block, and Task.WhenAll to await them all. A thread-safe request counter uses Interlocked.Increment."
+    ],
+    [
+     "Memory leak diagnosis?",
+     "Quick-fire",
+     [
+      "Memory leak diagnosis",
+      "Watch memory grow with dotnet-counters, "
+     ],
+     "Answer: Watch memory grow with dotnet-counters, take dumps with dotnet-gcdump or dotnet-dump, compare them in a profiler, and look for static collections, unsubscribed events, caches with no expiry and captured closures\n\nReal scenario (for this group of questions): You need to call 50 external APIs but only 5 at a time. Use a SemaphoreSlim(5) with await WaitAsync() and Release() in a finally block, and Task.WhenAll to await them all. A thread-safe request counter uses Interlocked.Increment."
+    ],
+    [
+     "System.Text.Json vs Newtonsoft.Json?",
+     "Quick-fire",
+     [
+      "built in",
+      "faster and fewer allocations",
+      "source generators",
+      "Newtonsoft more features",
+      "legacy"
+     ],
+     "Answer: System.Text.Json is built in, faster and allocates less, with source generators for AOT; Newtonsoft has more features and flexibility for legacy needs\n\nReal scenario (for this group of questions): You need to call 50 external APIs but only 5 at a time. Use a SemaphoreSlim(5) with await WaitAsync() and Release() in a finally block, and Task.WhenAll to await them all. A thread-safe request counter uses Interlocked.Increment."
+    ],
+    [
+     "BenchmarkDotNet?",
+     "Quick-fire",
+     [
+      "BenchmarkDotNet",
+      "A library for accurate micro-benchmarks "
+     ],
+     "Answer: A library for accurate micro-benchmarks with warm-up, statistics and memory allocation reports\n\nReal scenario (for this group of questions): You need to call 50 external APIs but only 5 at a time. Use a SemaphoreSlim(5) with await WaitAsync() and Release() in a finally block, and Task.WhenAll to await them all. A thread-safe request counter uses Interlocked.Increment."
+    ],
+    [
+     "Task.WhenAll vs Task.WhenAny?",
+     "Core",
+     [
+      "wait for all",
+      "run calls in parallel",
+      "first exception",
+      "first to finish",
+      "timeouts"
+     ],
+     "WhenAll waits for all tasks; use it to run independent calls in parallel (get customer, policies and claims at once). If any fail, awaiting it throws the first exception; the others are in task.Exception. WhenAny finishes when the first task finishes; use it for timeouts or \"take the fastest response\".\n\n```\nvar (c, p) = (GetCustomerAsync(id), GetPoliciesAsync(id));\nawait Task.WhenAll(c, p);\nvar customer = c.Result; // safe now, already completed\n```"
+    ],
+    [
+     "Concurrency vs parallelism? Parallel programming in .NET?",
+     "Core",
+     [
+      "overlapping in time",
+      "multiple CPU cores",
+      "Parallel.ForEach",
+      "PLINQ",
+      "async for I/O"
+     ],
+     "Concurrency: dealing with many things at once, overlapping in time (a web server juggling requests, async I/O). Parallelism: doing many things at the same instant on multiple CPU cores (crunching numbers).\nFor CPU-bound parallel work: Parallel.For, Parallel.ForEach, Parallel.ForEachAsync (with a max degree of parallelism), or PLINQ (.AsParallel()). For I/O-bound work use async/await, not Parallel."
+    ],
+    [
+     "What is the thread pool? What is thread pool starvation?",
+     "Deep",
+     [
+      "shared worker threads",
+      "all threads blocked",
+      ".Result or .Wait",
+      "requests queue",
+      "low CPU",
+      "dotnet-counters"
+     ],
+     "The thread pool is a shared set of worker threads reused for tasks, so .NET doesn't create a thread per job. Starvation happens when all pool threads are blocked waiting (usually by .Result, .Wait() or Thread.Sleep in async code). New requests queue up, the API gets slow or times out, though CPU is low. The pool only adds threads slowly.\nFix: async all the way, no sync-over-async. Diagnose with dotnet-counters (thread pool queue length) or a dump."
+    ],
+    [
+     "What is a race condition? How do you prevent it?",
+     "Core",
+     [
+      "timing-dependent result",
+      "count++ not atomic",
+      "lock",
+      "Interlocked",
+      "immutable data",
+      "optimistic concurrency"
+     ],
+     "Two threads read and update shared data at the same time, and the result depends on timing. Classic: count++ from two threads loses updates, because it's read, add, write.\nPrevent with: lock, Interlocked.Increment, concurrent collections, immutable data, or avoiding shared state. In databases: transactions and optimistic concurrency."
+    ],
+    [
+     "lock vs Monitor vs Interlocked vs SemaphoreSlim?",
+     "Core",
+     [
+      "lock is Monitor shortcut",
+      "TryEnter with timeout",
+      "atomic counters",
+      "allows N",
+      "supports await",
+      "System.Threading.Lock"
+     ],
+     "Tool | What it is | Use for\nlock | C# shortcut for Monitor.Enter/Exit in try/finally | short critical sections\nMonitor | the class behind lock; also TryEnter with timeout, Wait/Pulse | when you need a timeout\nInterlocked | atomic CPU operations | counters, flags (fastest)\nSemaphoreSlim | allows N at a time, supports await | async code, throttling calls\n\n```\nprivate readonly SemaphoreSlim _gate = new(1, 1);\nawait _gate.WaitAsync();\ntry { await DoWorkAsync(); } finally { _gate.Release(); }\n```\nYou can't await inside a lock. Use SemaphoreSlim instead. In .NET 9+ there's also a dedicated System.Threading.Lock type."
+    ],
+    [
+     "ConcurrentDictionary: when and gotchas?",
+     "Core",
+     [
+      "GetOrAdd",
+      "AddOrUpdate",
+      "TryRemove",
+      "Lazy<T>"
+     ],
+     "A thread-safe dictionary for shared caches and lookups. Use GetOrAdd, AddOrUpdate, TryRemove. Gotcha: the value factory in GetOrAdd can run more than once under contention; wrap it in Lazy<T> if it's expensive. It's not needed for data only one thread touches."
+    ],
+    [
+     "What is a deadlock in C#? The classic async one?",
+     "Deep",
+     [
+      "Result",
+      "threads",
+      "each",
+      "wait"
+     ],
+     "Two threads each wait for a lock the other holds, forever. Avoid by always taking locks in the same order, keeping locks short, and using timeouts.\nClassic async deadlock: in old ASP.NET or UI apps, calling .Result on an async method. The method wants to resume on the original context, which is blocked waiting for it. ASP.NET Core has no synchronization context so it usually doesn't deadlock there, but it still causes thread pool starvation. Answer: don't block on async code."
+    ],
+    [
+     "How do exceptions work in async methods?",
+     "Core",
+     [
+      "stored in the Task",
+      "rethrown on await",
+      "try/catch around await",
+      "lost if not awaited",
+      "async void",
+      "InnerExceptions"
+     ],
+     "An exception inside an async method is stored in the returned Task and re-thrown when you await it, so a normal try/catch around the await works. If you never await the task, the exception is lost. async void exceptions can crash the process, so avoid it. With Task.WhenAll, await throws the first exception; check task.Exception.InnerExceptions for all of them."
+    ]
+   ]
+  },
+  {
+   "name": "SOLID, patterns and architecture",
+   "description": "Principles, design patterns and how you structure applications.",
+   "questions": [
+    [
+     "SOLID: the five principles",
+     "Senior",
+     [
+      "Single Responsibility (SRP)",
+      "Open/Closed (OCP)",
+      "Liskov Substitution (LSP)",
+      "Interface Segregation (ISP)",
+      "Dependency Inversion (DIP)",
+      "Abstraction"
+     ],
+     "In plain words:\nSOLID is five rules for keeping classes easy to change and test. S: one job per class. O: add new behaviour without editing working code. L: a child class must work anywhere its parent does. I: small, focused interfaces. D: business logic depends on interfaces, not on concrete technical classes.\n\nJargon explained:\n\n- Single Responsibility (SRP): One class, one reason to change\n- Open/Closed (OCP): Open for extension, closed for modification\n- Liskov Substitution (LSP): A derived class must keep the promises of its base class\n- Interface Segregation (ISP): Don't force classes to implement methods they don't need\n- Dependency Inversion (DIP): High-level logic and low-level details both depend on abstractions\n- Abstraction: A contract (usually an interface) that hides how something is done\n- Coupling: How strongly one piece of code depends on another; lower is better\n\nReal scenario:\nA ClaimService creates claims, saves them, sends emails, makes PDFs and processes payments. Changing the email provider from SMTP to SendGrid means editing ClaimService and risking claim logic. Apply SOLID: EmailService handles email (S); each payment method implements IPaymentMethod so adding Wallet doesn't touch existing code (O); a Penguin shouldn't inherit a Fly() it can't do, so flying becomes an IFlyable capability (L); a junior developer's class shouldn't implement ApprovePayment() and ManageTeam() from one giant IEmployee (I); ClaimService depends on IClaimRepository, not SqlClaimRepository (D).\n\nSay this:\n\"SOLID helps me keep code maintainable. SRP: I'd split a ClaimService that also emails and makes PDFs into focused components coordinated by an application service. OCP: payment methods implement IPaymentMethod, so a new one is a new class, not an edit. LSP: if Penguin can't Fly, Fly doesn't belong on the Bird base class; I'd use an IFlyable capability. ISP: small role-based interfaces instead of one giant interface. DIP: ClaimService depends on IClaimRepository and the concrete class is registered in DI. I apply them pragmatically, not as a rule to create interfaces for everything.\"\n\nMistakes to avoid:\n\n- Thinking SRP means one method per class\n- Creating interfaces for every class with no reason\n- Throwing NotSupportedException in an override (an LSP violation)\n- Confusing Dependency Inversion (a principle) with Dependency Injection (a technique)"
+    ],
+    [
+     "Dependency injection (DI)",
+     "Senior",
+     [
+      "Constructor injection",
+      "Service registration",
+      "DIP vs DI",
+      "Captive dependency"
+     ],
+     "In plain words:\nA class receives the objects it needs from outside (usually through its constructor) instead of creating them with new. ASP.NET Core has a built-in DI container that does this for you.\n\nJargon explained:\n\n- Constructor injection: Dependencies are passed in as constructor parameters\n- Service registration: Telling the container which class to use for which interface, and its lifetime\n- DIP vs DI: DIP is the design principle; DI is one way to implement it\n- Captive dependency: A singleton holding a scoped service such as DbContext\n\nReal scenario:\nClaimService needs a repository, an email service and a logger. With DI it just asks for IClaimRepository and IEmailService in its constructor. In unit tests you pass fakes; in production the container passes the real ones. A class with 15 constructor parameters is a warning sign that it does too much.\n\nSay this:\n\"Dependency Injection means a class gets its dependencies from an external container rather than creating them. I use constructor injection with ASP.NET Core's built-in container and pick lifetimes deliberately: transient, scoped or singleton. DbContext is scoped because it's request-level work and not thread-safe. I watch for captive dependencies and use IServiceScopeFactory when a singleton or background service needs scoped services.\"\n\nMistakes to avoid:\n\n- Injecting scoped services into singletons\n- Treating DbContext as thread-safe\n- Ignoring a constructor with too many dependencies"
+    ],
+    [
+     "Repository and Unit of Work",
+     "Senior",
+     [
+      "Repository",
+      "Unit of Work",
+      "Generic repository",
+      "DbSet / DbContext"
+     ],
+     "In plain words:\nA repository hides how data is fetched and saved, so business code asks for \"claim 101\" without knowing about EF Core or SQL. Unit of Work groups several changes and saves them together as one operation.\n\nJargon explained:\n\n- Repository: A class that wraps data access for one kind of entity, such as IClaimRepository\n- Unit of Work: Collects related changes and commits them in one go\n- Generic repository: One IRepository<T> with Add/Get/Update/Delete for everything; often too generic to help\n- DbSet / DbContext: In EF Core, DbSet already acts like a repository and DbContext like a unit of work\n\nReal scenario:\nSettling a claim updates the claim status, creates a payment record and updates settlement info. All three must save together. With EF Core you make all the changes on one DbContext and call SaveChangesAsync once. Saving after each step, or using two DbContexts, breaks the all-or-nothing behaviour.\n\nSay this:\n\"Repository abstracts data access so application logic doesn't depend on the persistence details, for example ClaimService using IClaimRepository. Unit of Work commits related changes as one operation. EF Core already gives me both: DbSet is repository-like and DbContext with SaveChangesAsync is a unit of work. So I add custom repositories only when they wrap meaningful domain queries or give a useful boundary, and I avoid a generic repository that just re-wraps DbContext.\"\n\nMistakes to avoid:\n\n- A generic repository used everywhere by default\n- Calling SaveChanges after every repository call\n- Assuming a database transaction covers external API calls"
+    ],
+    [
+     "Factory vs Strategy",
+     "Senior",
+     [
+      "which object to create",
+      "interchangeable algorithms",
+      "creational vs behavioural",
+      "replaces if-else",
+      "used together"
+     ],
+     "In plain words:\nFactory decides which object to create (for example, which payment processor for \"UPI\"). Strategy is a family of interchangeable algorithms behind one interface, picked at runtime (for example, which premium calculation rule to apply).\n\nJargon explained:\n\n- Creational pattern: About how objects are created (Factory)\n- Behavioural pattern: About how behaviour is chosen or delegated (Strategy)\n- Structural pattern: About how objects are composed (Decorator)\n\nReal scenario:\nFactory: an insurance platform creates a PDF, Word or Excel generator based on the requested format, so creation logic lives in one place. Strategy: premium calculation differs for standard, senior citizen and corporate policies; each rule is its own class implementing IPremiumStrategy instead of one huge if-else.\n\nSay this:\n\"Factory centralises object creation and hides which concrete class you get; for example, choosing a payment processor by payment type, often combined with DI so implementations get their own dependencies. Strategy defines interchangeable algorithms behind a common interface, such as premium rules for standard, corporate and senior policies, injected into the premium service. Factory answers 'which object do I create?'; Strategy answers 'which behaviour do I run?'. They often work together: a factory picks the strategy.\"\n\nMistakes to avoid:\n\n- Confusing the two\n- Creating a factory or strategy for trivial code\n- Hard-coding a giant switch inside the factory"
+    ],
+    [
+     "Decorator pattern",
+     "Senior",
+     [
+      "Wrapping",
+      "Cross-cutting concern"
+     ],
+     "In plain words:\nA decorator wraps an existing object and adds extra behaviour (logging, caching, retry) without changing the original class. It implements the same interface and passes the call through.\n\nJargon explained:\n\n- Wrapping: The decorator holds the original object and calls it\n- Cross-cutting concern: Something many classes need, such as logging, caching, metrics or retries\n\nReal scenario:\nAn expensive PolicyService is wrapped by CachingPolicyService that checks Redis first and only calls the real service on a miss. A LoggingEmailService wraps EmailService to log every send. The original classes never change.\n\nSay this:\n\"Decorator adds behaviour to an object without modifying it. The decorator implements the same interface and delegates to the wrapped object, for example a caching decorator that checks Redis before calling the real service, or a logging decorator around email. It lets me compose behaviours independently and supports the Open/Closed Principle.\"\n\nMistakes to avoid:\n\n- Confusing decorator with inheritance\n- Nesting so many decorators that debugging is painful\n- Forgetting to forward the call"
+    ],
+    [
+     "Mediator pattern and MediatR",
+     "Senior",
+     [
+      "MediatR",
+      "Command / query object",
+      "Handler",
+      "Pipeline behaviour"
+     ],
+     "In plain words:\nInstead of a controller calling many services directly, it sends one request object to a mediator, which routes it to the single handler for that request.\n\nJargon explained:\n\n- MediatR: A popular .NET library implementing the mediator pattern\n- Command / query object: A small class describing one request, such as CreateClaimCommand\n- Handler: The class that processes one request type\n- Pipeline behaviour: Code that runs around every handler, used for validation, logging or timing\n\nReal scenario:\nClaimController sends CreateClaimCommand through IMediator. CreateClaimHandler does the work using the repository and email service. A validation pipeline behaviour checks every command before it reaches its handler, so controllers stay thin.\n\nSay this:\n\"MediatR implements the mediator pattern in .NET. The controller sends a command or query through IMediator, which dispatches it to the matching handler. Pipeline behaviours handle cross-cutting concerns like validation, logging and performance timing. It pairs well with CQRS and Clean Architecture, but for a simple app direct service calls are clearer, so I don't add it by default. MediatR is not the same as CQRS.\"\n\nMistakes to avoid:\n\n- Thinking MediatR automatically means CQRS\n- Handlers that just call other handlers\n- Using it for every internal method call"
+    ],
+    [
+     "CQRS (Command Query Responsibility Segregation)",
+     "Senior",
+     [
+      "Command",
+      "Query",
+      "Read model",
+      "Eventual consistency"
+     ],
+     "In plain words:\nCQRS separates operations that change data (commands) from operations that only read data (queries), so each side can be designed and optimised on its own.\n\nJargon explained:\n\n- Command: Changes state, for example ApproveClaim\n- Query: Reads without changing, for example GetClaimDetails\n- Read model: A data shape or store optimised for reading\n- Eventual consistency: With a separate read store, reads may lag slightly behind writes\n\nReal scenario:\nA claims system gets 10,000 searches per minute and 100 updates. Writes go through EF Core with rich domain rules; reads use Dapper or projections, and later perhaps a dedicated read database. If you add a separate read store, the search results may lag behind updates by a moment.\n\nSay this:\n\"CQRS separates state-changing commands from read-only queries. ApproveClaim is a command; GetClaimDetails is a query. Both can start on the same database; if the workload demands it, I optimise them independently with projections or a dedicated read store, accepting eventual consistency. It helps when reads and writes differ a lot or business logic is complex, but I wouldn't add it to a simple CRUD app.\"\n\nMistakes to avoid:\n\n- Thinking CQRS requires two databases\n- Assuming it automatically improves performance\n- Using it for small CRUD apps"
+    ],
+    [
+     "Clean Architecture",
+     "Senior",
+     [
+      "Domain layer",
+      "Application layer",
+      "Infrastructure layer",
+      "Presentation layer",
+      "Dependency rule"
+     ],
+     "In plain words:\nClean Architecture organises code into layers so business rules don't depend on databases, frameworks or external services. Dependencies point inward toward the business core.\n\nJargon explained:\n\n- Domain layer: Business entities and rules; depends on nothing\n- Application layer: Use cases that coordinate the domain, and the interfaces it needs\n- Infrastructure layer: Technical details: EF Core, SQL, email, payment gateways\n- Presentation layer: The API controllers or UI\n- Dependency rule: Inner layers never reference outer layers\n\nReal scenario:\nAn app built on ASP.NET Core, SQL Server, Redis and a payment gateway switches payment provider. Because the gateway sits in Infrastructure behind an interface defined in Application, only one class changes and the claim rules stay untouched.\n\nSay this:\n\"Clean Architecture keeps business rules independent of infrastructure. I organise a solution into Domain (entities and rules), Application (use cases), Infrastructure (database and integrations) and Presentation (APIs), with dependencies pointing inward. That makes the core easy to test and lets me swap infrastructure without rewriting business rules. I scale it to the app's complexity; a small CRUD service doesn't need four projects.\"\n\nMistakes to avoid:\n\n- Four projects but all the logic still in controllers\n- Domain referencing Infrastructure\n- Business rules inside repositories"
+    ],
+    [
+     "Domain-Driven Design (DDD)",
+     "Senior",
+     [
+      "Entity",
+      "Value object",
+      "Aggregate",
+      "Aggregate root",
+      "Domain event",
+      "Bounded context"
+     ],
+     "In plain words:\nDDD means designing software around the real business and its rules, in the business's own language, instead of treating the app as a set of database tables.\n\nJargon explained:\n\n- Entity: An object with an identity that persists over time (Claim with an ID)\n- Value object: Defined only by its values, usually immutable (Money, Address)\n- Aggregate: A group of objects treated as one unit for changes\n- Aggregate root: The single entry point to an aggregate that enforces its rules\n- Domain event: A record that something important happened, such as ClaimApproved\n- Bounded context: A boundary where a term has one clear meaning (a \"Policy\" in Sales differs from one in Claims)\n- Ubiquitous language: Shared vocabulary used by developers and the business\n\nReal scenario:\nRules: a claim can only be approved after review, a rejected claim can't be paid, payment can't exceed the approved amount. Instead of scattering checks across controllers, the Claim aggregate has an Approve() method that throws if the claim isn't Pending, so the rule can't be bypassed.\n\nSay this:\n\"DDD designs software around the business domain and its rules. I model concepts with entities, value objects, aggregates and domain events. In an insurance app the Claim aggregate root enforces rules like 'only a pending claim can be approved', so all changes go through it and consistency is protected. It's most valuable in complex domains; I wouldn't apply full DDD to a simple CRUD app.\"\n\nMistakes to avoid:\n\n- Thinking DDD is a folder structure\n- Making every table an aggregate\n- Huge aggregates\n- Assuming DDD requires microservices"
+    ],
+    [
+     "Dependency Inversion vs Injection?",
+     "Quick-fire",
+     [
+      "Dependency Inversion",
+      "Injection",
+      "DIP is the principle (depend on abstract"
+     ],
+     "Answer: DIP is the principle (depend on abstractions); DI is one technique for supplying those dependencies\n\nReal scenario (for this group of questions): Practise drawing these on a whiteboard: a big ClaimService split into focused classes (SOLID), Controller to interface to implementation (DI), repositories coordinated by DbContext, separate command and query flows (CQRS), and the four Clean Architecture layers with arrows pointing inward."
+    ],
+    [
+     "Repository vs Unit of Work?",
+     "Quick-fire",
+     [
+      "data access for an entity",
+      "commit several changes together"
+     ],
+     "Answer: Repository abstracts data access for an entity; Unit of Work commits several changes together\n\nReal scenario (for this group of questions): Practise drawing these on a whiteboard: a big ClaimService split into focused classes (SOLID), Controller to interface to implementation (DI), repositories coordinated by DbContext, separate command and query flows (CQRS), and the four Clean Architecture layers with arrows pointing inward."
+    ],
+    [
+     "Factory vs Strategy?",
+     "Quick-fire",
+     [
+      "which object to create",
+      "interchangeable algorithms",
+      "creational vs behavioural",
+      "replaces if-else",
+      "used together"
+     ],
+     "Answer: Factory chooses what to create; Strategy chooses which algorithm to run\n\nReal scenario (for this group of questions): Practise drawing these on a whiteboard: a big ClaimService split into focused classes (SOLID), Controller to interface to implementation (DI), repositories coordinated by DbContext, separate command and query flows (CQRS), and the four Clean Architecture layers with arrows pointing inward."
+    ],
+    [
+     "Mediator vs CQRS?",
+     "Quick-fire",
+     [
+      "routes requests to handlers",
+      "separates reads from writes",
+      "use either without the other"
+     ],
+     "Answer: Mediator routes requests to handlers; CQRS separates reads from writes. You can use either without the other\n\nReal scenario (for this group of questions): Practise drawing these on a whiteboard: a big ClaimService split into focused classes (SOLID), Controller to interface to implementation (DI), repositories coordinated by DbContext, separate command and query flows (CQRS), and the four Clean Architecture layers with arrows pointing inward."
+    ],
+    [
+     "Clean Architecture vs DDD?",
+     "Quick-fire",
+     [
+      "layers and dependency direction",
+      "modelling the business",
+      "work together"
+     ],
+     "Answer: Clean Architecture is about layers and dependency direction; DDD is about modelling the business. They work well together\n\nReal scenario (for this group of questions): Practise drawing these on a whiteboard: a big ClaimService split into focused classes (SOLID), Controller to interface to implementation (DI), repositories coordinated by DbContext, separate command and query flows (CQRS), and the four Clean Architecture layers with arrows pointing inward."
+    ],
+    [
+     "Mediator vs Observer?",
+     "Quick-fire",
+     [
+      "one handler",
+      "many subscribers",
+      "event notification"
+     ],
+     "Answer: Mediator sends a request to one handler; Observer notifies many subscribers of an event\n\nReal scenario (for this group of questions): Practise drawing these on a whiteboard: a big ClaimService split into focused classes (SOLID), Controller to interface to implementation (DI), repositories coordinated by DbContext, separate command and query flows (CQRS), and the four Clean Architecture layers with arrows pointing inward."
+    ],
+    [
+     "Factory and Abstract Factory",
+     "Core",
+     [
+      "one place decides which class",
+      "families of related objects",
+      "matching objects"
+     ],
+     "Factory: one place decides which class to create (NotificationFactory.Create(\"sms\") returns an SMS sender). Abstract Factory: creates families of related objects that go together, e.g. an IUiFactory producing matching Button and Dialog for Windows or Mac, or a cloud factory producing matching Storage and Queue clients for Azure or AWS."
+    ],
+    [
+     "Singleton pattern",
+     "Core",
+     [
+      "AddSingleton",
+      "Lazy<T>"
+     ],
+     "Only one instance in the app. In modern .NET, register it with AddSingleton instead of writing a static instance; it's testable and thread-safe creation is handled. If hand-written, use Lazy<T>. Singletons must be thread-safe and must not hold scoped services."
+    ],
+    [
+     "Adapter pattern",
+     "Core",
+     [
+      "IPaymentGateway",
+      "Converts",
+      "interface",
+      "into"
+     ],
+     "Converts one interface into the one your code expects. Example: wrapping a third-party payment SDK or an old SOAP service behind your own IPaymentGateway, so you can swap providers later."
+    ],
+    [
+     "Observer pattern",
+     "Core",
+     [
+      "IObservable",
+      "Subscribers",
+      "notified",
+      "something"
+     ],
+     "Subscribers get notified when something changes. In C#: events and delegates, IObservable, and at system scale publish/subscribe with Kafka or Service Bus. Example: ClaimApproved notifies email, audit and analytics."
+    ],
+    [
+     "Layered vs Clean vs Onion architecture",
+     "Core",
+     [
+      "business depends on data layer",
+      "domain at the centre",
+      "interfaces in Application",
+      "Infrastructure implements",
+      "dependencies inward"
+     ],
+     "Layered (N-tier): Presentation, Business, Data; each depends on the layer below, so business logic depends on the database layer.\nClean and Onion flip that: the Domain (entities, rules) sits in the centre and depends on nothing. Application (use cases, interfaces like IClaimRepository) wraps it. Infrastructure (EF Core, email, Kafka) and API sit outside and implement those interfaces. Dependencies point inwards. Benefit: business rules are testable and the database can change.\nOnion and Clean are nearly the same idea with different names for the rings."
+    ]
+   ]
+  }
+ ]
+}

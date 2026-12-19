@@ -1,0 +1,64 @@
+@using InterviewPilot.Domain.Entities
+@using InterviewPilot.Domain.ValueObjects
+
+@* Shows the score and feedback for one answered question. *@
+<div class="card mb-3 border-@ScoreColour">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+            <div>
+                @if (Title is not null)
+                {
+                    <div class="text-secondary small">@Title</div>
+                }
+                <div class="fw-semibold">
+                    @if (Turn.IsFollowUp) { <span class="badge text-bg-warning me-1">Follow-up</span> }
+                    @Turn.QuestionText
+                </div>
+            </div>
+            <span class="badge fs-6 text-bg-@ScoreColour">@Evaluation.Score/10</span>
+        </div>
+
+        @if (ShowAnswer && Turn.Answer is not null)
+        {
+            <p class="mt-2 mb-2 fst-italic text-secondary" style="white-space: pre-wrap">@Turn.Answer</p>
+        }
+
+        @if (Evaluation.CoveredPoints.Count + Evaluation.MissedPoints.Count > 0)
+        {
+            <div class="mt-2">
+                @foreach (var p in Evaluation.CoveredPoints)
+                {
+                    <span class="badge rounded-pill text-bg-success me-1 mb-1">✓ @p</span>
+                }
+                @foreach (var p in Evaluation.MissedPoints)
+                {
+                    <span class="badge rounded-pill text-bg-light border me-1 mb-1">✗ @p</span>
+                }
+            </div>
+        }
+
+        @if (Evaluation.Improvements.Count > 0)
+        {
+            <ul class="mb-0 mt-2 small">
+                @foreach (var i in Evaluation.Improvements)
+                {
+                    <li>@i</li>
+                }
+            </ul>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public InterviewTurn Turn { get; set; } = default!;
+    [Parameter, EditorRequired] public AnswerEvaluation Evaluation { get; set; } = default!;
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public bool ShowAnswer { get; set; }
+
+    private string ScoreColour => Evaluation.Score switch
+    {
+        >= 8 => "success",
+        >= 5 => "warning",
+        _ => "danger"
+    };
+}

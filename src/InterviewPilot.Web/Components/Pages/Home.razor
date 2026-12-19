@@ -1,0 +1,13 @@
+﻿@page "/"
+@inject InterviewPilot.Application.Interfaces.IQuestionBank Bank
+
+<PageTitle>InterviewPilot AI</PageTitle>
+
+<div class="container mt-4">
+    <h1>InterviewPilot AI</h1>
+    <p class="lead">
+        Your personal mock interviewer: @Bank.TotalQuestions questions across @Bank.Topics.Count topics,
+        with follow-up questions and a score for every answer.
+    </p>
+    <a class="btn btn-primary btn-lg" href="interview">Start a mock interview</a>
+</div>

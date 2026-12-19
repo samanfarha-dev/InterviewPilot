@@ -1,0 +1,48 @@
+# Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+artifacts/
+*.nupkg
+*.snupkg
+
+# Test results and coverage
+TestResults/
+[Tt]est[Rr]esult*/
+coverage*.json
+coverage*.xml
+*.coverage
+*.trx
+
+# IDEs and editors
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.swp
+.DS_Store
+Thumbs.db
+
+# Secrets and local settings: API keys belong in dotnet user-secrets, never in the repo
+appsettings.*.local.json
+appsettings.Local.json
+secrets.json
+.env
+.env.*
+*.pfx
+*.key
+
+# Local app data, if it ever ends up inside the repo folder
+explanations/
+books/
+saved-answers.json
+learning-progress.json
+
+# Logs
+*.log
+logs/

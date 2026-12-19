@@ -1,0 +1,581 @@
+{
+ "id": "agentic-ai",
+ "title": "Agentic AI with Claude and .NET",
+ "icon": "🤖",
+ "minutesPerDay": 60,
+ "summary": "Become an applied AI engineer: LLM basics, the Claude API from .NET, RAG, tools and agents, evaluation, and production.",
+ "phases": [
+  {
+   "name": "LLM foundations",
+   "days": "1–10",
+   "source": "Anthropic docs, Anthropic Academy",
+   "description": "How LLMs work, tokens, prompts, and calling Claude from .NET."
+  },
+  {
+   "name": "Prompting and structured output",
+   "days": "11–20",
+   "source": "Anthropic prompt engineering guide",
+   "description": "Reliable prompts, structured JSON output, streaming and cost control."
+  },
+  {
+   "name": "RAG: AI over your own data",
+   "days": "21–34",
+   "source": "Anthropic and vector database docs",
+   "description": "Embeddings, chunking, vector and hybrid search, citations and evaluation."
+  },
+  {
+   "name": "Tools, agents and MCP",
+   "days": "35–50",
+   "source": "Anthropic 'Building effective agents', MCP docs",
+   "description": "Tool use, agent loops, workflows, MCP servers, Semantic Kernel and Microsoft.Extensions.AI."
+  },
+  {
+   "name": "Production and portfolio",
+   "days": "51–60",
+   "source": "Anthropic docs",
+   "description": "Evals, safety, observability, deployment and two portfolio projects."
+  }
+ ],
+ "days": [
+  {
+   "day": 1,
+   "phase": 0,
+   "title": "What an LLM is",
+   "reference": "Anthropic Academy",
+   "learn": "Next-token prediction, training vs inference, what models are good and bad at.",
+   "practice": "Explain an LLM to a non-technical friend in 5 sentences.",
+   "lesson": null
+  },
+  {
+   "day": 2,
+   "phase": 0,
+   "title": "Tokens, context windows and cost",
+   "reference": "Anthropic docs: models and pricing",
+   "learn": "Tokens, input vs output cost, context limits, model tiers.",
+   "practice": "Estimate the cost of 1,000 chat requests with a short prompt.",
+   "lesson": null
+  },
+  {
+   "day": 3,
+   "phase": 0,
+   "title": "Your first Claude API call",
+   "reference": "Anthropic docs: get started",
+   "learn": "API keys, the Messages API, system prompt, user and assistant turns.",
+   "practice": "Call Claude from a C# console app using the official SDK.",
+   "lesson": null
+  },
+  {
+   "day": 4,
+   "phase": 0,
+   "title": "Choosing a model",
+   "reference": "Anthropic docs: models",
+   "learn": "Haiku vs Sonnet vs Opus, speed, quality and price trade-offs.",
+   "practice": "Send the same task to two models and compare.",
+   "lesson": null
+  },
+  {
+   "day": 5,
+   "phase": 0,
+   "title": "Multi-turn conversations",
+   "reference": "Anthropic docs: Messages API",
+   "learn": "Keeping history, trimming long chats, roles.",
+   "practice": "Build a console chat that remembers the conversation.",
+   "lesson": null
+  },
+  {
+   "day": 6,
+   "phase": 0,
+   "title": "Streaming responses",
+   "reference": "Anthropic docs: streaming",
+   "learn": "Server-sent events, showing text as it arrives.",
+   "practice": "Stream Claude's answer into a Blazor page.",
+   "lesson": null
+  },
+  {
+   "day": 7,
+   "phase": 0,
+   "title": "Vision and documents",
+   "reference": "Anthropic docs: vision, PDFs",
+   "learn": "Sending images and PDFs, limits, use cases.",
+   "practice": "Ask Claude to summarise a PDF invoice.",
+   "lesson": null
+  },
+  {
+   "day": 8,
+   "phase": 0,
+   "title": "Errors, rate limits and retries",
+   "reference": "Anthropic docs: errors",
+   "learn": "Status codes, rate limits, backoff, timeouts.",
+   "practice": "Add retry with backoff to your client.",
+   "lesson": null
+  },
+  {
+   "day": 9,
+   "phase": 0,
+   "title": "Keeping keys and data safe",
+   "reference": "Anthropic docs, .NET secrets docs",
+   "learn": "User secrets, Key Vault, what never to send.",
+   "practice": "Move your key into user-secrets and Key Vault.",
+   "lesson": null
+  },
+  {
+   "day": 10,
+   "phase": 0,
+   "title": "Review: mini chatbot",
+   "reference": "Your notes",
+   "learn": "Combine days 3 to 9.",
+   "practice": "Build a small help chatbot with streaming.",
+   "lesson": null
+  },
+  {
+   "day": 11,
+   "phase": 1,
+   "title": "Prompt engineering basics",
+   "reference": "Anthropic prompt engineering guide",
+   "learn": "Be clear and direct, give context, say what good looks like.",
+   "practice": "Rewrite three vague prompts and compare outputs.",
+   "lesson": null
+  },
+  {
+   "day": 12,
+   "phase": 1,
+   "title": "Examples and roles",
+   "reference": "Anthropic prompt engineering guide",
+   "learn": "Few-shot examples, system prompts, personas.",
+   "practice": "Add two examples to a classification prompt.",
+   "lesson": null
+  },
+  {
+   "day": 13,
+   "phase": 1,
+   "title": "XML tags and long documents",
+   "reference": "Anthropic prompt engineering guide",
+   "learn": "Structuring prompts with tags, putting documents first.",
+   "practice": "Summarise a long document using tagged sections.",
+   "lesson": null
+  },
+  {
+   "day": 14,
+   "phase": 1,
+   "title": "Thinking and step-by-step reasoning",
+   "reference": "Anthropic docs: extended thinking",
+   "learn": "When extra reasoning helps, effort settings, cost.",
+   "practice": "Compare a hard maths task with and without thinking.",
+   "lesson": null
+  },
+  {
+   "day": 15,
+   "phase": 1,
+   "title": "Structured JSON output",
+   "reference": "Anthropic docs: structured outputs",
+   "learn": "JSON schemas, mapping to C# classes, validation.",
+   "practice": "Extract invoice fields into a C# record.",
+   "lesson": null
+  },
+  {
+   "day": 16,
+   "phase": 1,
+   "title": "Prompt caching",
+   "reference": "Anthropic docs: prompt caching",
+   "learn": "Caching long prompts, cache hits, cost savings.",
+   "practice": "Cache a long system prompt and measure the saving.",
+   "lesson": null
+  },
+  {
+   "day": 17,
+   "phase": 1,
+   "title": "Batch processing",
+   "reference": "Anthropic docs: batch API",
+   "learn": "Async batches for large jobs at lower cost.",
+   "practice": "Classify 100 support tickets with a batch.",
+   "lesson": null
+  },
+  {
+   "day": 18,
+   "phase": 1,
+   "title": "Microsoft.Extensions.AI",
+   "reference": "Microsoft.Extensions.AI docs",
+   "learn": "IChatClient, middleware, swapping providers.",
+   "practice": "Wrap Claude behind IChatClient in an ASP.NET Core app.",
+   "lesson": null
+  },
+  {
+   "day": 19,
+   "phase": 1,
+   "title": "Testing prompts",
+   "reference": "Anthropic docs: evals",
+   "learn": "Test sets, expected outputs, regression checks.",
+   "practice": "Write 10 test cases for your extraction prompt.",
+   "lesson": null
+  },
+  {
+   "day": 20,
+   "phase": 1,
+   "title": "Review: AI feature in a real app",
+   "reference": "Your project",
+   "learn": "Add one AI feature to an existing app.",
+   "practice": "Ship an AI summary feature with tests.",
+   "lesson": null
+  },
+  {
+   "day": 21,
+   "phase": 2,
+   "title": "Why RAG",
+   "reference": "Anthropic docs: RAG",
+   "learn": "Grounding answers in your data, RAG vs fine-tuning.",
+   "practice": "List 5 company questions RAG could answer.",
+   "lesson": null
+  },
+  {
+   "day": 22,
+   "phase": 2,
+   "title": "Embeddings",
+   "reference": "Embedding provider docs",
+   "learn": "Vectors, similarity, embedding models, dimensions.",
+   "practice": "Embed 20 sentences and find the most similar pairs.",
+   "lesson": null
+  },
+  {
+   "day": 23,
+   "phase": 2,
+   "title": "Chunking documents",
+   "reference": "RAG chunking guides",
+   "learn": "Chunk size, overlap, headings, tables.",
+   "practice": "Chunk a PDF three ways and compare search results.",
+   "lesson": null
+  },
+  {
+   "day": 24,
+   "phase": 2,
+   "title": "Vector databases",
+   "reference": "Azure AI Search, pgvector, Qdrant docs",
+   "learn": "Indexes, HNSW, filters, metadata.",
+   "practice": "Store your chunks in a vector database.",
+   "lesson": null
+  },
+  {
+   "day": 25,
+   "phase": 2,
+   "title": "Keyword and hybrid search",
+   "reference": "Azure AI Search docs",
+   "learn": "BM25, combining keyword and vector, re-ranking.",
+   "practice": "Compare keyword, vector and hybrid on 10 questions.",
+   "lesson": null
+  },
+  {
+   "day": 26,
+   "phase": 2,
+   "title": "Contextual retrieval",
+   "reference": "Anthropic 'Contextual retrieval'",
+   "learn": "Adding context to chunks before embedding.",
+   "practice": "Add chunk context and measure the improvement.",
+   "lesson": null
+  },
+  {
+   "day": 27,
+   "phase": 2,
+   "title": "Building the RAG pipeline",
+   "reference": "Your project",
+   "learn": "Retrieve, build the prompt, answer, cite sources.",
+   "practice": "Build 'ask my documents' as an ASP.NET Core API.",
+   "lesson": null
+  },
+  {
+   "day": 28,
+   "phase": 2,
+   "title": "Citations and grounding",
+   "reference": "Anthropic docs: citations",
+   "learn": "Quoting sources, page numbers, refusing when unsure.",
+   "practice": "Make your answers cite document and page.",
+   "lesson": null
+  },
+  {
+   "day": 29,
+   "phase": 2,
+   "title": "Evaluating RAG",
+   "reference": "RAG evaluation guides",
+   "learn": "Retrieval recall, answer faithfulness, test sets.",
+   "practice": "Build a 20-question eval and score your system.",
+   "lesson": null
+  },
+  {
+   "day": 30,
+   "phase": 2,
+   "title": "Improving retrieval",
+   "reference": "Your eval results",
+   "learn": "Better chunking, filters, query rewriting.",
+   "practice": "Raise your eval score by changing one thing at a time.",
+   "lesson": null
+  },
+  {
+   "day": 31,
+   "phase": 2,
+   "title": "RAG with permissions",
+   "reference": "Azure AI Search security docs",
+   "learn": "Per-user document access, security trimming.",
+   "practice": "Filter results by the user's group.",
+   "lesson": null
+  },
+  {
+   "day": 32,
+   "phase": 2,
+   "title": "RAG cost and latency",
+   "reference": "Anthropic docs: caching",
+   "learn": "Caching, smaller models, fewer chunks.",
+   "practice": "Cut your cost per answer and keep the eval score.",
+   "lesson": null
+  },
+  {
+   "day": 33,
+   "phase": 2,
+   "title": "RAG UI in Blazor",
+   "reference": "Your project",
+   "learn": "Streaming answers with citations in the page.",
+   "practice": "Build a chat page for your RAG API.",
+   "lesson": null
+  },
+  {
+   "day": 34,
+   "phase": 2,
+   "title": "Review: RAG project",
+   "reference": "Your project",
+   "learn": "Polish, README, diagram.",
+   "practice": "Publish your RAG project on GitHub.",
+   "lesson": null
+  },
+  {
+   "day": 35,
+   "phase": 3,
+   "title": "Tool use basics",
+   "reference": "Anthropic docs: tool use",
+   "learn": "Defining tools, the tool call loop, returning results.",
+   "practice": "Give Claude a weather or order-status tool.",
+   "lesson": null
+  },
+  {
+   "day": 36,
+   "phase": 3,
+   "title": "Designing good tools",
+   "reference": "Anthropic docs: tool use",
+   "learn": "Clear names, descriptions, inputs, errors.",
+   "practice": "Rewrite a confusing tool and compare behaviour.",
+   "lesson": null
+  },
+  {
+   "day": 37,
+   "phase": 3,
+   "title": "Workflows vs agents",
+   "reference": "Anthropic 'Building effective agents'",
+   "learn": "Prompt chaining, routing, parallelisation, when to use an agent.",
+   "practice": "Draw 3 workflows and 1 agent for a support desk.",
+   "lesson": null
+  },
+  {
+   "day": 38,
+   "phase": 3,
+   "title": "Orchestrator and workers",
+   "reference": "Anthropic 'Building effective agents'",
+   "learn": "Breaking tasks into sub-tasks, combining results.",
+   "practice": "Build an orchestrator that researches and writes a report.",
+   "lesson": null
+  },
+  {
+   "day": 39,
+   "phase": 3,
+   "title": "Evaluator-optimizer loops",
+   "reference": "Anthropic 'Building effective agents'",
+   "learn": "One model drafts, another checks and improves.",
+   "practice": "Build a write-then-review loop for emails.",
+   "lesson": null
+  },
+  {
+   "day": 40,
+   "phase": 3,
+   "title": "The agent loop",
+   "reference": "Anthropic docs: agents",
+   "learn": "Plan, act, observe, repeat; stopping conditions.",
+   "practice": "Build a small coding or file agent with a step limit.",
+   "lesson": null
+  },
+  {
+   "day": 41,
+   "phase": 3,
+   "title": "Memory and state",
+   "reference": "Anthropic docs",
+   "learn": "Short-term context, long-term memory, summaries.",
+   "practice": "Give your agent memory of past sessions.",
+   "lesson": null
+  },
+  {
+   "day": 42,
+   "phase": 3,
+   "title": "Model Context Protocol (MCP)",
+   "reference": "MCP docs",
+   "learn": "Servers, tools, resources, prompts, clients.",
+   "practice": "Connect Claude Desktop or your app to an existing MCP server.",
+   "lesson": null
+  },
+  {
+   "day": 43,
+   "phase": 3,
+   "title": "Build an MCP server in C#",
+   "reference": "MCP C# SDK docs",
+   "learn": "Exposing your own tools and data over MCP.",
+   "practice": "Build an MCP server that reads your SQL database.",
+   "lesson": null
+  },
+  {
+   "day": 44,
+   "phase": 3,
+   "title": "Semantic Kernel",
+   "reference": "Semantic Kernel docs",
+   "learn": "Kernel, plugins, function calling, planners.",
+   "practice": "Rebuild your tool agent with Semantic Kernel.",
+   "lesson": null
+  },
+  {
+   "day": 45,
+   "phase": 3,
+   "title": "Multi-agent systems",
+   "reference": "Semantic Kernel Agent Framework docs",
+   "learn": "Agents that hand off and collaborate, risks.",
+   "practice": "Build two agents: a researcher and a writer.",
+   "lesson": null
+  },
+  {
+   "day": 46,
+   "phase": 3,
+   "title": "Agent safety and guardrails",
+   "reference": "Anthropic docs: safety",
+   "learn": "Prompt injection, least privilege, human approval.",
+   "practice": "Add approval before any action that changes data.",
+   "lesson": null
+  },
+  {
+   "day": 47,
+   "phase": 3,
+   "title": "Agent observability",
+   "reference": "OpenTelemetry GenAI docs",
+   "learn": "Tracing each step, tokens, cost, failures.",
+   "practice": "Trace a full agent run and find the slowest step.",
+   "lesson": null
+  },
+  {
+   "day": 48,
+   "phase": 3,
+   "title": "Claude Code and AI-assisted development",
+   "reference": "Claude Code docs",
+   "learn": "Agentic coding, CLAUDE.md, reviewing AI code.",
+   "practice": "Use Claude Code to add a feature, then review every line.",
+   "lesson": null
+  },
+  {
+   "day": 49,
+   "phase": 3,
+   "title": "Agent project day",
+   "reference": "Your project",
+   "learn": "Combine tools, RAG and approval.",
+   "practice": "Build an agent that answers and acts on support tickets.",
+   "lesson": null
+  },
+  {
+   "day": 50,
+   "phase": 3,
+   "title": "Review: agents",
+   "reference": "Your notes",
+   "learn": "Patterns and when to use each.",
+   "practice": "Explain workflows vs agents in 3 minutes.",
+   "lesson": null
+  },
+  {
+   "day": 51,
+   "phase": 4,
+   "title": "Evals in depth",
+   "reference": "Anthropic docs: evals",
+   "learn": "Model-graded evals, rubrics, regression suites.",
+   "practice": "Add model-graded evals to your agent.",
+   "lesson": null
+  },
+  {
+   "day": 52,
+   "phase": 4,
+   "title": "Safety, privacy and compliance",
+   "reference": "Anthropic usage policy, Microsoft Responsible AI",
+   "learn": "PII, data retention, content filtering, audit logs.",
+   "practice": "Write a data-handling note for your project.",
+   "lesson": null
+  },
+  {
+   "day": 53,
+   "phase": 4,
+   "title": "Cost control in production",
+   "reference": "Anthropic docs",
+   "learn": "Budgets, caching, model routing, limits per user.",
+   "practice": "Add per-user limits and a cost dashboard.",
+   "lesson": null
+  },
+  {
+   "day": 54,
+   "phase": 4,
+   "title": "Deploying AI apps on Azure",
+   "reference": "Azure Container Apps docs",
+   "learn": "Secrets, scaling, monitoring for AI APIs.",
+   "practice": "Deploy your RAG or agent app to Azure.",
+   "lesson": null
+  },
+  {
+   "day": 55,
+   "phase": 4,
+   "title": "Fallbacks and reliability",
+   "reference": "Anthropic docs",
+   "learn": "Timeouts, retries, model fallbacks, graceful failure.",
+   "practice": "Make your app degrade gracefully when the API is down.",
+   "lesson": null
+  },
+  {
+   "day": 56,
+   "phase": 4,
+   "title": "Portfolio project 1: polish",
+   "reference": "Your RAG project",
+   "learn": "Tests, evals, README, demo.",
+   "practice": "Record a 2-minute demo.",
+   "lesson": null
+  },
+  {
+   "day": 57,
+   "phase": 4,
+   "title": "Portfolio project 2: polish",
+   "reference": "Your agent project",
+   "learn": "Tests, evals, README, demo.",
+   "practice": "Record a 2-minute demo.",
+   "lesson": null
+  },
+  {
+   "day": 58,
+   "phase": 4,
+   "title": "Applied AI interview questions",
+   "reference": "Your notes",
+   "learn": "RAG, agents, evals, cost, safety questions.",
+   "practice": "Answer 15 applied AI interview questions out loud.",
+   "lesson": null
+  },
+  {
+   "day": 59,
+   "phase": 4,
+   "title": "System design: AI features",
+   "reference": "System design plan days 55–57",
+   "learn": "Designing AI features at scale.",
+   "practice": "Do one AI system design mock.",
+   "lesson": null
+  },
+  {
+   "day": 60,
+   "phase": 4,
+   "title": "Wrap-up and next steps",
+   "reference": "Anthropic docs",
+   "learn": "What's new, what to learn next.",
+   "practice": "Update your CV and LinkedIn with both projects.",
+   "lesson": null
+  }
+ ]
+}

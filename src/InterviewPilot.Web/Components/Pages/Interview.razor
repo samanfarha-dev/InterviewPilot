@@ -1,0 +1,344 @@
+@page "/interview"
+@rendermode InteractiveServer
+@using InterviewPilot.Application.Interfaces
+@using InterviewPilot.Application.Models
+@using InterviewPilot.Application.Services
+@using InterviewPilot.Domain.Entities
+@using InterviewPilot.Domain.ValueObjects
+@inject InterviewEngine Engine
+@inject IQuestionBank Bank
+@inject ISavedAnswerStore SavedAnswers
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<PageTitle>Mock interview</PageTitle>
+
+<div class="container my-4" style="max-width: 900px">
+    <h1 class="mb-1">Mock interview</h1>
+    <p class="text-secondary">Answer as if you were speaking to the interviewer: type, or press 🎤 and speak. Stuck? Press 💡 to learn the answer, hide it, practise saying it, then submit to get scored.</p>
+
+    @if (error is not null)
+    {
+        <div class="alert alert-danger d-flex justify-content-between align-items-start">
+            <span>@error</span>
+            <button type="button" class="btn-close" aria-label="Close" @onclick="() => error = null"></button>
+        </div>
+    }
+
+    @if (session is null)
+    {
+        @* ---------------- Setup ---------------- *@
+        <div class="card p-4 shadow-sm">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="role">Role you're interviewing for</label>
+                    <input id="role" class="form-control" @bind="role" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label" for="difficulty">Level</label>
+                    <select id="difficulty" class="form-select" @bind="difficulty">
+                        <option>Mid</option>
+                        <option>Senior</option>
+                        <option>Lead</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label" for="count">Questions</label>
+                    <input id="count" type="number" min="1" max="50" class="form-control" @bind="questionCount" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label" for="followups">Follow-ups</label>
+                    <select id="followups" class="form-select" @bind="maxFollowUps">
+                        <option value="0">None</option>
+                        <option value="1">1 per question</option>
+                        <option value="2">2 per question</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+                <span class="form-label mb-0">Topics (@selectedTopics.Count selected, @SelectedQuestionCount questions)</span>
+                <span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="SelectAll">Select all</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => selectedTopics.Clear()">Clear</button>
+                </span>
+            </div>
+            <div class="row row-cols-1 row-cols-md-2 g-2">
+                @foreach (var topic in Bank.Topics)
+                {
+                    var id = "t-" + topic.Name.GetHashCode();
+                    <div class="col">
+                        <div class="form-check border rounded p-2 ps-5 h-100">
+                            <input class="form-check-input" type="checkbox" id="@id"
+                                   checked="@selectedTopics.Contains(topic.Name)"
+                                   @onchange="e => ToggleTopic(topic.Name, (bool)e.Value!)" />
+                            <label class="form-check-label w-100" for="@id">
+                                <strong>@topic.Name</strong> <span class="badge text-bg-light">@topic.QuestionCount</span>
+                                <br /><small class="text-secondary">@topic.Description</small>
+                            </label>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <button class="btn btn-primary btn-lg mt-4" @onclick="StartInterview" disabled="@(selectedTopics.Count == 0)">
+                Start interview
+            </button>
+        </div>
+    }
+    else if (!session.IsFinished && session.CurrentTurn is { } turn)
+    {
+        @* ---------------- Interview ---------------- *@
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="text-secondary">
+                Question @session.PrimaryQuestionsAsked of @session.Settings.PrimaryQuestionCount
+                @if (session.AverageScore is { } avg)
+                {
+                    <span> · average so far @avg.ToString("0.0")/10</span>
+                }
+            </span>
+            <button class="btn btn-sm btn-outline-danger" @onclick="FinishEarly" disabled="@isBusy">End interview</button>
+        </div>
+        <div class="progress mb-3" role="progressbar" aria-label="Interview progress" style="height: 6px">
+            <div class="progress-bar" style="width: @(100 * session.PrimaryQuestionsAsked / session.Settings.PrimaryQuestionCount)%"></div>
+        </div>
+
+        @if (lastResult is not null)
+        {
+            <FeedbackCard Turn="lastResult.AnsweredTurn" Evaluation="lastResult.Evaluation" Title="Feedback on your last answer" />
+        }
+
+        <div class="card p-4 shadow-sm">
+            <div class="mb-2">
+                <span class="badge text-bg-primary">@turn.Topic</span>
+                <span class="badge text-bg-secondary">@turn.Level</span>
+                @if (turn.IsFollowUp)
+                {
+                    <span class="badge text-bg-warning">Follow-up</span>
+                }
+            </div>
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                <h4 class="mb-2">@turn.QuestionText</h4>
+                <button type="button" class="btn btn-link btn-sm text-decoration-none text-nowrap" title="Hear the question"
+                        @onclick="() => SpeakAsync(turn.QuestionText)">🔊 Hear it</button>
+            </div>
+
+            <ExplanationPanel @key="turn.Id" Turn="turn" />
+
+            <div class="d-flex justify-content-between align-items-end mt-3 mb-1 gap-2 flex-wrap">
+                <label class="form-label mb-0" for="answer">Your answer (type or speak)</label>
+                <VoiceInput @ref="voice" @key="turn.Id" OnText="AppendSpokenText" Disabled="isBusy" />
+            </div>
+            <textarea id="answer" class="form-control mb-1" rows="8" @bind="answer" @bind:event="oninput"
+                      placeholder="Definition, how it works, a real example, the trade-off..." disabled="@isBusy"></textarea>
+            <div class="d-flex justify-content-between align-items-center">
+                <small class="text-secondary">
+                    @WordCount words (aim for 60 to 200)
+                    @if (!string.IsNullOrEmpty(answer))
+                    {
+                        <button type="button" class="btn btn-link btn-sm p-0 ms-2" @onclick="() => answer = string.Empty" disabled="@isBusy">Clear</button>
+                    }
+                </small>
+                <span class="d-flex gap-2">
+                    <button class="btn btn-outline-primary" @onclick="() => SaveAnswerAsync(turn)" disabled="@(isBusy || string.IsNullOrWhiteSpace(answer))"
+                            title="Keep this answer without submitting it. It's filled in next time this question comes up.">
+                        💾 Save answer
+                    </button>
+                    <button class="btn btn-success" @onclick="SubmitAnswer" disabled="@(isBusy || string.IsNullOrWhiteSpace(answer))">
+                        @(isBusy ? "Evaluating..." : "Submit answer")
+                    </button>
+                </span>
+            </div>
+            @if (savedNote is not null)
+            {
+                <div class="small text-success mt-2 text-end">@savedNote · <a href="saved">See all saved answers</a></div>
+            }
+        </div>
+    }
+    else
+    {
+        @* ---------------- Summary ---------------- *@
+        var report = InterviewReport.From(session);
+        <div class="card p-4 shadow-sm mb-3">
+            <h3>Interview complete</h3>
+            <div class="d-flex gap-4 align-items-center my-2">
+                <div class="display-5 fw-semibold">@(report.AverageScore?.ToString("0.0") ?? "–")<small class="fs-5 text-secondary">/10</small></div>
+                <div>
+                    <div>@report.QuestionsAnswered answers scored</div>
+                    <div class="fw-semibold">@report.Readiness</div>
+                </div>
+            </div>
+
+            @if (report.Topics.Count > 0)
+            {
+                <h5 class="mt-3">By topic (weakest first)</h5>
+                <table class="table table-sm">
+                    <thead><tr><th>Topic</th><th>Answers</th><th>Average</th></tr></thead>
+                    <tbody>
+                        @foreach (var t in report.Topics)
+                        {
+                            <tr><td>@t.Topic</td><td>@t.Answers</td><td>@t.Average.ToString("0.0")</td></tr>
+                        }
+                    </tbody>
+                </table>
+            }
+
+            @if (report.PointsToRevise.Count > 0)
+            {
+                <h5 class="mt-2">Points to revise</h5>
+                <p>@string.Join(" · ", report.PointsToRevise)</p>
+            }
+
+            <div class="d-flex gap-2 mt-2">
+                <button class="btn btn-primary" @onclick="StartInterview">Practise again (same topics)</button>
+                <button class="btn btn-outline-secondary" @onclick="BackToSetup">Change topics</button>
+            </div>
+        </div>
+    }
+
+    @if (session is not null && session.EvaluatedTurns.Any())
+    {
+        <details class="mt-3" open="@session.IsFinished">
+            <summary class="fw-semibold">Answer history (@session.EvaluatedTurns.Count())</summary>
+            @foreach (var t in session.EvaluatedTurns.Reverse())
+            {
+                <FeedbackCard Turn="t" Evaluation="t.Evaluation!" ShowAnswer="true" />
+            }
+        </details>
+    }
+</div>
+
+@code {
+    private string role = "Senior .NET Full Stack Developer";
+    private string difficulty = "Senior";
+    private int questionCount = 8;
+    private int maxFollowUps = 1;
+    private readonly HashSet<string> selectedTopics = [];
+
+    private InterviewSession? session;
+    private TurnResult? lastResult;
+    private string answer = string.Empty;
+    private bool isBusy;
+    private string? error;
+    private VoiceInput? voice;
+    private IJSObjectReference? speech;
+    private string? savedNote;
+
+    private int WordCount => answer.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
+    private int SelectedQuestionCount => Bank.Topics.Where(t => selectedTopics.Contains(t.Name)).Sum(t => t.QuestionCount);
+
+    protected override void OnInitialized() => SelectAll();
+
+    private void SelectAll()
+    {
+        foreach (var t in Bank.Topics) selectedTopics.Add(t.Name);
+    }
+
+    private void ToggleTopic(string topic, bool selected)
+    {
+        if (selected) selectedTopics.Add(topic); else selectedTopics.Remove(topic);
+    }
+
+    private async Task StartInterview()
+    {
+        error = null;
+        try
+        {
+            var topics = Bank.Topics.Select(t => t.Name).Where(selectedTopics.Contains).ToList();
+            var profile = new InterviewProfile(role, difficulty, topics,
+                Math.Clamp(questionCount, 1, 50), maxFollowUps);
+            session = Engine.Start(profile);
+            lastResult = null;
+            answer = string.Empty;
+            await LoadSavedAnswerAsync();
+        }
+        catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
+        {
+            error = ex.Message;
+        }
+    }
+
+    private void AppendSpokenText(string text)
+    {
+        answer = string.IsNullOrWhiteSpace(answer) ? text : answer.TrimEnd() + " " + text;
+    }
+
+    private async Task SpeakAsync(string text)
+    {
+        speech ??= await JS.InvokeAsync<IJSObjectReference>("import", "./js/speech.js");
+        await speech.InvokeVoidAsync("speak", text, "en-IN");
+    }
+
+    private async Task SubmitAnswer()
+    {
+        if (session is null || string.IsNullOrWhiteSpace(answer)) return;
+
+        if (voice is { IsListening: true }) await voice.StopAsync();
+        isBusy = true;
+        error = null;
+        try
+        {
+            lastResult = await Engine.SubmitAnswerAsync(session, answer);
+            answer = string.Empty;
+            await LoadSavedAnswerAsync();
+        }
+        catch (Exception ex)
+        {
+            error = $"Couldn't evaluate that answer: {ex.Message}";
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    /// <summary>Keeps the answer without submitting it, so it can be finished later.</summary>
+    private async Task SaveAnswerAsync(InterviewTurn turn)
+    {
+        if (string.IsNullOrWhiteSpace(answer)) return;
+        try
+        {
+            var saved = await SavedAnswers.SaveAsync(turn.QuestionId, turn.Topic, turn.QuestionText, answer);
+            savedNote = $"Saved at {saved.SavedAt.ToLocalTime():h:mm tt}";
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            error = $"Couldn't save your answer: {ex.Message}";
+        }
+    }
+
+    /// <summary>Fills in the answer box if this question has a saved answer.</summary>
+    private async Task LoadSavedAnswerAsync()
+    {
+        savedNote = null;
+        if (session?.CurrentTurn is not { IsAnswered: false } turn) return;
+
+        var saved = await SavedAnswers.GetAsync(turn.QuestionId);
+        if (saved is null) return;
+
+        answer = saved.Answer;
+        savedNote = $"Your saved answer from {saved.SavedAt.ToLocalTime():d MMM, h:mm tt} is filled in";
+    }
+
+    private void FinishEarly()
+    {
+        if (session is null) return;
+        try { Engine.Finish(session); }
+        catch (InvalidOperationException ex) { error = ex.Message; }
+    }
+
+    private void BackToSetup()
+    {
+        session = null;
+        lastResult = null;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (speech is not null) await speech.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+    }
+}

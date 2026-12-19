@@ -1,0 +1,581 @@
+{
+ "id": "aws",
+ "title": "AWS for .NET developers",
+ "icon": "🟧",
+ "minutesPerDay": 60,
+ "summary": "Learn AWS from a .NET developer's point of view, following the AWS developer associate skills.",
+ "phases": [
+  {
+   "name": "AWS basics",
+   "days": "1–10",
+   "source": "AWS Skill Builder, AWS docs",
+   "description": "Accounts, IAM, regions, the console, CLI and the AWS SDK for .NET."
+  },
+  {
+   "name": "Compute",
+   "days": "11–24",
+   "source": "AWS docs, .NET on AWS",
+   "description": "EC2, Lambda, containers on ECS and EKS, and Elastic Beanstalk."
+  },
+  {
+   "name": "Data, storage and messaging",
+   "days": "25–38",
+   "source": "AWS docs",
+   "description": "S3, RDS, DynamoDB, ElastiCache, SQS, SNS and EventBridge."
+  },
+  {
+   "name": "Security, monitoring and delivery",
+   "days": "39–52",
+   "source": "AWS docs",
+   "description": "IAM in depth, Secrets Manager, CloudWatch, X-Ray, CloudFormation, CDK and CI/CD."
+  },
+  {
+   "name": "AWS AI and certification prep",
+   "days": "53–60",
+   "source": "AWS docs: Bedrock",
+   "description": "Amazon Bedrock, a project, and practice exams."
+  }
+ ],
+ "days": [
+  {
+   "day": 1,
+   "phase": 0,
+   "title": "What AWS is and how it is organised",
+   "reference": "AWS Cloud Practitioner essentials",
+   "learn": "Regions, availability zones, accounts, the shared responsibility model.",
+   "practice": "Create a free-tier account and enable MFA on the root user.",
+   "lesson": null
+  },
+  {
+   "day": 2,
+   "phase": 0,
+   "title": "IAM basics",
+   "reference": "AWS IAM docs",
+   "learn": "Users, groups, roles, policies, least privilege.",
+   "practice": "Create an admin user and stop using root.",
+   "lesson": null
+  },
+  {
+   "day": 3,
+   "phase": 0,
+   "title": "AWS CLI and profiles",
+   "reference": "AWS CLI docs",
+   "learn": "Configure, profiles, SSO sign-in, output formats.",
+   "practice": "List and create an S3 bucket using only the CLI.",
+   "lesson": null
+  },
+  {
+   "day": 4,
+   "phase": 0,
+   "title": "AWS SDK for .NET",
+   "reference": "AWS SDK for .NET docs",
+   "learn": "Clients, credentials chain, async calls, dependency injection.",
+   "practice": "Upload a file to S3 from a .NET console app.",
+   "lesson": null
+  },
+  {
+   "day": 5,
+   "phase": 0,
+   "title": "Billing, budgets and the free tier",
+   "reference": "AWS Billing docs",
+   "learn": "Cost Explorer, budgets, alerts, tags.",
+   "practice": "Set a small monthly budget alert.",
+   "lesson": null
+  },
+  {
+   "day": 6,
+   "phase": 0,
+   "title": "VPC basics",
+   "reference": "Amazon VPC docs",
+   "learn": "VPCs, subnets, route tables, internet and NAT gateways.",
+   "practice": "Draw a VPC with public and private subnets.",
+   "lesson": null
+  },
+  {
+   "day": 7,
+   "phase": 0,
+   "title": "Security groups and NACLs",
+   "reference": "Amazon VPC docs",
+   "learn": "Stateful vs stateless rules, common patterns.",
+   "practice": "Write rules for a web tier and a database tier.",
+   "lesson": null
+  },
+  {
+   "day": 8,
+   "phase": 0,
+   "title": "AWS vs Azure: service map",
+   "reference": "AWS-to-Azure comparison docs",
+   "learn": "Map the services you know on Azure to AWS.",
+   "practice": "Make a two-column table of 20 matching services.",
+   "lesson": null
+  },
+  {
+   "day": 9,
+   "phase": 0,
+   "title": "Well-Architected Framework",
+   "reference": "AWS Well-Architected",
+   "learn": "Six pillars, the review tool.",
+   "practice": "Review a past project against the pillars.",
+   "lesson": null
+  },
+  {
+   "day": 10,
+   "phase": 0,
+   "title": "Review week",
+   "reference": "Your notes",
+   "learn": "Summarise each service in one line.",
+   "practice": "Redo days 2 and 4 from memory.",
+   "lesson": null
+  },
+  {
+   "day": 11,
+   "phase": 1,
+   "title": "EC2 fundamentals",
+   "reference": "Amazon EC2 docs",
+   "learn": "Instance types, AMIs, key pairs, user data, EBS.",
+   "practice": "Launch a Linux instance and SSH into it.",
+   "lesson": null
+  },
+  {
+   "day": 12,
+   "phase": 1,
+   "title": "Load balancing and auto scaling",
+   "reference": "ELB and Auto Scaling docs",
+   "learn": "ALB vs NLB, target groups, scaling policies.",
+   "practice": "Put two instances behind an ALB.",
+   "lesson": null
+  },
+  {
+   "day": 13,
+   "phase": 1,
+   "title": "Elastic Beanstalk for .NET",
+   "reference": "Beanstalk docs",
+   "learn": "Platforms, environments, deployments, config.",
+   "practice": "Deploy an ASP.NET Core API with Beanstalk.",
+   "lesson": null
+  },
+  {
+   "day": 14,
+   "phase": 1,
+   "title": "Lambda basics",
+   "reference": "AWS Lambda docs",
+   "learn": "Handlers, runtime, cold starts, memory and timeout.",
+   "practice": "Write a C# Lambda function and invoke it.",
+   "lesson": null
+  },
+  {
+   "day": 15,
+   "phase": 1,
+   "title": "Lambda with API Gateway",
+   "reference": "API Gateway docs",
+   "learn": "REST vs HTTP APIs, routes, authorizers, stages.",
+   "practice": "Expose your Lambda as an HTTP API.",
+   "lesson": null
+  },
+  {
+   "day": 16,
+   "phase": 1,
+   "title": "ASP.NET Core on Lambda",
+   "reference": "AWS .NET Lambda docs",
+   "learn": "Hosting a whole API in Lambda, Native AOT for cold starts.",
+   "practice": "Run a minimal API on Lambda.",
+   "lesson": null
+  },
+  {
+   "day": 17,
+   "phase": 1,
+   "title": "Lambda events and Step Functions",
+   "reference": "Step Functions docs",
+   "learn": "S3, SQS triggers, state machines, retries.",
+   "practice": "Build an order workflow in Step Functions.",
+   "lesson": null
+  },
+  {
+   "day": 18,
+   "phase": 1,
+   "title": "Containers: ECR",
+   "reference": "Amazon ECR docs",
+   "learn": "Repositories, push, scanning, lifecycle policies.",
+   "practice": "Push your API image to ECR.",
+   "lesson": null
+  },
+  {
+   "day": 19,
+   "phase": 1,
+   "title": "ECS with Fargate",
+   "reference": "Amazon ECS docs",
+   "learn": "Task definitions, services, Fargate, service discovery.",
+   "practice": "Run your image on ECS Fargate behind an ALB.",
+   "lesson": null
+  },
+  {
+   "day": 20,
+   "phase": 1,
+   "title": "App Runner",
+   "reference": "AWS App Runner docs",
+   "learn": "Simple container hosting, auto scaling.",
+   "practice": "Deploy the same image with App Runner and compare.",
+   "lesson": null
+  },
+  {
+   "day": 21,
+   "phase": 1,
+   "title": "EKS overview",
+   "reference": "Amazon EKS docs",
+   "learn": "Managed Kubernetes, node groups, IAM roles for pods.",
+   "practice": "Deploy your image to a small EKS cluster, then delete it.",
+   "lesson": null
+  },
+  {
+   "day": 22,
+   "phase": 1,
+   "title": "Choosing compute",
+   "reference": "AWS compute decision guide",
+   "learn": "EC2 vs Lambda vs ECS vs EKS vs App Runner.",
+   "practice": "Pick compute for 5 example apps.",
+   "lesson": null
+  },
+  {
+   "day": 23,
+   "phase": 1,
+   "title": "Route 53 and CloudFront",
+   "reference": "Route 53 and CloudFront docs",
+   "learn": "DNS records, routing policies, CDN caching.",
+   "practice": "Serve a static site from S3 through CloudFront.",
+   "lesson": null
+  },
+  {
+   "day": 24,
+   "phase": 1,
+   "title": "Review week",
+   "reference": "Your notes",
+   "learn": "Revise compute limits and pricing.",
+   "practice": "Explain Lambda cold starts and fixes in 3 minutes.",
+   "lesson": null
+  },
+  {
+   "day": 25,
+   "phase": 2,
+   "title": "S3 in depth",
+   "reference": "Amazon S3 docs",
+   "learn": "Storage classes, versioning, lifecycle, presigned URLs.",
+   "practice": "Generate presigned upload URLs from .NET.",
+   "lesson": null
+  },
+  {
+   "day": 26,
+   "phase": 2,
+   "title": "RDS and Aurora",
+   "reference": "Amazon RDS docs",
+   "learn": "Engines, Multi-AZ, read replicas, backups.",
+   "practice": "Create SQL Server or PostgreSQL on RDS and connect EF Core.",
+   "lesson": null
+  },
+  {
+   "day": 27,
+   "phase": 2,
+   "title": "DynamoDB basics",
+   "reference": "DynamoDB docs",
+   "learn": "Tables, partition and sort keys, capacity modes.",
+   "practice": "Store and query orders with the .NET SDK.",
+   "lesson": null
+  },
+  {
+   "day": 28,
+   "phase": 2,
+   "title": "DynamoDB design",
+   "reference": "DynamoDB docs",
+   "learn": "Access patterns first, GSIs, single-table design.",
+   "practice": "Design a single table for users, orders and items.",
+   "lesson": null
+  },
+  {
+   "day": 29,
+   "phase": 2,
+   "title": "DynamoDB streams and TTL",
+   "reference": "DynamoDB docs",
+   "learn": "Change streams, triggers, time-to-live.",
+   "practice": "Trigger a Lambda on new orders.",
+   "lesson": null
+  },
+  {
+   "day": 30,
+   "phase": 2,
+   "title": "ElastiCache",
+   "reference": "ElastiCache docs",
+   "learn": "Redis and Valkey, cache-aside, sessions.",
+   "practice": "Add caching to your API.",
+   "lesson": null
+  },
+  {
+   "day": 31,
+   "phase": 2,
+   "title": "SQS",
+   "reference": "Amazon SQS docs",
+   "learn": "Standard vs FIFO, visibility timeout, dead-letter queues.",
+   "practice": "Send and process order messages with a DLQ.",
+   "lesson": null
+  },
+  {
+   "day": 32,
+   "phase": 2,
+   "title": "SNS and fan-out",
+   "reference": "Amazon SNS docs",
+   "learn": "Topics, subscriptions, filtering, SNS to SQS.",
+   "practice": "Fan one event out to two queues.",
+   "lesson": null
+  },
+  {
+   "day": 33,
+   "phase": 2,
+   "title": "EventBridge",
+   "reference": "Amazon EventBridge docs",
+   "learn": "Buses, rules, schedules, pipes.",
+   "practice": "Route order events to different targets by type.",
+   "lesson": null
+  },
+  {
+   "day": 34,
+   "phase": 2,
+   "title": "Kinesis basics",
+   "reference": "Kinesis docs",
+   "learn": "Streams, shards, consumers, Firehose.",
+   "practice": "Stream click events into S3.",
+   "lesson": null
+  },
+  {
+   "day": 35,
+   "phase": 2,
+   "title": "Choosing a data store",
+   "reference": "AWS database decision guide",
+   "learn": "Relational vs key-value vs document vs cache.",
+   "practice": "Choose storage for 5 example features.",
+   "lesson": null
+  },
+  {
+   "day": 36,
+   "phase": 2,
+   "title": "Backup and disaster recovery",
+   "reference": "AWS Backup docs",
+   "learn": "Snapshots, cross-region copies, RPO and RTO.",
+   "practice": "Write a DR plan for your API and database.",
+   "lesson": null
+  },
+  {
+   "day": 37,
+   "phase": 2,
+   "title": "Data project day",
+   "reference": "Your app",
+   "learn": "Combine S3, DynamoDB and SQS.",
+   "practice": "Build an upload, queue and process feature.",
+   "lesson": null
+  },
+  {
+   "day": 38,
+   "phase": 2,
+   "title": "Review week",
+   "reference": "Your notes",
+   "learn": "Revise data services.",
+   "practice": "Quiz yourself on 20 data questions.",
+   "lesson": null
+  },
+  {
+   "day": 39,
+   "phase": 3,
+   "title": "IAM in depth",
+   "reference": "AWS IAM docs",
+   "learn": "Policy evaluation, roles, trust policies, permission boundaries.",
+   "practice": "Write a least-privilege policy for your Lambda.",
+   "lesson": null
+  },
+  {
+   "day": 40,
+   "phase": 3,
+   "title": "Secrets Manager and Parameter Store",
+   "reference": "AWS docs",
+   "learn": "Storing and rotating secrets, configuration.",
+   "practice": "Load your connection string from Secrets Manager.",
+   "lesson": null
+  },
+  {
+   "day": 41,
+   "phase": 3,
+   "title": "Cognito",
+   "reference": "Amazon Cognito docs",
+   "learn": "User pools, identity pools, JWTs.",
+   "practice": "Protect your API with Cognito tokens.",
+   "lesson": null
+  },
+  {
+   "day": 42,
+   "phase": 3,
+   "title": "KMS and encryption",
+   "reference": "AWS KMS docs",
+   "learn": "Keys, envelope encryption, encryption at rest and in transit.",
+   "practice": "Encrypt an S3 bucket with a customer key.",
+   "lesson": null
+  },
+  {
+   "day": 43,
+   "phase": 3,
+   "title": "CloudWatch logs and metrics",
+   "reference": "Amazon CloudWatch docs",
+   "learn": "Log groups, metric filters, dashboards, alarms.",
+   "practice": "Create an alarm on API error rate.",
+   "lesson": null
+  },
+  {
+   "day": 44,
+   "phase": 3,
+   "title": "X-Ray and OpenTelemetry",
+   "reference": "AWS X-Ray / ADOT docs",
+   "learn": "Tracing across services, service map.",
+   "practice": "Trace a request from API Gateway to DynamoDB.",
+   "lesson": null
+  },
+  {
+   "day": 45,
+   "phase": 3,
+   "title": "CloudFormation",
+   "reference": "CloudFormation docs",
+   "learn": "Templates, stacks, change sets, drift.",
+   "practice": "Write a template for an S3 bucket and a Lambda.",
+   "lesson": null
+  },
+  {
+   "day": 46,
+   "phase": 3,
+   "title": "AWS CDK in C#",
+   "reference": "AWS CDK docs",
+   "learn": "Constructs, stacks, deploying infrastructure in C#.",
+   "practice": "Rebuild yesterday's template with CDK in C#.",
+   "lesson": null
+  },
+  {
+   "day": 47,
+   "phase": 3,
+   "title": "SAM for serverless",
+   "reference": "AWS SAM docs",
+   "learn": "Templates, local testing, deploys.",
+   "practice": "Deploy your Lambda API with SAM.",
+   "lesson": null
+  },
+  {
+   "day": 48,
+   "phase": 3,
+   "title": "CI/CD with GitHub Actions and CodePipeline",
+   "reference": "AWS docs",
+   "learn": "OIDC roles, build, test, deploy stages.",
+   "practice": "Deploy on push with no stored keys.",
+   "lesson": null
+  },
+  {
+   "day": 49,
+   "phase": 3,
+   "title": "Deployment strategies",
+   "reference": "AWS docs",
+   "learn": "Blue/green, canary, rolling, Lambda aliases.",
+   "practice": "Do a canary release of your Lambda.",
+   "lesson": null
+  },
+  {
+   "day": 50,
+   "phase": 3,
+   "title": "Security Hub and Well-Architected review",
+   "reference": "AWS docs",
+   "learn": "Findings, best-practice checks.",
+   "practice": "Fix three findings in your account.",
+   "lesson": null
+  },
+  {
+   "day": 51,
+   "phase": 3,
+   "title": "Production readiness checklist",
+   "reference": "AWS Well-Architected",
+   "learn": "Alarms, scaling, backups, runbooks.",
+   "practice": "Write a go-live checklist.",
+   "lesson": null
+  },
+  {
+   "day": 52,
+   "phase": 3,
+   "title": "Review week",
+   "reference": "Your notes",
+   "learn": "Revise security and delivery.",
+   "practice": "Explain IAM roles vs users in 3 minutes.",
+   "lesson": null
+  },
+  {
+   "day": 53,
+   "phase": 4,
+   "title": "Amazon Bedrock basics",
+   "reference": "Amazon Bedrock docs",
+   "learn": "Model access, invoking models (including Claude), pricing.",
+   "practice": "Call Claude on Bedrock from a .NET app.",
+   "lesson": null
+  },
+  {
+   "day": 54,
+   "phase": 4,
+   "title": "RAG with Bedrock Knowledge Bases",
+   "reference": "Amazon Bedrock docs",
+   "learn": "Data sources, vector stores, retrieval, citations.",
+   "practice": "Build a 'chat with your docs' API on Bedrock.",
+   "lesson": null
+  },
+  {
+   "day": 55,
+   "phase": 4,
+   "title": "Agents and guardrails on Bedrock",
+   "reference": "Amazon Bedrock docs",
+   "learn": "Agents, action groups, guardrails, evaluation.",
+   "practice": "Add a guardrail to your chat API.",
+   "lesson": null
+  },
+  {
+   "day": 56,
+   "phase": 4,
+   "title": "Capstone: plan and build",
+   "reference": "Your idea",
+   "learn": "Design and build an end-to-end AWS app.",
+   "practice": "Deploy the first version with CDK.",
+   "lesson": null
+  },
+  {
+   "day": 57,
+   "phase": 4,
+   "title": "Capstone: finish and document",
+   "reference": "Your idea",
+   "learn": "Monitoring, README, diagram.",
+   "practice": "Publish the repo and a short demo.",
+   "lesson": null
+  },
+  {
+   "day": 58,
+   "phase": 4,
+   "title": "Practice exam 1",
+   "reference": "AWS Skill Builder practice questions",
+   "learn": "Timed practice.",
+   "practice": "Revise every wrong answer.",
+   "lesson": null
+  },
+  {
+   "day": 59,
+   "phase": 4,
+   "title": "Practice exam 2",
+   "reference": "AWS Skill Builder practice questions",
+   "learn": "Second attempt.",
+   "practice": "Compare scores, revise weak domains.",
+   "lesson": null
+  },
+  {
+   "day": 60,
+   "phase": 4,
+   "title": "Plan the real exam",
+   "reference": "AWS certification site",
+   "learn": "Check the current exam guide and book when ready.",
+   "practice": "Write a one-page last-week revision plan.",
+   "lesson": null
+  }
+ ]
+}

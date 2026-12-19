@@ -1,0 +1,488 @@
+{
+ "topics": [
+  {
+   "name": "Your project and experience",
+   "description": "Questions about your own work. Answer with your real project details.",
+   "questions": [
+    [
+     "How would you defend a design decision from your last project?",
+     "Senior",
+     [
+      "business problem",
+      "trade-off",
+      "measured result",
+      "alternatives considered"
+     ],
+     "In plain words:\nExplain the business problem first, then the choice you made, then what it gave you and what it cost (the trade-off), and how you measured the result.\n\nJargon explained:\n\n- Software architecture: The overall structure of an app and how its parts talk\n- Trade-off: Gaining one benefit means accepting a downside\n- CQRS: Splitting operations that change data (commands) from ones that read data (queries)\n- MediatR: A .NET library that sends each request to its own handler class instead of putting logic in controllers\n- Dapper: A lightweight library that runs your SQL and maps rows to C# objects\n\nReal scenario:\nA claims dashboard gets thousands of reads per minute while claims are created far less often. The team used CQRS: EF Core for writes (change tracking helps), Dapper for fast dashboard reads. Benefit: fast reads and clear separation. Cost: more classes and the need to keep read and write models consistent.\n\nSay this:\n\"I explain decisions from the business problem, not by naming a pattern. In our claims system, separating reads and writes with CQRS let us use EF Core where change tracking helps and Dapper for heavy read endpoints. The benefit was clearer responsibilities and faster reads; the trade-off was extra layers and managing consistency. I pick architecture based on requirements, team skill, performance needs and long-term maintenance, and I back it with measurements.\"\n\nMistakes to avoid:\n\n- Just naming patterns without the reason\n- Claiming improvements you never measured\n- Ignoring the downsides"
+    ],
+    [
+     "Tell me about yourself",
+     "Core",
+     [
+      "years of experience",
+      ".NET and React",
+      "current project",
+      "one win",
+      "AI tools",
+      "why this company"
+     ],
+     "Use the 60-second shape above: who you are, current or last project, one win, how you use AI, why this company. End on something they can ask about (\"happy to walk you through the architecture\")."
+    ],
+    [
+     "Explain your last project",
+     "Core",
+     [
+      "business problem",
+      "users",
+      "tech stack",
+      "your part",
+      "outcome"
+     ],
+     "Four parts, two minutes:\n\n- Business: who uses it and what problem it solves (\"a claims management platform for an insurance client; agents file claims, adjusters approve them, customers track status\").\n- Tech stack: React, ASP.NET Core Web APIs, SQL Server, Kafka or Service Bus, Docker on AKS, Azure DevOps.\n- Your part: modules you owned, features you built.\n- Outcome: one real result (faster page, fewer incidents, a successful release).\nUse your real project. The insurance example here is only a shape to follow."
+    ],
+    [
+     "Explain your project architecture",
+     "Core",
+     [
+      "React front end",
+      "API gateway",
+      "microservices",
+      "database per service",
+      "messaging",
+      "Docker AKS",
+      "CI/CD",
+      "why one choice"
+     ],
+     "Draw it while you talk, outside in:\n\n- Users and React front end (hosted on App Service, Static Web Apps or behind a CDN).\n- Login through Microsoft Entra ID, JWT sent to the APIs.\n- API gateway or Application Gateway / APIM.\n- Microservices (Claims, Policy, Payments, Notifications), each with its own database.\n- Events through Kafka or Service Bus between services.\n- Running in Docker on AKS; secrets in Key Vault; logs and traces in Application Insights.\n- Azure DevOps pipelines build, test and deploy.\nThen say why one choice was made (e.g. \"events so the claims service doesn't wait for the notification service\")."
+    ],
+    [
+     "Explain the end-to-end request flow",
+     "Core",
+     [
+      "POST /api/claims",
+      "User",
+      "clicks",
+      "Submit"
+     ],
+     "- User clicks Submit in React; the app calls POST /api/claims with the JWT.\n- DNS and load balancer or gateway route it to the Claims service in AKS (Ingress, then Service, then a Pod).\n- Kestrel receives it; middleware runs: exception handler, routing, authentication (validate JWT), authorization (policy check).\n- Model binding and validation; the controller or handler calls the service layer.\n- Business rules run; EF Core saves the claim and an outbox row in one transaction.\n- API returns 201 Created with the new id.\n- Outbox worker publishes ClaimSubmitted; Notification service emails the customer.\n- React shows success and updates the list."
+    ],
+    [
+     "Explain your responsibilities",
+     "Core",
+     [
+      "own end to end",
+      "building",
+      "owning",
+      "design"
+     ],
+     "Mix building and owning: \"I design and build APIs and React screens for my module, write unit and integration tests, review my teammates' pull requests, join sprint planning and estimate stories, support production issues and releases, and help newer developers.\" Mention one thing you own end to end."
+    ],
+    [
+     "How did you implement CQRS?",
+     "Deep",
+     [
+      "commands",
+      "queries",
+      "MediatR",
+      "handlers",
+      "pipeline behaviours",
+      "validation",
+      "Dapper or AsNoTracking"
+     ],
+     "Typical .NET setup with MediatR:\n\n- Commands (CreateClaimCommand) change data. Their handlers apply business rules and save through EF Core.\n- Queries (GetClaimsQuery) only read. Their handlers use Dapper or AsNoTracking() and return DTOs shaped for the screen.\n- Controllers just send a request: await mediator.Send(command).\n- Pipeline behaviours add validation (FluentValidation), logging and transactions around every handler.\n\n```\npublic record CreateClaimCommand(int PolicyId, decimal Amount) : IRequest;\n\npublic class CreateClaimHandler(AppDb db) : IRequestHandler\n{\npublic async Task Handle(CreateClaimCommand c, CancellationToken ct)\n{\nvar claim = new Claim(c.PolicyId, c.Amount);\ndb.Claims.Add(claim);\nawait db.SaveChangesAsync(ct);\nreturn claim.Id;\n}\n}\n```\nOptional step up: a separate read database updated by events. Say honestly whether you used one database or two.\nNote: MediatR moved to a commercial licence for newer versions in 2025, so some teams now write a small mediator themselves. Knowing this sounds current."
+    ],
+    [
+     "Explain a performance optimisation you did",
+     "Story",
+     [
+      "STAR",
+      "how you measured",
+      "before and after numbers",
+      "index or N+1 or caching",
+      "root cause"
+     ],
+     "STAR with numbers you measured. Common real ones: added a missing index (query 8s to 200ms), removed N+1 with Include or projection, added Redis caching for reference data, paged a large grid, made blocking calls async, reduced React re-renders, compressed responses. Say how you measured before and after (Application Insights, execution plan, profiler)."
+    ],
+    [
+     "Explain a production issue and how you debugged it",
+     "Story",
+     [
+      "symptom and impact",
+      "dashboards and logs",
+      "correlation id",
+      "mitigate first",
+      "rollback",
+      "root cause",
+      "test and alert added"
+     ],
+     "- Symptom and impact (users couldn't submit claims, error rate rose).\n- First action: check dashboards, Application Insights failures, recent deployments.\n- Narrow down with logs by correlation id, traces, database waits.\n- Mitigate fast (rollback, scale, feature flag).\n- Root cause, permanent fix, test and alert added."
+    ],
+    [
+     "What is RCA (root cause analysis)? How do you do one?",
+     "Core",
+     [
+      "timeline",
+      "evidence",
+      "5 Whys",
+      "actions with owners",
+      "blameless"
+     ],
+     "Finding the real reason something failed, not just the symptom, so it doesn't happen again. Method: build a timeline, collect evidence (logs, metrics, changes), ask \"5 Whys\" until you reach a process or design cause, then list actions with owners: fix, test, monitoring, process change. Blameless: focus on the system, not the person. The output is an RCA document shared with the team or client."
+    ],
+    [
+     "Explain your deployment process",
+     "Core",
+     [
+      "pull request",
+      "build and test",
+      "SonarQube",
+      "Docker image",
+      "container registry",
+      "Dev QA UAT Production",
+      "approval gates",
+      "rolling update",
+      "rollback"
+     ],
+     "\"A developer raises a PR to main; the PR pipeline builds, runs tests and SonarQube. After review and merge, the CI pipeline builds the Docker image, tags it with the build id and pushes it to Azure Container Registry. The CD pipeline deploys to Dev automatically, then QA, then UAT and Production after approval gates. On AKS it's a rolling update with health probes, and we can roll back by redeploying the previous image tag. Database changes go through EF migrations or DACPAC scripts run in the pipeline.\""
+    ],
+    [
+     "Explain your mentoring experience",
+     "Story",
+     [
+      "onboarding",
+      "code reviews",
+      "pair programming",
+      "knowledge sharing",
+      "result"
+     ],
+     "Concrete examples: onboarding a new joiner (walkthrough of architecture, first small ticket), detailed and kind code reviews, pair programming on a hard bug, short knowledge-sharing sessions (for example \"how we use Copilot safely\"). Mention a result: \"within a month they were owning stories on their own.\""
+    ],
+    [
+     "How did you handle a legacy application?",
+     "Story",
+     [
+      "understand before changing",
+      "characterization tests",
+      "upgrade to modern .NET",
+      "strangler fig",
+      "small steps"
+     ],
+     "Understand before changing: read code, ask AI to explain modules, talk to people who know it. Add characterization tests around risky parts. Then modernise step by step: upgrade .NET Framework to modern .NET with the upgrade tooling, move config to appsettings, replace WCF with REST, extract pieces into services using the strangler fig pattern, containerise. Keep it working for users the whole time."
+    ],
+    [
+     "How did you achieve high availability?",
+     "Deep",
+     [
+      "multiple replicas",
+      "availability zones",
+      "health probes",
+      "autoscaling",
+      "stateless APIs",
+      "retries and circuit breakers",
+      "failover"
+     ],
+     "No single point of failure: multiple pod replicas spread across nodes and availability zones, readiness and liveness probes, HPA autoscaling, a load balancer in front. Database: Azure SQL with zone redundancy or failover groups, retries for transient errors. Stateless APIs (state in Redis or the database). Resilience with timeouts, retries and circuit breakers. Health monitoring and alerts. For region failure: a secondary region with Front Door or Traffic Manager."
+    ]
+   ]
+  },
+  {
+   "name": "AI-assisted development",
+   "description": "A key requirement for AI-era .NET roles: how you build with Claude, Copilot and LLMs.",
+   "questions": [
+    [
+     "How do you use AI tools in your day-to-day development?",
+     "Core",
+     [
+      "scaffolding boilerplate",
+      "understanding legacy code",
+      "tests and edge cases",
+      "debugging stack traces",
+      "PR review",
+      "I review and own the code"
+     ],
+     "Give a concrete routine, not \"I use it sometimes\". For example:\n\n- Scaffolding: \"I ask Copilot or Claude for the boilerplate: a controller, DTOs, EF Core configuration, a React form. That saves the boring 30 minutes.\"\n- Understanding code: \"On unfamiliar or legacy code I ask Claude to explain a class or trace a flow before I change it.\"\n- Tests: \"I ask it to list edge cases and draft xUnit tests, then I fix the assertions myself.\"\n- Debugging: \"I paste the stack trace and the relevant method and ask for likely causes, then I verify each one.\"\n- Reviews and docs: \"Before I raise a PR I ask it to review my diff for bugs, and to write the PR description.\"\nClose with: \"I treat AI output like a pull request from a fast junior developer. I read it, I test it, and I'm responsible for it.\""
+    ],
+    [
+     "What's the difference between GitHub Copilot and Claude (or Claude Code)?",
+     "Core",
+     [
+      "inline suggestions",
+      "Copilot Chat",
+      "agent mode",
+      "Claude Code agentic",
+      "multi-file changes",
+      "runs builds and tests"
+     ],
+     "GitHub Copilot lives inside your editor. It's best known for inline suggestions as you type, plus Copilot Chat, slash commands like /explain, /tests and /fix, and an agent mode that can edit several files.\nClaude is a general AI assistant that's strong at reasoning over a lot of code at once. Claude Code is its agentic coding tool: it runs in your terminal or IDE, reads the whole repository, makes multi-file changes, runs builds and tests, and shows you the diff to approve.\nSimple way to say it: \"Copilot is great for the next few lines. Claude is great for bigger tasks like 'add this feature across the API, the service and the React page, and make the tests pass', or explaining a whole module.\"\nBoth can actually use several models now (Copilot lets you pick models, including Claude ones). Say which you have used and be specific."
+    ],
+    [
+     "What is vibe coding? Would you use it on a client project?",
+     "Core",
+     [
+      "describe in plain language",
+      "little code reading",
+      "prototypes",
+      "risky for production",
+      "review and tests for anything that ships"
+     ],
+     "The term was coined by Andrej Karpathy in early 2025. It means building software by describing what you want in plain language, letting the AI write the code, running it and steering with more prompts, without reading much of the code yourself.\nWhere it's great: prototypes, proofs of concept, internal tools, trying an idea in an afternoon, a quick demo for a client.\nWhere it's risky: production code for a bank or hospital. You can't ship what nobody has read: security holes, wrong business rules, performance problems and unmaintainable code.\nBalanced answer: \"I vibe code to explore fast, then switch to disciplined AI-assisted development for anything that ships: small changes, review every diff, tests, and our normal PR process.\""
+    ],
+    [
+     "How do you write a good prompt for code?",
+     "Core",
+     [
+      "context and versions",
+      "one clear task",
+      "constraints",
+      "example file",
+      "output format",
+      "plan first",
+      "CLAUDE.md or copilot-instructions"
+     ],
+     "- Context: the stack and versions (\"ASP.NET Core on .NET 10, EF Core, SQL Server\"), the relevant files, our conventions.\n- Clear task: one thing at a time. \"Add a GET endpoint that returns paged orders for a customer.\"\n- Constraints: \"Use async, return ProblemDetails on errors, no new NuGet packages, follow the repository pattern we already use.\"\n- Example: point to a similar existing file: \"do it like OrdersController\".\n- Output format: \"Give me the code and the xUnit tests\" or \"explain first, don't write code yet\".\nFor bigger work, ask for a plan first, agree it, then implement step by step. Teams also keep a standing instructions file in the repo (.github/copilot-instructions.md for Copilot, CLAUDE.md for Claude Code) so the AI always knows the conventions."
+    ],
+    [
+     "How do you make sure AI-generated code is correct and safe?",
+     "Core",
+     [
+      "read every line",
+      "run tests",
+      "edge cases",
+      "check APIs exist",
+      "static analysis",
+      "security issues",
+      "human code review"
+     ],
+     "- Read every line. If I can't explain it, it doesn't go in.\n- Build and run it, and write or run unit tests, especially edge cases: nulls, empty lists, big numbers, time zones.\n- Check APIs and packages actually exist and match our version. AI sometimes invents methods or uses old syntax.\n- Run static analysis and security scans (SonarQube, dependency scanning) in the pipeline like for any code.\n- Watch for security issues: SQL built from strings, missing authorization, secrets in code, logging personal data.\n- It still goes through a normal human code review."
+    ],
+    [
+     "Tell me about a time the AI was wrong.",
+     "Story",
+     [
+      "what you asked",
+      "what it gave",
+      "how you noticed",
+      "what you did",
+      "what you do differently"
+     ],
+     "They ask this to see if you think critically. Prepare a real one. Common true examples:\n\n- It suggested a NuGet package or method that doesn't exist, or a .NET Framework API in a .NET 8 project.\n- It generated a LINQ query that looked fine but caused N+1 database calls or loaded a whole table into memory.\n- A generated unit test that \"passed\" because it asserted the wrong thing.\n- It fixed the symptom of a bug (added a null check) instead of the real cause.\nShape: what you asked, what it gave, how you noticed (test failed, code review, profiler), what you did, what you now do differently."
+    ],
+    [
+     "What about security, privacy and client code?",
+     "Core",
+     [
+      "Follow",
+      "company",
+      "client",
+      "policy"
+     ],
+     "- Follow the company and client policy first: only approved tools, usually enterprise accounts where code isn't used for training.\n- Never paste secrets, connection strings, passwords or real customer data into prompts. Use fake data.\n- Check licences if the AI produces large chunks that look copied.\n- Be careful with AI agents that can run commands: review what they run, and don't give them production access.\n- Know about prompt injection: text in files or web pages can try to trick an AI agent, so agents get limited permissions.\nAt a services company this matters a lot, because the code belongs to the client."
+    ],
+    [
+     "How do you use AI for testing?",
+     "Core",
+     [
+      "list edge cases",
+      "xUnit and Moq",
+      "Arrange-Act-Assert",
+      "check assertions",
+      "characterization tests"
+     ],
+     "\"I give it the method and ask: list the edge cases first. Then: write xUnit tests with Moq for these cases, Arrange-Act-Assert style. I review that each test asserts something meaningful, and I run them. I also ask it to generate test data and integration tests using WebApplicationFactory. For the front end, React Testing Library tests for a component.\"\nBonus: on legacy code, ask AI to write characterization tests that capture current behaviour before refactoring, so you can prove nothing changed."
+    ],
+    [
+     "How do you use AI for debugging and troubleshooting?",
+     "Core",
+     [
+      "full error and stack trace",
+      "ranked likely causes",
+      "verify each",
+      "anonymised logs",
+      "KQL or SQL queries"
+     ],
+     "\"I give it the full error, stack trace, the method involved and what I expected. I ask for the most likely causes ranked, not just a fix. Then I verify each one with logs or the debugger. For production issues I paste anonymised logs and ask it to spot the pattern, or to write a KQL or SQL query to find the bad records.\"\nAlso useful: asking it to explain an unfamiliar error, a Kubernetes event, or a slow SQL execution plan."
+    ],
+    [
+     "How would you use AI to modernise a legacy .NET Framework app?",
+     "Scenario",
+     [
+      "explain modules",
+      "characterization tests",
+      "upgrade tooling",
+      "web.config to appsettings",
+      "WCF to REST",
+      "strangler fig",
+      "human review"
+     ],
+     "- Ask AI to explain modules and draw the dependencies, so you understand before changing.\n- Generate characterization tests around the risky parts.\n- Use tools for the mechanical work: Microsoft's upgrade tooling (Copilot has .NET upgrade support) and AI for converting web.config settings to appsettings.json, Global.asax and HTTP modules to middleware, old WCF calls to REST or gRPC.\n- Move in small slices (strangler fig: new pieces in .NET 10 behind a gateway), run tests after each.\n- Human review on everything.\nThis is very common client work at service companies, so it's a strong answer."
+    ],
+    [
+     "How much faster does AI make you? How would you measure it?",
+     "Core",
+     [
+      "honest numbers",
+      "boilerplate faster",
+      "complex logic less gain",
+      "lead time",
+      "PR cycle time",
+      "bugs after release"
+     ],
+     "Be honest and use your own numbers if you have them. A safe answer: \"For boilerplate, tests and documentation it's much faster, often minutes instead of an hour. For complex business logic the gain is smaller because the thinking and reviewing are still mine.\"\nTeam-level measures: lead time from ticket to production, PR cycle time, number of bugs found after release, test coverage, and developer survey feedback. Speed without quality isn't a gain."
+    ],
+    [
+     "When would you NOT use AI?",
+     "Core",
+     [
+      "can't verify output",
+      "policy or sensitive data",
+      "core design decisions",
+      "going in circles"
+     ],
+     "- When I can't verify the output: unfamiliar crypto, security or legal rules.\n- When the policy says no, or the data is sensitive.\n- For core design decisions; AI can suggest options, but the team decides.\n- When it's going in circles. After two bad attempts I step back and do it myself or rethink the prompt."
+    ],
+    [
+     "Have you built features that use AI inside the product (calling an LLM from .NET)?",
+     "Deep",
+     [
+      "Calling a model",
+      "RAG (retrieval-augmented generation)",
+      "Agents and tools",
+      "MCP",
+      "Microsoft.Extensions.AI"
+     ],
+     "If yes, tell the story. If not, know the basics:\n\n- Calling a model: from .NET via an SDK such as the Anthropic or OpenAI clients, Azure OpenAI, or the abstraction Microsoft.Extensions.AI. Semantic Kernel adds orchestration.\n- RAG (retrieval-augmented generation): look up relevant company documents (often with a vector search), put them in the prompt, so the model answers from your data.\n- Agents and tools: the model can call your functions (like \"get order status\"). MCP (Model Context Protocol) is a standard way to connect AI tools to data and systems.\n- Production concerns: cost, latency, streaming responses to React, logging, and guarding against wrong answers.\nLink it to the company: if they build AI or agent-based products, this shows you can grow into that work."
+    ],
+    [
+     "Will AI replace developers?",
+     "Opinion",
+     [
+      "replaces typing not thinking",
+      "design and trade-offs",
+      "review and ownership",
+      "developers who use AI well"
+     ],
+     "\"It replaces typing, not thinking. Someone still has to understand the business problem, design the system, judge trade-offs, review the code and own it in production. Developers who use AI well will replace developers who don't, which is why I've built it into how I work.\""
+    ],
+    [
+     "Live demo: build a small CRUD API with AI while we watch",
+     "Scenario",
+     [
+      "Practise",
+      "once",
+      "tonight.",
+      "Narrate"
+     ],
+     "Practise this once tonight. Narrate as you go:\n\n- \"First I'll give context\": .NET version, entity shape, conventions.\n- \"I'll ask for a plan, then the model, DbContext, and endpoints.\"\n- Read the output out loud quickly, point out anything you'd change (validation, status codes, async).\n- Run it, hit it with Swagger or a .http file.\n- Ask the AI for tests, run them.\nWhat they're really grading: do you stay in control, and do you catch mistakes."
+    ],
+    [
+     "What is Generative AI? What is an LLM?",
+     "Basic",
+     [
+      "creates new content",
+      "predicts the next token",
+      "prompt",
+      "context window",
+      "temperature"
+     ],
+     "Generative AI creates new content (text, code, images) instead of just classifying. An LLM (large language model) is a neural network trained on huge amounts of text to predict the next token (a word piece). Because it learned patterns of language and code, it can answer questions, write code and follow instructions. Examples: Claude, GPT, Gemini, Llama.\nKey ideas: prompt (your input), context window (how much text it can consider at once), temperature (randomness), tokens (what you pay for)."
+    ],
+    [
+     "How do you call an LLM from .NET? SDK vs HTTP?",
+     "Core",
+     [
+      "REST API with JSON",
+      "official SDK",
+      "IChatClient",
+      "Semantic Kernel",
+      "Key Vault for keys",
+      "retries and timeouts",
+      "log token usage"
+     ],
+     "HTTP: every provider has a REST API; you POST JSON (model, messages) with an API key and read the JSON response. Works from any language but you handle retries, streaming and types yourself.\nSDK: an official client library (Anthropic, OpenAI, Azure OpenAI packages) wraps that with typed classes, auth, retries and streaming. Microsoft.Extensions.AI gives one IChatClient interface across providers, registered in DI. Semantic Kernel adds orchestration, plugins and agents.\n\n```\nIChatClient chat = /* provider's IChatClient */;\nvar reply = await chat.GetResponseAsync(\"Summarise this claim: \" + text);\n```\nProduction: key in Key Vault, timeouts and retries, stream to React, log token usage and cost."
+    ],
+    [
+     "What is prompt engineering? Context management?",
+     "Core",
+     [
+      "Prompt engineering",
+      "Context management"
+     ],
+     "Prompt engineering: writing instructions so the model gives reliable output: a clear role and task, relevant context, constraints, examples (few-shot), and a required output format (like JSON matching a schema).\nContext management: the model only knows what's in its context window, which is limited and costs money. So you choose what to include: the relevant files, conversation history (summarised when long), retrieved documents. Too little and it guesses; too much irrelevant text and quality drops. In coding tools: open the right files, use instruction files (CLAUDE.md, copilot-instructions.md), start fresh chats for new tasks."
+    ],
+    [
+     "What is RAG?",
+     "Core",
+     [
+      "retrieve relevant documents",
+      "chunks",
+      "embeddings",
+      "vector database",
+      "answer from sources",
+      "citations",
+      "no retraining"
+     ],
+     "Retrieval-Augmented Generation: before asking the LLM, search your own data for relevant pieces and include them in the prompt, so it answers from your documents instead of memory.\n\n- Split documents (policy PDFs) into chunks.\n- Turn each chunk into an embedding and store it in a vector database.\n- When a user asks, embed the question, find the most similar chunks.\n- Send question plus chunks to the LLM: \"answer only from these sources, cite them\".\nBenefits: up-to-date, private data, fewer hallucinations, citations. No retraining needed."
+    ],
+    [
+     "Embeddings, vector databases and semantic search?",
+     "Core",
+     [
+      "embedding",
+      "vector database",
+      "Semantic search"
+     ],
+     "An embedding is a list of numbers (a vector) that represents the meaning of text. Texts with similar meaning get vectors close together: \"car accident claim\" and \"vehicle collision\" are near even with no shared words.\nA vector database stores these and quickly finds the nearest ones (cosine similarity). Examples: Azure AI Search, pgvector in PostgreSQL, Qdrant, Pinecone; SQL Server 2025 and Azure SQL added a vector type.\nSemantic search = searching by meaning using embeddings, versus keyword search by exact words. Often both are combined (hybrid search)."
+    ],
+    [
+     "Hallucinations, grounding and response validation?",
+     "Core",
+     [
+      "hallucination",
+      "Grounding",
+      "Validation"
+     ],
+     "A hallucination is when the model confidently states something false: a made-up API, fake policy rule, wrong number. It happens because it predicts likely text, not checked facts.\nGrounding: tie answers to trusted sources (RAG, tool calls to your database) and tell the model to say \"I don't know\" when sources lack the answer.\nValidation: ask for structured JSON and validate it against a schema; check facts against the database; business rules in code, not in the prompt; human review for high-stakes decisions (approving a claim); automated evaluation tests with known questions; logging and feedback."
+    ],
+    [
+     "What is Claude Code, and how is it different from chat?",
+     "Core",
+     [
+      "agentic",
+      "reads and edits files",
+      "runs dotnet build and test",
+      "you approve actions",
+      "plan mode",
+      "CLAUDE.md",
+      "MCP"
+     ],
+     "Claude Code is Anthropic's agentic coding tool. Instead of you copy-pasting into a chat, it works in your project: reads files, searches the codebase, edits multiple files, runs commands like dotnet build and dotnet test, sees the errors and fixes them, and can create commits or pull requests. You approve actions as it goes. It runs in the terminal, IDEs, desktop and web.\nUseful features: plan mode (agree a plan before edits), CLAUDE.md for project rules, MCP to connect tools, and hooks. Same rules apply: review the diff and run tests before merging."
+    ],
+    [
+     "How do you review AI-generated code?",
+     "Core",
+     [
+      "matches the requirement",
+      "invented APIs",
+      "security",
+      "edge cases",
+      "performance",
+      "fits architecture",
+      "small pull requests"
+     ],
+     "Same bar as human code, with extra checks: does it match the requirement (not just compile)? Invented APIs or packages? Security (injection, auth checks, secrets, logging of personal data)? Edge cases and error handling? Performance (N+1, loading everything)? Fits our architecture and naming? Tests that assert real behaviour? Licence concerns for large verbatim blocks? Keep AI pull requests small so they can be reviewed properly."
+    ],
+    [
+     "Protecting client data when using AI tools",
+     "Core",
+     [
+      "only",
+      "tools",
+      "approved",
+      "company"
+     ],
+     "- Use only tools approved by the company and client, on enterprise plans with no training on your data and proper retention settings.\n- Never paste real customer data, policy numbers, health details, credentials or connection strings. Mask or use synthetic data.\n- Check the client contract: some forbid sending code to any external service.\n- Keep AI agents away from production data and secrets; limit permissions.\n- Follow regulations relevant to the client: GDPR, HIPAA for US healthcare, India's DPDP Act."
+    ]
+   ]
+  }
+ ]
+}

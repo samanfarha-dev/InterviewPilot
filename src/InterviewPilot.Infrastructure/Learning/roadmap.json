@@ -1,0 +1,3433 @@
+{
+ "role": "Senior .NET AI Engineer: skills and projects",
+ "summary": "What a .NET engineer with about 10 years of experience needs for Senior .NET AI Engineer, Applied AI Engineer, Tech Lead and Principal roles, and the projects that prove it. Open any branch and tick what you can explain and have used for real.",
+ "note": "Skills open the door. Offers at the top end also depend on proven impact, clear written English, interview performance and the company's budget, so treat this as a map, not a guarantee.",
+ "pillars": [
+  {
+   "title": "Programming languages",
+   "note": "",
+   "children": [
+    {
+     "title": "C# and .NET (your main language)",
+     "note": "At 10 years you are expected to explain how things work underneath, not only use them.",
+     "children": [
+      {
+       "title": "Language",
+       "note": "",
+       "children": [
+        {
+         "title": "Value vs reference types, boxing, structs vs classes",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/language/value-vs-reference-types-boxing-structs-"
+        },
+        {
+         "title": "Generics, constraints and variance (in/out)",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/language/generics-constraints-and-variance-in-out"
+        },
+        {
+         "title": "Records, init-only setters and with-expressions",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/language/records-init-only-setters-and-with-expre"
+        },
+        {
+         "title": "Pattern matching and switch expressions",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/language/pattern-matching-and-switch-expressions"
+        },
+        {
+         "title": "Nullable reference types",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/language/nullable-reference-types"
+        },
+        {
+         "title": "Delegates, lambdas, closures and events",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/language/delegates-lambdas-closures-and-events"
+        },
+        {
+         "title": "LINQ: deferred execution, IEnumerable vs IQueryable",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/language/linq-deferred-execution-ienumerable-vs-i"
+        },
+        {
+         "title": "Extension methods and interfaces with default methods",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/language/extension-methods-and-interfaces-with-de"
+        },
+        {
+         "title": "Exceptions: when to throw, filters, custom exceptions",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/language/exceptions-when-to-throw-filters-custom-"
+        },
+        {
+         "title": "IDisposable, using and IAsyncDisposable",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/language/idisposable-using-and-iasyncdisposable"
+        },
+        {
+         "title": "Latest C# features: primary constructors, collection expressions, required members",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/language/latest-c-features-primary-constructors-c"
+        }
+       ],
+       "id": "programming-languages/c-and-net-your-main-language/language"
+      },
+      {
+       "title": "Async and concurrency",
+       "note": "",
+       "children": [
+        {
+         "title": "How async/await works (the state machine)",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/async-and-concurrency/how-async-await-works-the-state-machine"
+        },
+        {
+         "title": "Task vs ValueTask, WhenAll and WhenAny",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/async-and-concurrency/task-vs-valuetask-whenall-and-whenany"
+        },
+        {
+         "title": "CancellationToken everywhere",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/async-and-concurrency/cancellationtoken-everywhere"
+        },
+        {
+         "title": "ConfigureAwait and SynchronizationContext",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/async-and-concurrency/configureawait-and-synchronizationcontex"
+        },
+        {
+         "title": "Thread safety: lock, Interlocked, concurrent collections",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/async-and-concurrency/thread-safety-lock-interlocked-concurren"
+        },
+        {
+         "title": "Channels and producer-consumer pipelines",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/async-and-concurrency/channels-and-producer-consumer-pipelines"
+        },
+        {
+         "title": "BackgroundService and hosted services",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/async-and-concurrency/backgroundservice-and-hosted-services"
+        },
+        {
+         "title": "Avoiding deadlocks and thread-pool starvation",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/async-and-concurrency/avoiding-deadlocks-and-thread-pool-starv"
+        },
+        {
+         "title": "Parallel.ForEachAsync and PLINQ",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/async-and-concurrency/parallel-foreachasync-and-plinq"
+        }
+       ],
+       "id": "programming-languages/c-and-net-your-main-language/async-and-concurrency"
+      },
+      {
+       "title": "Runtime and performance",
+       "note": "",
+       "children": [
+        {
+         "title": "CLR, IL, JIT and tiered compilation",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/runtime-and-performance/clr-il-jit-and-tiered-compilation"
+        },
+        {
+         "title": "Garbage collection: generations, LOH, server vs workstation GC",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/runtime-and-performance/garbage-collection-generations-loh-serve"
+        },
+        {
+         "title": "Span<T>, Memory<T> and ArrayPool",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/runtime-and-performance/span-t-memory-t-and-arraypool"
+        },
+        {
+         "title": "Avoiding allocations in hot paths",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/runtime-and-performance/avoiding-allocations-in-hot-paths"
+        },
+        {
+         "title": "BenchmarkDotNet",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/runtime-and-performance/benchmarkdotnet"
+        },
+        {
+         "title": "dotnet-counters, dotnet-trace and dotnet-dump",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/runtime-and-performance/dotnet-counters-dotnet-trace-and-dotnet-"
+        },
+        {
+         "title": "Native AOT and trimming",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/runtime-and-performance/native-aot-and-trimming"
+        },
+        {
+         "title": "Source generators",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/runtime-and-performance/source-generators"
+        }
+       ],
+       "id": "programming-languages/c-and-net-your-main-language/runtime-and-performance"
+      },
+      {
+       "title": "ASP.NET Core",
+       "note": "",
+       "children": [
+        {
+         "title": "Middleware pipeline",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/asp-net-core/middleware-pipeline"
+        },
+        {
+         "title": "Dependency injection lifetimes (singleton, scoped, transient)",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/asp-net-core/dependency-injection-lifetimes-singleton"
+        },
+        {
+         "title": "Options pattern and configuration",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/asp-net-core/options-pattern-and-configuration"
+        },
+        {
+         "title": "Minimal APIs vs controllers",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/asp-net-core/minimal-apis-vs-controllers"
+        },
+        {
+         "title": "Authentication and authorization: JWT, policies, Entra ID",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/asp-net-core/authentication-and-authorization-jwt-pol"
+        },
+        {
+         "title": "Rate limiting, output caching and HybridCache",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/asp-net-core/rate-limiting-output-caching-and-hybridc"
+        },
+        {
+         "title": "Health checks and graceful shutdown",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/asp-net-core/health-checks-and-graceful-shutdown"
+        },
+        {
+         "title": "gRPC services and streaming",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/asp-net-core/grpc-services-and-streaming"
+        },
+        {
+         "title": "SignalR real-time hubs",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/asp-net-core/signalr-real-time-hubs"
+        },
+        {
+         "title": "Problem Details and global error handling",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/asp-net-core/problem-details-and-global-error-handlin"
+        },
+        {
+         "title": "Resilience with Polly / Microsoft.Extensions.Http.Resilience",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/asp-net-core/resilience-with-polly-microsoft-extensio"
+        },
+        {
+         "title": ".NET Aspire for local orchestration",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/asp-net-core/net-aspire-for-local-orchestration"
+        }
+       ],
+       "id": "programming-languages/c-and-net-your-main-language/asp-net-core"
+      },
+      {
+       "title": "Testing",
+       "note": "",
+       "children": [
+        {
+         "title": "xUnit tests with clear names (Arrange-Act-Assert)",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/testing/xunit-tests-with-clear-names-arrange-act"
+        },
+        {
+         "title": "Mocks vs fakes (NSubstitute / Moq)",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/testing/mocks-vs-fakes-nsubstitute-moq"
+        },
+        {
+         "title": "Integration tests with WebApplicationFactory",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/testing/integration-tests-with-webapplicationfac"
+        },
+        {
+         "title": "Testcontainers for real databases",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/testing/testcontainers-for-real-databases"
+        },
+        {
+         "title": "Test data builders",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/testing/test-data-builders"
+        },
+        {
+         "title": "Code coverage that means something",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/testing/code-coverage-that-means-something"
+        }
+       ],
+       "id": "programming-languages/c-and-net-your-main-language/testing"
+      },
+      {
+       "title": "Design in code",
+       "note": "",
+       "children": [
+        {
+         "title": "SOLID principles with real examples",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/design-in-code/solid-principles-with-real-examples"
+        },
+        {
+         "title": "Common design patterns: strategy, factory, decorator, mediator",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/design-in-code/common-design-patterns-strategy-factory-"
+        },
+        {
+         "title": "Clean code and refactoring",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/design-in-code/clean-code-and-refactoring"
+        },
+        {
+         "title": "Writing a good public API for a library",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/c-and-net-your-main-language/design-in-code/writing-a-good-public-api-for-a-library"
+        }
+       ],
+       "id": "programming-languages/c-and-net-your-main-language/design-in-code"
+      }
+     ],
+     "id": "programming-languages/c-and-net-your-main-language"
+    },
+    {
+     "title": "Python (the language of AI)",
+     "note": "You don't need to be a Python expert; you need to read AI code fluently and build small services.",
+     "children": [
+      {
+       "title": "Core language",
+       "note": "",
+       "children": [
+        {
+         "title": "Syntax, data types and control flow",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/core-language/syntax-data-types-and-control-flow"
+        },
+        {
+         "title": "Lists, dicts, sets, tuples and comprehensions",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/core-language/lists-dicts-sets-tuples-and-comprehensio"
+        },
+        {
+         "title": "Functions, *args/**kwargs and decorators",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/core-language/functions-args-kwargs-and-decorators"
+        },
+        {
+         "title": "Classes, dataclasses and dunder methods",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/core-language/classes-dataclasses-and-dunder-methods"
+        },
+        {
+         "title": "Modules, packages and imports",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/core-language/modules-packages-and-imports"
+        },
+        {
+         "title": "Exceptions and context managers (with)",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/core-language/exceptions-and-context-managers-with"
+        },
+        {
+         "title": "Iterators and generators",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/core-language/iterators-and-generators"
+        }
+       ],
+       "id": "programming-languages/python-the-language-of-ai/core-language"
+      },
+      {
+       "title": "Modern Python",
+       "note": "",
+       "children": [
+        {
+         "title": "Type hints and mypy",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/modern-python/type-hints-and-mypy"
+        },
+        {
+         "title": "Pydantic models",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/modern-python/pydantic-models"
+        },
+        {
+         "title": "async/await and asyncio",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/modern-python/async-await-and-asyncio"
+        },
+        {
+         "title": "Virtual environments, pip, uv and pyproject.toml",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/modern-python/virtual-environments-pip-uv-and-pyprojec"
+        },
+        {
+         "title": "pytest",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/modern-python/pytest"
+        }
+       ],
+       "id": "programming-languages/python-the-language-of-ai/modern-python"
+      },
+      {
+       "title": "Python for AI work",
+       "note": "",
+       "children": [
+        {
+         "title": "Jupyter notebooks",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/python-for-ai-work/jupyter-notebooks"
+        },
+        {
+         "title": "pandas and NumPy basics",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/python-for-ai-work/pandas-and-numpy-basics"
+        },
+        {
+         "title": "FastAPI for small AI services",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/python-for-ai-work/fastapi-for-small-ai-services"
+        },
+        {
+         "title": "Calling LLM SDKs (Anthropic, OpenAI) from Python",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/python-for-ai-work/calling-llm-sdks-anthropic-openai-from-p"
+        },
+        {
+         "title": "Reading AI sample code and porting it to C#",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/python-the-language-of-ai/python-for-ai-work/reading-ai-sample-code-and-porting-it-to"
+        }
+       ],
+       "id": "programming-languages/python-the-language-of-ai/python-for-ai-work"
+      }
+     ],
+     "id": "programming-languages/python-the-language-of-ai"
+    },
+    {
+     "title": "TypeScript (supporting language)",
+     "note": "Many AI SDKs, agent tools and MCP examples ship in TypeScript first.",
+     "children": [
+      {
+       "title": "Essentials",
+       "note": "",
+       "children": [
+        {
+         "title": "Types, interfaces and generics",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/typescript-supporting-language/essentials/types-interfaces-and-generics"
+        },
+        {
+         "title": "async/await and promises",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/typescript-supporting-language/essentials/async-await-and-promises"
+        },
+        {
+         "title": "Node.js and npm basics",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/typescript-supporting-language/essentials/node-js-and-npm-basics"
+        },
+        {
+         "title": "Writing MCP servers or tools in TypeScript",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/typescript-supporting-language/essentials/writing-mcp-servers-or-tools-in-typescri"
+        },
+        {
+         "title": "Reading front-end code in a full-stack team",
+         "note": "",
+         "children": [],
+         "id": "programming-languages/typescript-supporting-language/essentials/reading-front-end-code-in-a-full-stack-t"
+        }
+       ],
+       "id": "programming-languages/typescript-supporting-language/essentials"
+      }
+     ],
+     "id": "programming-languages/typescript-supporting-language"
+    }
+   ],
+   "id": "programming-languages"
+  },
+  {
+   "title": "Databases and data access",
+   "note": "A senior engineer picks the right store for the job and can tune it, not just write queries.",
+   "children": [
+    {
+     "title": "SQL (the foundation)",
+     "note": "",
+     "children": [
+      {
+       "title": "Joins, GROUP BY and HAVING",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-the-foundation/joins-group-by-and-having"
+      },
+      {
+       "title": "Subqueries and CTEs (including recursive)",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-the-foundation/subqueries-and-ctes-including-recursive"
+      },
+      {
+       "title": "Window functions (ROW_NUMBER, RANK, LAG, running totals)",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-the-foundation/window-functions-row-number-rank-lag-run"
+      },
+      {
+       "title": "Normalization and when to denormalize",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-the-foundation/normalization-and-when-to-denormalize"
+      },
+      {
+       "title": "Indexes: how a B-tree works",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-the-foundation/indexes-how-a-b-tree-works"
+      },
+      {
+       "title": "Transactions and ACID",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-the-foundation/transactions-and-acid"
+      },
+      {
+       "title": "Isolation levels and their anomalies",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-the-foundation/isolation-levels-and-their-anomalies"
+      },
+      {
+       "title": "Reading an execution plan",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-the-foundation/reading-an-execution-plan"
+      },
+      {
+       "title": "Writing safe parameterized queries",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-the-foundation/writing-safe-parameterized-queries"
+      }
+     ],
+     "id": "databases-and-data-access/sql-the-foundation"
+    },
+    {
+     "title": "EF Core",
+     "note": "",
+     "children": [
+      {
+       "title": "DbContext lifetime and DbContext pooling",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/ef-core/dbcontext-lifetime-and-dbcontext-pooling"
+      },
+      {
+       "title": "Change tracking and AsNoTracking",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/ef-core/change-tracking-and-asnotracking"
+      },
+      {
+       "title": "Relationships, owned types and value conversions",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/ef-core/relationships-owned-types-and-value-conv"
+      },
+      {
+       "title": "Loading: eager, explicit, lazy and the N+1 problem",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/ef-core/loading-eager-explicit-lazy-and-the-n-1-"
+      },
+      {
+       "title": "Projections with Select and split queries",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/ef-core/projections-with-select-and-split-querie"
+      },
+      {
+       "title": "Compiled queries",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/ef-core/compiled-queries"
+      },
+      {
+       "title": "Migrations in CI/CD (scripts and bundles)",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/ef-core/migrations-in-ci-cd-scripts-and-bundles"
+      },
+      {
+       "title": "Optimistic concurrency with row versions",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/ef-core/optimistic-concurrency-with-row-versions"
+      },
+      {
+       "title": "Interceptors and global query filters (soft delete, multi-tenant)",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/ef-core/interceptors-and-global-query-filters-so"
+      },
+      {
+       "title": "Bulk updates: ExecuteUpdate and ExecuteDelete",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/ef-core/bulk-updates-executeupdate-and-executede"
+      },
+      {
+       "title": "Logging and reviewing the SQL EF generates",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/ef-core/logging-and-reviewing-the-sql-ef-generat"
+      }
+     ],
+     "id": "databases-and-data-access/ef-core"
+    },
+    {
+     "title": "Dapper",
+     "note": "",
+     "children": [
+      {
+       "title": "Query and Execute basics",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/dapper/query-and-execute-basics"
+      },
+      {
+       "title": "Multi-mapping (joins into objects)",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/dapper/multi-mapping-joins-into-objects"
+      },
+      {
+       "title": "QueryMultiple for several result sets",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/dapper/querymultiple-for-several-result-sets"
+      },
+      {
+       "title": "Stored procedures and table-valued parameters",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/dapper/stored-procedures-and-table-valued-param"
+      },
+      {
+       "title": "Transactions with Dapper",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/dapper/transactions-with-dapper"
+      },
+      {
+       "title": "When to choose Dapper over EF Core (and using both together)",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/dapper/when-to-choose-dapper-over-ef-core-and-u"
+      }
+     ],
+     "id": "databases-and-data-access/dapper"
+    },
+    {
+     "title": "PostgreSQL",
+     "note": "The default open-source database for new projects, and a strong AI pairing through pgvector.",
+     "children": [
+      {
+       "title": "MVCC, VACUUM and table bloat",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/postgresql/mvcc-vacuum-and-table-bloat"
+      },
+      {
+       "title": "Index types: B-tree, GIN, GiST, BRIN",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/postgresql/index-types-b-tree-gin-gist-brin"
+      },
+      {
+       "title": "Partial and expression indexes",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/postgresql/partial-and-expression-indexes"
+      },
+      {
+       "title": "EXPLAIN ANALYZE and pg_stat_statements",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/postgresql/explain-analyze-and-pg-stat-statements"
+      },
+      {
+       "title": "JSONB columns and indexing them",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/postgresql/jsonb-columns-and-indexing-them"
+      },
+      {
+       "title": "Table partitioning",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/postgresql/table-partitioning"
+      },
+      {
+       "title": "Replication: streaming and logical",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/postgresql/replication-streaming-and-logical"
+      },
+      {
+       "title": "Connection pooling with PgBouncer",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/postgresql/connection-pooling-with-pgbouncer"
+      },
+      {
+       "title": "Full-text search (tsvector)",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/postgresql/full-text-search-tsvector"
+      },
+      {
+       "title": "Row-level security for multi-tenant apps",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/postgresql/row-level-security-for-multi-tenant-apps"
+      },
+      {
+       "title": "pgvector for embeddings and similarity search",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/postgresql/pgvector-for-embeddings-and-similarity-s"
+      },
+      {
+       "title": "Npgsql and EF Core with PostgreSQL",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/postgresql/npgsql-and-ef-core-with-postgresql"
+      }
+     ],
+     "id": "databases-and-data-access/postgresql"
+    },
+    {
+     "title": "SQL Server",
+     "note": "",
+     "children": [
+      {
+       "title": "Clustered vs non-clustered and covering indexes",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-server/clustered-vs-non-clustered-and-covering-"
+      },
+      {
+       "title": "Execution plans and missing-index hints",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-server/execution-plans-and-missing-index-hints"
+      },
+      {
+       "title": "Locking, blocking and deadlocks",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-server/locking-blocking-and-deadlocks"
+      },
+      {
+       "title": "Read Committed Snapshot Isolation (RCSI)",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-server/read-committed-snapshot-isolation-rcsi"
+      },
+      {
+       "title": "Query Store and parameter sniffing",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-server/query-store-and-parameter-sniffing"
+      },
+      {
+       "title": "Temporal tables",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-server/temporal-tables"
+      },
+      {
+       "title": "Partitioning and archiving large tables",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-server/partitioning-and-archiving-large-tables"
+      },
+      {
+       "title": "Azure SQL differences",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sql-server/azure-sql-differences"
+      }
+     ],
+     "id": "databases-and-data-access/sql-server"
+    },
+    {
+     "title": "MongoDB",
+     "note": "",
+     "children": [
+      {
+       "title": "Document modeling: embed vs reference",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/mongodb/document-modeling-embed-vs-reference"
+      },
+      {
+       "title": "CRUD with the MongoDB .NET driver",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/mongodb/crud-with-the-mongodb-net-driver"
+      },
+      {
+       "title": "Aggregation pipeline ($match, $group, $lookup, $unwind)",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/mongodb/aggregation-pipeline-match-group-lookup-"
+      },
+      {
+       "title": "Indexes: compound, multikey, TTL and text",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/mongodb/indexes-compound-multikey-ttl-and-text"
+      },
+      {
+       "title": "Schema validation",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/mongodb/schema-validation"
+      },
+      {
+       "title": "Transactions and write concerns",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/mongodb/transactions-and-write-concerns"
+      },
+      {
+       "title": "Replica sets and failover",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/mongodb/replica-sets-and-failover"
+      },
+      {
+       "title": "Sharding and choosing a shard key",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/mongodb/sharding-and-choosing-a-shard-key"
+      },
+      {
+       "title": "Change streams",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/mongodb/change-streams"
+      },
+      {
+       "title": "Atlas Vector Search",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/mongodb/atlas-vector-search"
+      }
+     ],
+     "id": "databases-and-data-access/mongodb"
+    },
+    {
+     "title": "SQLite",
+     "note": "",
+     "children": [
+      {
+       "title": "When SQLite is the right choice (local apps, tests, edge)",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sqlite/when-sqlite-is-the-right-choice-local-ap"
+      },
+      {
+       "title": "SQLite with EF Core",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sqlite/sqlite-with-ef-core"
+      },
+      {
+       "title": "WAL mode and concurrency limits",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sqlite/wal-mode-and-concurrency-limits"
+      },
+      {
+       "title": "In-memory SQLite for fast tests",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sqlite/in-memory-sqlite-for-fast-tests"
+      },
+      {
+       "title": "Differences from SQL Server and PostgreSQL that break tests",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/sqlite/differences-from-sql-server-and-postgres"
+      }
+     ],
+     "id": "databases-and-data-access/sqlite"
+    },
+    {
+     "title": "Redis",
+     "note": "",
+     "children": [
+      {
+       "title": "Data structures: strings, hashes, sets, sorted sets, streams",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/redis/data-structures-strings-hashes-sets-sort"
+      },
+      {
+       "title": "Cache-aside, TTL and eviction",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/redis/cache-aside-ttl-and-eviction"
+      },
+      {
+       "title": "Distributed locks and their limits",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/redis/distributed-locks-and-their-limits"
+      },
+      {
+       "title": "Rate limiting with Redis",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/redis/rate-limiting-with-redis"
+      },
+      {
+       "title": "Pub/sub and streams",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/redis/pub-sub-and-streams"
+      },
+      {
+       "title": "Persistence: RDB vs AOF",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/redis/persistence-rdb-vs-aof"
+      },
+      {
+       "title": "Redis as a SignalR backplane",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/redis/redis-as-a-signalr-backplane"
+      }
+     ],
+     "id": "databases-and-data-access/redis"
+    },
+    {
+     "title": "Vector and search databases",
+     "note": "",
+     "children": [
+      {
+       "title": "Embeddings and similarity (cosine, dot product)",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/vector-and-search-databases/embeddings-and-similarity-cosine-dot-pro"
+      },
+      {
+       "title": "HNSW and approximate nearest neighbour search",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/vector-and-search-databases/hnsw-and-approximate-nearest-neighbour-s"
+      },
+      {
+       "title": "Hybrid search: keywords + vectors + re-ranking",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/vector-and-search-databases/hybrid-search-keywords-vectors-re-rankin"
+      },
+      {
+       "title": "Azure AI Search or Elasticsearch basics",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/vector-and-search-databases/azure-ai-search-or-elasticsearch-basics"
+      },
+      {
+       "title": "Qdrant, pgvector and Cosmos DB vector search compared",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/vector-and-search-databases/qdrant-pgvector-and-cosmos-db-vector-sea"
+      }
+     ],
+     "id": "databases-and-data-access/vector-and-search-databases"
+    },
+    {
+     "title": "Choosing and scaling data",
+     "note": "",
+     "children": [
+      {
+       "title": "SQL vs NoSQL trade-offs",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/choosing-and-scaling-data/sql-vs-nosql-trade-offs"
+      },
+      {
+       "title": "Read replicas and caching layers",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/choosing-and-scaling-data/read-replicas-and-caching-layers"
+      },
+      {
+       "title": "Sharding strategies",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/choosing-and-scaling-data/sharding-strategies"
+      },
+      {
+       "title": "Zero-downtime schema changes",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/choosing-and-scaling-data/zero-downtime-schema-changes"
+      },
+      {
+       "title": "Backups, RPO and RTO",
+       "note": "",
+       "children": [],
+       "id": "databases-and-data-access/choosing-and-scaling-data/backups-rpo-and-rto"
+      }
+     ],
+     "id": "databases-and-data-access/choosing-and-scaling-data"
+    }
+   ],
+   "id": "databases-and-data-access"
+  },
+  {
+   "title": "System design and architecture",
+   "note": "Remote senior roles almost always include a system design round.",
+   "children": [
+    {
+     "title": "Fundamentals",
+     "note": "",
+     "children": [
+      {
+       "title": "Back-of-the-envelope estimation: QPS, storage, bandwidth",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/fundamentals/back-of-the-envelope-estimation-qps-stor"
+      },
+      {
+       "title": "Latency, throughput and p95/p99",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/fundamentals/latency-throughput-and-p95-p99"
+      },
+      {
+       "title": "Horizontal vs vertical scaling",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/fundamentals/horizontal-vs-vertical-scaling"
+      },
+      {
+       "title": "Stateless services",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/fundamentals/stateless-services"
+      },
+      {
+       "title": "CAP, PACELC and consistency models",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/fundamentals/cap-pacelc-and-consistency-models"
+      },
+      {
+       "title": "Load balancers and CDNs",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/fundamentals/load-balancers-and-cdns"
+      },
+      {
+       "title": "Caching: where, what, invalidation",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/fundamentals/caching-where-what-invalidation"
+      },
+      {
+       "title": "Database replication and sharding in designs",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/fundamentals/database-replication-and-sharding-in-des"
+      }
+     ],
+     "id": "system-design-and-architecture/fundamentals"
+    },
+    {
+     "title": "Distributed patterns",
+     "note": "",
+     "children": [
+      {
+       "title": "Saga (choreography vs orchestration)",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/distributed-patterns/saga-choreography-vs-orchestration"
+      },
+      {
+       "title": "Transactional outbox and inbox",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/distributed-patterns/transactional-outbox-and-inbox"
+      },
+      {
+       "title": "CQRS and read models",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/distributed-patterns/cqrs-and-read-models"
+      },
+      {
+       "title": "Event sourcing",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/distributed-patterns/event-sourcing"
+      },
+      {
+       "title": "Idempotency keys",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/distributed-patterns/idempotency-keys"
+      },
+      {
+       "title": "Retries with backoff, circuit breakers, bulkheads",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/distributed-patterns/retries-with-backoff-circuit-breakers-bu"
+      },
+      {
+       "title": "Distributed locks and leader election",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/distributed-patterns/distributed-locks-and-leader-election"
+      },
+      {
+       "title": "Rate limiting algorithms (token bucket, sliding window)",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/distributed-patterns/rate-limiting-algorithms-token-bucket-sl"
+      }
+     ],
+     "id": "system-design-and-architecture/distributed-patterns"
+    },
+    {
+     "title": "Architecture styles",
+     "note": "",
+     "children": [
+      {
+       "title": "Modular monolith first",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/architecture-styles/modular-monolith-first"
+      },
+      {
+       "title": "Microservices: boundaries and team ownership",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/architecture-styles/microservices-boundaries-and-team-owners"
+      },
+      {
+       "title": "Clean Architecture and vertical slices",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/architecture-styles/clean-architecture-and-vertical-slices"
+      },
+      {
+       "title": "Domain-Driven Design: aggregates and bounded contexts",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/architecture-styles/domain-driven-design-aggregates-and-boun"
+      },
+      {
+       "title": "Architecture Decision Records (ADRs)",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/architecture-styles/architecture-decision-records-adrs"
+      }
+     ],
+     "id": "system-design-and-architecture/architecture-styles"
+    },
+    {
+     "title": "API design",
+     "note": "",
+     "children": [
+      {
+       "title": "REST resource design",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/api-design/rest-resource-design"
+      },
+      {
+       "title": "gRPC vs REST vs GraphQL",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/api-design/grpc-vs-rest-vs-graphql"
+      },
+      {
+       "title": "Versioning and backward compatibility",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/api-design/versioning-and-backward-compatibility"
+      },
+      {
+       "title": "Pagination and filtering",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/api-design/pagination-and-filtering"
+      },
+      {
+       "title": "API gateways (YARP) and BFFs",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/api-design/api-gateways-yarp-and-bffs"
+      },
+      {
+       "title": "Webhooks",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/api-design/webhooks"
+      }
+     ],
+     "id": "system-design-and-architecture/api-design"
+    },
+    {
+     "title": "Designs to practise",
+     "note": "",
+     "children": [
+      {
+       "title": "URL shortener",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/designs-to-practise/url-shortener"
+      },
+      {
+       "title": "Rate limiter",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/designs-to-practise/rate-limiter"
+      },
+      {
+       "title": "Notification service",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/designs-to-practise/notification-service"
+      },
+      {
+       "title": "Chat system",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/designs-to-practise/chat-system"
+      },
+      {
+       "title": "News feed",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/designs-to-practise/news-feed"
+      },
+      {
+       "title": "Payment system",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/designs-to-practise/payment-system"
+      },
+      {
+       "title": "Search autocomplete",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/designs-to-practise/search-autocomplete"
+      },
+      {
+       "title": "RAG / chat-with-documents system",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/designs-to-practise/rag-chat-with-documents-system"
+      },
+      {
+       "title": "AI agent platform",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/designs-to-practise/ai-agent-platform"
+      },
+      {
+       "title": "AI-powered search",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/designs-to-practise/ai-powered-search"
+      },
+      {
+       "title": "LLM gateway",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/designs-to-practise/llm-gateway"
+      },
+      {
+       "title": "AI evaluation pipeline",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/designs-to-practise/ai-evaluation-pipeline"
+      },
+      {
+       "title": "AI caching layer",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/designs-to-practise/ai-caching-layer"
+      },
+      {
+       "title": "Scalable document-processing pipeline",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/designs-to-practise/scalable-document-processing-pipeline"
+      },
+      {
+       "title": "Multi-agent architecture",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/designs-to-practise/multi-agent-architecture"
+      }
+     ],
+     "id": "system-design-and-architecture/designs-to-practise"
+    },
+    {
+     "title": "Security by design",
+     "note": "",
+     "children": [
+      {
+       "title": "OAuth 2.0 and OpenID Connect flows",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/security-by-design/oauth-2-0-and-openid-connect-flows"
+      },
+      {
+       "title": "OWASP Top 10 for APIs",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/security-by-design/owasp-top-10-for-apis"
+      },
+      {
+       "title": "Secrets management and managed identity",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/security-by-design/secrets-management-and-managed-identity"
+      },
+      {
+       "title": "Multi-tenancy isolation",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/security-by-design/multi-tenancy-isolation"
+      },
+      {
+       "title": "Encryption at rest and in transit",
+       "note": "",
+       "children": [],
+       "id": "system-design-and-architecture/security-by-design/encryption-at-rest-and-in-transit"
+      }
+     ],
+     "id": "system-design-and-architecture/security-by-design"
+    }
+   ],
+   "id": "system-design-and-architecture"
+  },
+  {
+   "title": "Cloud and containers",
+   "note": "Azure first: prioritise Azure OpenAI, AI Search, App Service, Blob Storage, Key Vault and Azure Monitor. AWS is a bonus.",
+   "children": [
+    {
+     "title": "Microsoft Azure",
+     "note": "",
+     "children": [
+      {
+       "title": "App Service and Azure Functions",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/microsoft-azure/app-service-and-azure-functions"
+      },
+      {
+       "title": "Azure Container Apps",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/microsoft-azure/azure-container-apps"
+      },
+      {
+       "title": "AKS (Kubernetes)",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/microsoft-azure/aks-kubernetes"
+      },
+      {
+       "title": "Azure SQL and Cosmos DB",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/microsoft-azure/azure-sql-and-cosmos-db"
+      },
+      {
+       "title": "Blob Storage",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/microsoft-azure/blob-storage"
+      },
+      {
+       "title": "Service Bus and Event Grid",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/microsoft-azure/service-bus-and-event-grid"
+      },
+      {
+       "title": "Key Vault and managed identity",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/microsoft-azure/key-vault-and-managed-identity"
+      },
+      {
+       "title": "Azure OpenAI and Azure AI Search",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/microsoft-azure/azure-openai-and-azure-ai-search"
+      },
+      {
+       "title": "API Management",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/microsoft-azure/api-management"
+      },
+      {
+       "title": "Application Insights",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/microsoft-azure/application-insights"
+      },
+      {
+       "title": "Azure Monitor",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/microsoft-azure/azure-monitor"
+      },
+      {
+       "title": "Azure DevOps pipelines",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/microsoft-azure/azure-devops-pipelines"
+      }
+     ],
+     "id": "cloud-and-containers/microsoft-azure"
+    },
+    {
+     "title": "AWS",
+     "note": "",
+     "children": [
+      {
+       "title": "Lambda and API Gateway",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/aws/lambda-and-api-gateway"
+      },
+      {
+       "title": "ECS / Fargate",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/aws/ecs-fargate"
+      },
+      {
+       "title": "S3, DynamoDB and RDS",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/aws/s3-dynamodb-and-rds"
+      },
+      {
+       "title": "SQS, SNS and EventBridge",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/aws/sqs-sns-and-eventbridge"
+      },
+      {
+       "title": "IAM roles and least privilege",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/aws/iam-roles-and-least-privilege"
+      },
+      {
+       "title": "Amazon Bedrock (Claude on AWS)",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/aws/amazon-bedrock-claude-on-aws"
+      },
+      {
+       "title": "CDK in C#",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/aws/cdk-in-c"
+      }
+     ],
+     "id": "cloud-and-containers/aws"
+    },
+    {
+     "title": "Docker",
+     "note": "",
+     "children": [
+      {
+       "title": "Multi-stage Dockerfiles for .NET",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/docker/multi-stage-dockerfiles-for-net"
+      },
+      {
+       "title": "Image size and chiseled images",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/docker/image-size-and-chiseled-images"
+      },
+      {
+       "title": "Docker Compose for local development",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/docker/docker-compose-for-local-development"
+      },
+      {
+       "title": "Registries and image scanning",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/docker/registries-and-image-scanning"
+      }
+     ],
+     "id": "cloud-and-containers/docker"
+    },
+    {
+     "title": "Kubernetes",
+     "note": "",
+     "children": [
+      {
+       "title": "Pods, deployments and services",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/kubernetes/pods-deployments-and-services"
+      },
+      {
+       "title": "Ingress",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/kubernetes/ingress"
+      },
+      {
+       "title": "ConfigMaps and secrets",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/kubernetes/configmaps-and-secrets"
+      },
+      {
+       "title": "Liveness and readiness probes",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/kubernetes/liveness-and-readiness-probes"
+      },
+      {
+       "title": "Autoscaling (HPA, KEDA)",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/kubernetes/autoscaling-hpa-keda"
+      },
+      {
+       "title": "Helm charts",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/kubernetes/helm-charts"
+      }
+     ],
+     "id": "cloud-and-containers/kubernetes"
+    },
+    {
+     "title": "Infrastructure as code",
+     "note": "",
+     "children": [
+      {
+       "title": "Bicep",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/infrastructure-as-code/bicep"
+      },
+      {
+       "title": "Terraform",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/infrastructure-as-code/terraform"
+      },
+      {
+       "title": "Environments and promotion",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/infrastructure-as-code/environments-and-promotion"
+      }
+     ],
+     "id": "cloud-and-containers/infrastructure-as-code"
+    },
+    {
+     "title": "CI/CD",
+     "note": "",
+     "children": [
+      {
+       "title": "GitHub Actions pipelines",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/ci-cd/github-actions-pipelines"
+      },
+      {
+       "title": "OIDC deploys with no stored secrets",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/ci-cd/oidc-deploys-with-no-stored-secrets"
+      },
+      {
+       "title": "Blue/green and canary releases",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/ci-cd/blue-green-and-canary-releases"
+      },
+      {
+       "title": "Quality gates: tests, coverage, security scans",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/ci-cd/quality-gates-tests-coverage-security-sc"
+      }
+     ],
+     "id": "cloud-and-containers/ci-cd"
+    },
+    {
+     "title": "Observability",
+     "note": "",
+     "children": [
+      {
+       "title": "Structured logging (Serilog)",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/observability/structured-logging-serilog"
+      },
+      {
+       "title": "OpenTelemetry traces and metrics",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/observability/opentelemetry-traces-and-metrics"
+      },
+      {
+       "title": "Dashboards and alerts",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/observability/dashboards-and-alerts"
+      },
+      {
+       "title": "SLOs and error budgets",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/observability/slos-and-error-budgets"
+      },
+      {
+       "title": "Incident response and postmortems",
+       "note": "",
+       "children": [],
+       "id": "cloud-and-containers/observability/incident-response-and-postmortems"
+      }
+     ],
+     "id": "cloud-and-containers/observability"
+    }
+   ],
+   "id": "cloud-and-containers"
+  },
+  {
+   "title": "Messaging and event streaming",
+   "note": "",
+   "children": [
+    {
+     "title": "Kafka",
+     "note": "",
+     "children": [
+      {
+       "title": "Topics, partitions and offsets",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/kafka/topics-partitions-and-offsets"
+      },
+      {
+       "title": "Consumer groups and rebalancing",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/kafka/consumer-groups-and-rebalancing"
+      },
+      {
+       "title": "Ordering and partition keys",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/kafka/ordering-and-partition-keys"
+      },
+      {
+       "title": "Idempotent producers and exactly-once",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/kafka/idempotent-producers-and-exactly-once"
+      },
+      {
+       "title": "Schema registry and schema evolution",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/kafka/schema-registry-and-schema-evolution"
+      },
+      {
+       "title": "Kafka with .NET (Confluent client)",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/kafka/kafka-with-net-confluent-client"
+      }
+     ],
+     "id": "messaging-and-event-streaming/kafka"
+    },
+    {
+     "title": "Azure Service Bus",
+     "note": "",
+     "children": [
+      {
+       "title": "Queues vs topics and subscriptions",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/azure-service-bus/queues-vs-topics-and-subscriptions"
+      },
+      {
+       "title": "Sessions and ordering",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/azure-service-bus/sessions-and-ordering"
+      },
+      {
+       "title": "Dead-letter queues and retries",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/azure-service-bus/dead-letter-queues-and-retries"
+      },
+      {
+       "title": "Scheduled and deferred messages",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/azure-service-bus/scheduled-and-deferred-messages"
+      }
+     ],
+     "id": "messaging-and-event-streaming/azure-service-bus"
+    },
+    {
+     "title": "RabbitMQ",
+     "note": "",
+     "children": [
+      {
+       "title": "Exchanges: direct, topic, fanout",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/rabbitmq/exchanges-direct-topic-fanout"
+      },
+      {
+       "title": "Acknowledgements and prefetch",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/rabbitmq/acknowledgements-and-prefetch"
+      },
+      {
+       "title": "Retry and dead-letter patterns",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/rabbitmq/retry-and-dead-letter-patterns"
+      }
+     ],
+     "id": "messaging-and-event-streaming/rabbitmq"
+    },
+    {
+     "title": "Messaging libraries",
+     "note": "",
+     "children": [
+      {
+       "title": "MassTransit",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/messaging-libraries/masstransit"
+      },
+      {
+       "title": "Wolverine or NServiceBus basics",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/messaging-libraries/wolverine-or-nservicebus-basics"
+      }
+     ],
+     "id": "messaging-and-event-streaming/messaging-libraries"
+    },
+    {
+     "title": "Event-driven design",
+     "note": "",
+     "children": [
+      {
+       "title": "Event vs command vs message",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/event-driven-design/event-vs-command-vs-message"
+      },
+      {
+       "title": "Event storming",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/event-driven-design/event-storming"
+      },
+      {
+       "title": "Handling duplicate and out-of-order events",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/event-driven-design/handling-duplicate-and-out-of-order-even"
+      },
+      {
+       "title": "Choosing a queue vs a stream",
+       "note": "",
+       "children": [],
+       "id": "messaging-and-event-streaming/event-driven-design/choosing-a-queue-vs-a-stream"
+      }
+     ],
+     "id": "messaging-and-event-streaming/event-driven-design"
+    }
+   ],
+   "id": "messaging-and-event-streaming"
+  },
+  {
+   "title": "Applied AI engineering",
+   "note": "A .NET engineer who can ship reliable AI features is rarer, and better paid, than either skill alone.",
+   "children": [
+    {
+     "title": "LLM foundations",
+     "note": "",
+     "children": [
+      {
+       "title": "How LLMs work: tokens, context window, sampling",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/llm-foundations/how-llms-work-tokens-context-window-samp"
+      },
+      {
+       "title": "Choosing a model: quality, speed, cost",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/llm-foundations/choosing-a-model-quality-speed-cost"
+      },
+      {
+       "title": "Prompt engineering",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/llm-foundations/prompt-engineering"
+      },
+      {
+       "title": "Structured JSON output",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/llm-foundations/structured-json-output"
+      },
+      {
+       "title": "Streaming responses",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/llm-foundations/streaming-responses"
+      },
+      {
+       "title": "Vision and document (PDF) inputs",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/llm-foundations/vision-and-document-pdf-inputs"
+      },
+      {
+       "title": "Embeddings",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/llm-foundations/embeddings"
+      },
+      {
+       "title": "Why models hallucinate",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/llm-foundations/why-models-hallucinate"
+      }
+     ],
+     "id": "applied-ai-engineering/llm-foundations"
+    },
+    {
+     "title": "Building AI apps in .NET",
+     "note": "",
+     "children": [
+      {
+       "title": "Claude API with the official .NET SDK",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/building-with-claude-in-net/claude-api-with-the-official-net-sdk"
+      },
+      {
+       "title": "Microsoft.Extensions.AI (IChatClient)",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/building-with-claude-in-net/microsoft-extensions-ai-ichatclient"
+      },
+      {
+       "title": "Semantic Kernel",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/building-with-claude-in-net/semantic-kernel"
+      },
+      {
+       "title": "Prompt caching",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/building-with-claude-in-net/prompt-caching"
+      },
+      {
+       "title": "Batch processing",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/building-with-claude-in-net/batch-processing"
+      },
+      {
+       "title": "Errors, rate limits and retries",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/building-with-claude-in-net/errors-rate-limits-and-retries"
+      },
+      {
+       "title": "Azure OpenAI and the OpenAI API from C#",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/building-with-claude-in-net/azure-openai-and-the-openai-api-from-c"
+      },
+      {
+       "title": "Microsoft Agent Framework",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/building-with-claude-in-net/microsoft-agent-framework"
+      },
+      {
+       "title": "Function calling from ASP.NET Core",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/building-with-claude-in-net/function-calling-from-asp-net-core"
+      },
+      {
+       "title": "Semantic caching",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/building-with-claude-in-net/semantic-caching"
+      },
+      {
+       "title": "Token optimization and handling context limits",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/building-with-claude-in-net/token-optimization-and-handling-context-"
+      },
+      {
+       "title": "Temperature and other sampling settings",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/building-with-claude-in-net/temperature-and-other-sampling-settings"
+      }
+     ],
+     "id": "applied-ai-engineering/building-with-claude-in-net"
+    },
+    {
+     "title": "RAG",
+     "note": "",
+     "children": [
+      {
+       "title": "Chunking strategies",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/rag/chunking-strategies"
+      },
+      {
+       "title": "Embeddings and vector stores",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/rag/embeddings-and-vector-stores"
+      },
+      {
+       "title": "Hybrid search and re-ranking",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/rag/hybrid-search-and-re-ranking"
+      },
+      {
+       "title": "Contextual retrieval",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/rag/contextual-retrieval"
+      },
+      {
+       "title": "Citations and grounding",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/rag/citations-and-grounding"
+      },
+      {
+       "title": "Permission-aware retrieval",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/rag/permission-aware-retrieval"
+      },
+      {
+       "title": "Evaluating RAG (recall, faithfulness)",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/rag/evaluating-rag-recall-faithfulness"
+      },
+      {
+       "title": "Metadata filtering",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/rag/metadata-filtering"
+      },
+      {
+       "title": "Semantic ranking",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/rag/semantic-ranking"
+      },
+      {
+       "title": "Retrieval optimization",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/rag/retrieval-optimization"
+      },
+      {
+       "title": "Azure AI Search as the vector store",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/rag/azure-ai-search-as-the-vector-store"
+      }
+     ],
+     "id": "applied-ai-engineering/rag"
+    },
+    {
+     "title": "Agents and tools",
+     "note": "",
+     "children": [
+      {
+       "title": "Tool use / function calling",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/agents-and-tools/tool-use-function-calling"
+      },
+      {
+       "title": "Workflows vs agents",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/agents-and-tools/workflows-vs-agents"
+      },
+      {
+       "title": "Orchestrator-worker and evaluator-optimizer patterns",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/agents-and-tools/orchestrator-worker-and-evaluator-optimi"
+      },
+      {
+       "title": "Model Context Protocol (MCP) servers in C#",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/agents-and-tools/model-context-protocol-mcp-servers-in-c"
+      },
+      {
+       "title": "Memory and state",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/agents-and-tools/memory-and-state"
+      },
+      {
+       "title": "Multi-agent systems and their risks",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/agents-and-tools/multi-agent-systems-and-their-risks"
+      },
+      {
+       "title": "Human approval before risky actions",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/agents-and-tools/human-approval-before-risky-actions"
+      },
+      {
+       "title": "Planning: breaking a goal into tasks",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/agents-and-tools/planning-breaking-a-goal-into-tasks"
+      },
+      {
+       "title": "Agent evaluation",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/agents-and-tools/agent-evaluation"
+      }
+     ],
+     "id": "applied-ai-engineering/agents-and-tools"
+    },
+    {
+     "title": "Production AI",
+     "note": "",
+     "children": [
+      {
+       "title": "Evals and regression suites",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/production-ai/evals-and-regression-suites"
+      },
+      {
+       "title": "Prompt injection and data-leak defences",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/production-ai/prompt-injection-and-data-leak-defences"
+      },
+      {
+       "title": "PII handling and compliance",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/production-ai/pii-handling-and-compliance"
+      },
+      {
+       "title": "Cost per request and model routing",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/production-ai/cost-per-request-and-model-routing"
+      },
+      {
+       "title": "Latency budgets",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/production-ai/latency-budgets"
+      },
+      {
+       "title": "AI observability: traces, tokens, quality",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/production-ai/ai-observability-traces-tokens-quality"
+      },
+      {
+       "title": "Fallback strategies when the model fails",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/production-ai/fallback-strategies-when-the-model-fails"
+      },
+      {
+       "title": "Groundedness and hallucination detection",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/production-ai/groundedness-and-hallucination-detection"
+      }
+     ],
+     "id": "applied-ai-engineering/production-ai"
+    },
+    {
+     "title": "AI-assisted development",
+     "note": "",
+     "children": [
+      {
+       "title": "Claude Code and Copilot workflows",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/ai-assisted-development/claude-code-and-copilot-workflows"
+      },
+      {
+       "title": "Reviewing AI-generated code",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/ai-assisted-development/reviewing-ai-generated-code"
+      },
+      {
+       "title": "Repo instructions (CLAUDE.md)",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/ai-assisted-development/repo-instructions-claude-md"
+      },
+      {
+       "title": "Measuring time saved",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-engineering/ai-assisted-development/measuring-time-saved"
+      }
+     ],
+     "id": "applied-ai-engineering/ai-assisted-development"
+    }
+   ],
+   "id": "applied-ai-engineering"
+  },
+  {
+   "title": "Applied AI depth",
+   "note": "This is what separates an Applied AI Engineer from a developer who calls an API.",
+   "children": [
+    {
+     "title": "Evaluation science",
+     "note": "",
+     "children": [
+      {
+       "title": "Golden datasets built from real user questions",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/evaluation-science/golden-datasets-built-from-real-user-que"
+      },
+      {
+       "title": "LLM-as-judge and its biases",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/evaluation-science/llm-as-judge-and-its-biases"
+      },
+      {
+       "title": "Human review rubrics",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/evaluation-science/human-review-rubrics"
+      },
+      {
+       "title": "Offline evals vs online A/B tests",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/evaluation-science/offline-evals-vs-online-a-b-tests"
+      },
+      {
+       "title": "Statistical significance basics for AI changes",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/evaluation-science/statistical-significance-basics-for-ai-c"
+      },
+      {
+       "title": "Tracking quality per release in CI",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/evaluation-science/tracking-quality-per-release-in-ci"
+      }
+     ],
+     "id": "applied-ai-depth/evaluation-science"
+    },
+    {
+     "title": "LLMOps",
+     "note": "",
+     "children": [
+      {
+       "title": "Prompt versioning and a prompt registry",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/llmops/prompt-versioning-and-a-prompt-registry"
+      },
+      {
+       "title": "Pinning model versions and planning migrations",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/llmops/pinning-model-versions-and-planning-migr"
+      },
+      {
+       "title": "Feature flags for prompts and models",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/llmops/feature-flags-for-prompts-and-models"
+      },
+      {
+       "title": "OpenTelemetry GenAI traces (tokens, latency, tool calls)",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/llmops/opentelemetry-genai-traces-tokens-latenc"
+      },
+      {
+       "title": "User feedback loops (thumbs up/down to dataset)",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/llmops/user-feedback-loops-thumbs-up-down-to-da"
+      },
+      {
+       "title": "Monitoring drift and quality regressions",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/llmops/monitoring-drift-and-quality-regressions"
+      }
+     ],
+     "id": "applied-ai-depth/llmops"
+    },
+    {
+     "title": "Guardrails and safety",
+     "note": "",
+     "children": [
+      {
+       "title": "Input and output filtering",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/guardrails-and-safety/input-and-output-filtering"
+      },
+      {
+       "title": "Red-teaming for prompt injection and jailbreaks",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/guardrails-and-safety/red-teaming-for-prompt-injection-and-jai"
+      },
+      {
+       "title": "Hallucination and grounding checks",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/guardrails-and-safety/hallucination-and-grounding-checks"
+      },
+      {
+       "title": "Content moderation",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/guardrails-and-safety/content-moderation"
+      },
+      {
+       "title": "Safe failure: refusals, fallbacks, human handoff",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/guardrails-and-safety/safe-failure-refusals-fallbacks-human-ha"
+      }
+     ],
+     "id": "applied-ai-depth/guardrails-and-safety"
+    },
+    {
+     "title": "Customizing models",
+     "note": "",
+     "children": [
+      {
+       "title": "Prompting vs RAG vs fine-tuning: when each wins",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/customizing-models/prompting-vs-rag-vs-fine-tuning-when-eac"
+      },
+      {
+       "title": "LoRA and parameter-efficient fine-tuning basics",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/customizing-models/lora-and-parameter-efficient-fine-tuning"
+      },
+      {
+       "title": "Distilling a big model into a small one",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/customizing-models/distilling-a-big-model-into-a-small-one"
+      },
+      {
+       "title": "Synthetic data generation and its risks",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/customizing-models/synthetic-data-generation-and-its-risks"
+      },
+      {
+       "title": "Dataset curation and labelling",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/customizing-models/dataset-curation-and-labelling"
+      }
+     ],
+     "id": "applied-ai-depth/customizing-models"
+    },
+    {
+     "title": "Local and small models",
+     "note": "",
+     "children": [
+      {
+       "title": "ONNX Runtime in .NET",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/local-and-small-models/onnx-runtime-in-net"
+      },
+      {
+       "title": "ML.NET for classic ML tasks",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/local-and-small-models/ml-net-for-classic-ml-tasks"
+      },
+      {
+       "title": "Running open models locally (Ollama, llama.cpp)",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/local-and-small-models/running-open-models-locally-ollama-llama"
+      },
+      {
+       "title": "Quantization basics",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/local-and-small-models/quantization-basics"
+      },
+      {
+       "title": "Cloud vs on-device trade-offs: cost, privacy, latency",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/local-and-small-models/cloud-vs-on-device-trade-offs-cost-priva"
+      }
+     ],
+     "id": "applied-ai-depth/local-and-small-models"
+    },
+    {
+     "title": "Multimodal and voice",
+     "note": "",
+     "children": [
+      {
+       "title": "Document understanding: OCR, tables, forms",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/multimodal-and-voice/document-understanding-ocr-tables-forms"
+      },
+      {
+       "title": "Image inputs and vision use cases",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/multimodal-and-voice/image-inputs-and-vision-use-cases"
+      },
+      {
+       "title": "Speech-to-text and text-to-speech pipelines",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/multimodal-and-voice/speech-to-text-and-text-to-speech-pipeli"
+      },
+      {
+       "title": "Realtime voice agents",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/multimodal-and-voice/realtime-voice-agents"
+      }
+     ],
+     "id": "applied-ai-depth/multimodal-and-voice"
+    },
+    {
+     "title": "ML fundamentals worth knowing",
+     "note": "",
+     "children": [
+      {
+       "title": "Train, validation and test sets",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/ml-fundamentals-worth-knowing/train-validation-and-test-sets"
+      },
+      {
+       "title": "Overfitting and generalization",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/ml-fundamentals-worth-knowing/overfitting-and-generalization"
+      },
+      {
+       "title": "Precision, recall and F1",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/ml-fundamentals-worth-knowing/precision-recall-and-f1"
+      },
+      {
+       "title": "Classification vs regression vs ranking",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/ml-fundamentals-worth-knowing/classification-vs-regression-vs-ranking"
+      },
+      {
+       "title": "Transformers and attention at a high level",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/ml-fundamentals-worth-knowing/transformers-and-attention-at-a-high-lev"
+      },
+      {
+       "title": "How embeddings capture meaning",
+       "note": "",
+       "children": [],
+       "id": "applied-ai-depth/ml-fundamentals-worth-knowing/how-embeddings-capture-meaning"
+      }
+     ],
+     "id": "applied-ai-depth/ml-fundamentals-worth-knowing"
+    }
+   ],
+   "id": "applied-ai-depth"
+  },
+  {
+   "title": "Technical leadership",
+   "note": "A Tech Lead is measured by what the team ships, not by what they write themselves.",
+   "children": [
+    {
+     "title": "Delivery",
+     "note": "",
+     "children": [
+      {
+       "title": "Breaking epics into milestones a team can ship",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/delivery/breaking-epics-into-milestones-a-team-ca"
+      },
+      {
+       "title": "Estimation, risk and buffers",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/delivery/estimation-risk-and-buffers"
+      },
+      {
+       "title": "Running planning and stand-ups that are short and useful",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/delivery/running-planning-and-stand-ups-that-are-"
+      },
+      {
+       "title": "Unblocking people quickly",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/delivery/unblocking-people-quickly"
+      },
+      {
+       "title": "Managing tech debt on purpose, with a budget",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/delivery/managing-tech-debt-on-purpose-with-a-bud"
+      }
+     ],
+     "id": "technical-leadership/delivery"
+    },
+    {
+     "title": "Technical direction",
+     "note": "",
+     "children": [
+      {
+       "title": "Coding standards, templates and golden paths",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/technical-direction/coding-standards-templates-and-golden-pa"
+      },
+      {
+       "title": "Running design reviews",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/technical-direction/running-design-reviews"
+      },
+      {
+       "title": "Architecture Decision Records for the team",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/technical-direction/architecture-decision-records-for-the-te"
+      },
+      {
+       "title": "Choosing technology with a decision matrix",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/technical-direction/choosing-technology-with-a-decision-matr"
+      },
+      {
+       "title": "Keeping the architecture simple enough for the team",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/technical-direction/keeping-the-architecture-simple-enough-f"
+      }
+     ],
+     "id": "technical-leadership/technical-direction"
+    },
+    {
+     "title": "Quality and reliability",
+     "note": "",
+     "children": [
+      {
+       "title": "Definition of done and CI quality gates",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/quality-and-reliability/definition-of-done-and-ci-quality-gates"
+      },
+      {
+       "title": "On-call rota and incident command",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/quality-and-reliability/on-call-rota-and-incident-command"
+      },
+      {
+       "title": "Blameless postmortems with real follow-ups",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/quality-and-reliability/blameless-postmortems-with-real-follow-u"
+      },
+      {
+       "title": "Agreeing SLOs with product",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/quality-and-reliability/agreeing-slos-with-product"
+      }
+     ],
+     "id": "technical-leadership/quality-and-reliability"
+    },
+    {
+     "title": "People",
+     "note": "",
+     "children": [
+      {
+       "title": "Mentoring and regular 1:1s",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/people/mentoring-and-regular-1-1s"
+      },
+      {
+       "title": "Giving clear, kind feedback",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/people/giving-clear-kind-feedback"
+      },
+      {
+       "title": "Designing the interview loop and hiring bar",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/people/designing-the-interview-loop-and-hiring-"
+      },
+      {
+       "title": "Onboarding docs so new people ship in week one",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/people/onboarding-docs-so-new-people-ship-in-we"
+      },
+      {
+       "title": "Delegating work that stretches people",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/people/delegating-work-that-stretches-people"
+      }
+     ],
+     "id": "technical-leadership/people"
+    },
+    {
+     "title": "Stakeholders",
+     "note": "",
+     "children": [
+      {
+       "title": "Explaining technical trade-offs in business terms",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/stakeholders/explaining-technical-trade-offs-in-busin"
+      },
+      {
+       "title": "Saying no with options",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/stakeholders/saying-no-with-options"
+      },
+      {
+       "title": "Writing proposals that get approved",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/stakeholders/writing-proposals-that-get-approved"
+      },
+      {
+       "title": "Working closely with product managers and designers",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/stakeholders/working-closely-with-product-managers-an"
+      }
+     ],
+     "id": "technical-leadership/stakeholders"
+    },
+    {
+     "title": "AI in the team",
+     "note": "",
+     "children": [
+      {
+       "title": "An AI usage policy for code and data",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/ai-in-the-team/an-ai-usage-policy-for-code-and-data"
+      },
+      {
+       "title": "Rolling out Claude Code or Copilot to the team",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/ai-in-the-team/rolling-out-claude-code-or-copilot-to-th"
+      },
+      {
+       "title": "Measuring real impact, not hype",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/ai-in-the-team/measuring-real-impact-not-hype"
+      },
+      {
+       "title": "Review rules for AI-generated pull requests",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/ai-in-the-team/review-rules-for-ai-generated-pull-reque"
+      },
+      {
+       "title": "Owning prompts and evals like code",
+       "note": "",
+       "children": [],
+       "id": "technical-leadership/ai-in-the-team/owning-prompts-and-evals-like-code"
+      }
+     ],
+     "id": "technical-leadership/ai-in-the-team"
+    }
+   ],
+   "id": "technical-leadership"
+  },
+  {
+   "title": "Principal-level scope",
+   "note": "Principal engineers set direction for many teams and are judged on business outcomes.",
+   "children": [
+    {
+     "title": "Strategy",
+     "note": "",
+     "children": [
+      {
+       "title": "A multi-year technical vision people can follow",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/strategy/a-multi-year-technical-vision-people-can"
+      },
+      {
+       "title": "Build vs buy vs partner decisions",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/strategy/build-vs-buy-vs-partner-decisions"
+      },
+      {
+       "title": "Platform strategy across teams",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/strategy/platform-strategy-across-teams"
+      },
+      {
+       "title": "AI strategy: where AI adds value and where it doesn't",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/strategy/ai-strategy-where-ai-adds-value-and-wher"
+      },
+      {
+       "title": "Retiring systems and saying what not to build",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/strategy/retiring-systems-and-saying-what-not-to-"
+      }
+     ],
+     "id": "principal-level-scope/strategy"
+    },
+    {
+     "title": "Architecture across teams",
+     "note": "",
+     "children": [
+      {
+       "title": "Context maps across many domains",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/architecture-across-teams/context-maps-across-many-domains"
+      },
+      {
+       "title": "Reference architectures and paved roads",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/architecture-across-teams/reference-architectures-and-paved-roads"
+      },
+      {
+       "title": "Legacy modernization with the strangler fig pattern",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/architecture-across-teams/legacy-modernization-with-the-strangler-"
+      },
+      {
+       "title": ".NET Framework to modern .NET migrations",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/architecture-across-teams/net-framework-to-modern-net-migrations"
+      },
+      {
+       "title": "Org-wide API and event standards",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/architecture-across-teams/org-wide-api-and-event-standards"
+      }
+     ],
+     "id": "principal-level-scope/architecture-across-teams"
+    },
+    {
+     "title": "Influence without authority",
+     "note": "",
+     "children": [
+      {
+       "title": "Running an RFC process",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/influence-without-authority/running-an-rfc-process"
+      },
+      {
+       "title": "Architecture review board that helps instead of blocks",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/influence-without-authority/architecture-review-board-that-helps-ins"
+      },
+      {
+       "title": "Writing that changes decisions",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/influence-without-authority/writing-that-changes-decisions"
+      },
+      {
+       "title": "Aligning several teams on one plan",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/influence-without-authority/aligning-several-teams-on-one-plan"
+      }
+     ],
+     "id": "principal-level-scope/influence-without-authority"
+    },
+    {
+     "title": "Business and cost",
+     "note": "",
+     "children": [
+      {
+       "title": "Unit economics of a product",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/business-and-cost/unit-economics-of-a-product"
+      },
+      {
+       "title": "Cloud cost and FinOps practice",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/business-and-cost/cloud-cost-and-finops-practice"
+      },
+      {
+       "title": "AI cost models: token budgets per feature",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/business-and-cost/ai-cost-models-token-budgets-per-feature"
+      },
+      {
+       "title": "Vendor evaluation and contract basics",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/business-and-cost/vendor-evaluation-and-contract-basics"
+      }
+     ],
+     "id": "principal-level-scope/business-and-cost"
+    },
+    {
+     "title": "Risk, security and governance",
+     "note": "",
+     "children": [
+      {
+       "title": "Threat modeling (STRIDE)",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/risk-security-and-governance/threat-modeling-stride"
+      },
+      {
+       "title": "Security architecture reviews",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/risk-security-and-governance/security-architecture-reviews"
+      },
+      {
+       "title": "Compliance basics: SOC 2, ISO 27001, GDPR, India's DPDP Act",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/risk-security-and-governance/compliance-basics-soc-2-iso-27001-gdpr-i"
+      },
+      {
+       "title": "AI governance: EU AI Act risk levels, ISO/IEC 42001, NIST AI RMF",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/risk-security-and-governance/ai-governance-eu-ai-act-risk-levels-iso-"
+      },
+      {
+       "title": "Audit trails for AI decisions",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/risk-security-and-governance/audit-trails-for-ai-decisions"
+      }
+     ],
+     "id": "principal-level-scope/risk-security-and-governance"
+    },
+    {
+     "title": "Engineering effectiveness",
+     "note": "",
+     "children": [
+      {
+       "title": "DORA metrics and developer productivity",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/engineering-effectiveness/dora-metrics-and-developer-productivity"
+      },
+      {
+       "title": "Platform engineering and internal developer platforms",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/engineering-effectiveness/platform-engineering-and-internal-develo"
+      },
+      {
+       "title": "Raising the hiring bar across the org",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/engineering-effectiveness/raising-the-hiring-bar-across-the-org"
+      }
+     ],
+     "id": "principal-level-scope/engineering-effectiveness"
+    },
+    {
+     "title": "External presence",
+     "note": "",
+     "children": [
+      {
+       "title": "Conference talks and meetups",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/external-presence/conference-talks-and-meetups"
+      },
+      {
+       "title": "Leading an open-source project",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/external-presence/leading-an-open-source-project"
+      },
+      {
+       "title": "A technical blog people cite",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/external-presence/a-technical-blog-people-cite"
+      },
+      {
+       "title": "Being the go-to expert in one area",
+       "note": "",
+       "children": [],
+       "id": "principal-level-scope/external-presence/being-the-go-to-expert-in-one-area"
+      }
+     ],
+     "id": "principal-level-scope/external-presence"
+    }
+   ],
+   "id": "principal-level-scope"
+  },
+  {
+   "title": "Senior and remote work skills",
+   "note": "",
+   "children": [
+    {
+     "title": "Communication",
+     "note": "",
+     "children": [
+      {
+       "title": "Clear written English: design docs and PR descriptions",
+       "note": "",
+       "children": [],
+       "id": "senior-and-remote-work-skills/communication/clear-written-english-design-docs-and-pr"
+      },
+      {
+       "title": "Async communication across time zones",
+       "note": "",
+       "children": [],
+       "id": "senior-and-remote-work-skills/communication/async-communication-across-time-zones"
+      },
+      {
+       "title": "Running demos and status updates",
+       "note": "",
+       "children": [],
+       "id": "senior-and-remote-work-skills/communication/running-demos-and-status-updates"
+      }
+     ],
+     "id": "senior-and-remote-work-skills/communication"
+    },
+    {
+     "title": "Leadership",
+     "note": "",
+     "children": [
+      {
+       "title": "Mentoring and code review",
+       "note": "",
+       "children": [],
+       "id": "senior-and-remote-work-skills/leadership/mentoring-and-code-review"
+      },
+      {
+       "title": "Owning a service in production",
+       "note": "",
+       "children": [],
+       "id": "senior-and-remote-work-skills/leadership/owning-a-service-in-production"
+      },
+      {
+       "title": "Estimation and trade-off discussions",
+       "note": "",
+       "children": [],
+       "id": "senior-and-remote-work-skills/leadership/estimation-and-trade-off-discussions"
+      },
+      {
+       "title": "Writing ADRs and RFCs",
+       "note": "",
+       "children": [],
+       "id": "senior-and-remote-work-skills/leadership/writing-adrs-and-rfcs"
+      }
+     ],
+     "id": "senior-and-remote-work-skills/leadership"
+    },
+    {
+     "title": "Getting hired",
+     "note": "",
+     "children": [
+      {
+       "title": "GitHub profile with pinned projects",
+       "note": "",
+       "children": [],
+       "id": "senior-and-remote-work-skills/getting-hired/github-profile-with-pinned-projects"
+      },
+      {
+       "title": "LinkedIn headline: Senior .NET AI Engineer",
+       "note": "",
+       "children": [],
+       "id": "senior-and-remote-work-skills/getting-hired/linkedin-headline-senior-net-ai-engineer"
+      },
+      {
+       "title": "Project deep-dive story for interviews",
+       "note": "",
+       "children": [],
+       "id": "senior-and-remote-work-skills/getting-hired/project-deep-dive-story-for-interviews"
+      },
+      {
+       "title": "Behavioural answers with STAR",
+       "note": "",
+       "children": [],
+       "id": "senior-and-remote-work-skills/getting-hired/behavioural-answers-with-star"
+      },
+      {
+       "title": "Salary negotiation for remote roles",
+       "note": "",
+       "children": [],
+       "id": "senior-and-remote-work-skills/getting-hired/salary-negotiation-for-remote-roles"
+      }
+     ],
+     "id": "senior-and-remote-work-skills/getting-hired"
+    }
+   ],
+   "id": "senior-and-remote-work-skills"
+  }
+ ],
+ "projects": [
+  {
+   "title": "Priority 1: Enterprise Document Intelligence (RAG)",
+   "note": "Shows: RAG, vector search, document processing, Azure OpenAI and enterprise architecture.",
+   "children": [
+    {
+     "title": "ASP.NET Core API + React or Blazor front end",
+     "note": "",
+     "children": [],
+     "id": "projects/chat-with-company-documents-rag-saas/asp-net-core-api-react-or-blazor-front-e"
+    },
+    {
+     "title": "PostgreSQL + pgvector (or Azure AI Search) hybrid search",
+     "note": "",
+     "children": [],
+     "id": "projects/chat-with-company-documents-rag-saas/postgresql-pgvector-or-azure-ai-search-h"
+    },
+    {
+     "title": "Multi-tenant with row-level security",
+     "note": "",
+     "children": [],
+     "id": "projects/chat-with-company-documents-rag-saas/multi-tenant-with-row-level-security"
+    },
+    {
+     "title": "Citations and permission-aware retrieval",
+     "note": "",
+     "children": [],
+     "id": "projects/chat-with-company-documents-rag-saas/citations-and-permission-aware-retrieval"
+    },
+    {
+     "title": "Eval suite with a score you track",
+     "note": "",
+     "children": [],
+     "id": "projects/chat-with-company-documents-rag-saas/eval-suite-with-a-score-you-track"
+    },
+    {
+     "title": "Deployed on Azure Container Apps with Bicep + GitHub Actions",
+     "note": "",
+     "children": [],
+     "id": "projects/chat-with-company-documents-rag-saas/deployed-on-azure-container-apps-with-bi"
+    },
+    {
+     "title": "Upload PDFs and extract their text",
+     "note": "",
+     "children": [],
+     "id": "projects/chat-with-company-documents-rag-saas/upload-pdfs-and-extract-their-text"
+    },
+    {
+     "title": "Chunk documents and generate embeddings",
+     "note": "",
+     "children": [],
+     "id": "projects/chat-with-company-documents-rag-saas/chunk-documents-and-generate-embeddings"
+    },
+    {
+     "title": "Store vectors in Azure AI Search",
+     "note": "",
+     "children": [],
+     "id": "projects/chat-with-company-documents-rag-saas/store-vectors-in-azure-ai-search"
+    },
+    {
+     "title": "Retrieve with hybrid search and metadata filters",
+     "note": "",
+     "children": [],
+     "id": "projects/chat-with-company-documents-rag-saas/retrieve-with-hybrid-search-and-metadata"
+    },
+    {
+     "title": "Answer with Azure OpenAI and show source citations",
+     "note": "",
+     "children": [],
+     "id": "projects/chat-with-company-documents-rag-saas/answer-with-azure-openai-and-show-source"
+    },
+    {
+     "title": "Production-ready: retries, caching, Key Vault, managed identity, Application Insights",
+     "note": "",
+     "children": [],
+     "id": "projects/chat-with-company-documents-rag-saas/production-ready-retries-caching-key-vau"
+    },
+    {
+     "title": "RAG evaluation suite",
+     "note": "",
+     "children": [],
+     "id": "projects/chat-with-company-documents-rag-saas/rag-evaluation-suite"
+    }
+   ],
+   "id": "projects/chat-with-company-documents-rag-saas"
+  },
+  {
+   "title": "Priority 2: JobPilot AI (agents)",
+   "note": "Shows: AI agents, tool calling, multi-step workflows and MCP. Your existing JobPilot repo is the starting point.",
+   "children": [
+    {
+     "title": "Agent orchestrator in ASP.NET Core",
+     "note": "",
+     "children": [],
+     "id": "projects/priority-2-jobpilot-ai-agents/agent-orchestrator-in-asp-net-core"
+    },
+    {
+     "title": "Job agent: discover and analyse job listings",
+     "note": "",
+     "children": [],
+     "id": "projects/priority-2-jobpilot-ai-agents/job-agent-discover-and-analyse-job-listi"
+    },
+    {
+     "title": "Resume agent: tailored resume suggestions",
+     "note": "",
+     "children": [],
+     "id": "projects/priority-2-jobpilot-ai-agents/resume-agent-tailored-resume-suggestions"
+    },
+    {
+     "title": "Skill agent: skill-gap analysis and match scores",
+     "note": "",
+     "children": [],
+     "id": "projects/priority-2-jobpilot-ai-agents/skill-agent-skill-gap-analysis-and-match"
+    },
+    {
+     "title": "Interview question generation",
+     "note": "",
+     "children": [],
+     "id": "projects/priority-2-jobpilot-ai-agents/interview-question-generation"
+    },
+    {
+     "title": "Application tracking (SQL, Azure AI Search, Redis)",
+     "note": "",
+     "children": [],
+     "id": "projects/priority-2-jobpilot-ai-agents/application-tracking-sql-azure-ai-search"
+    },
+    {
+     "title": "MCP server exposing the tools",
+     "note": "",
+     "children": [],
+     "id": "projects/priority-2-jobpilot-ai-agents/mcp-server-exposing-the-tools"
+    },
+    {
+     "title": "Human approval before anything is sent",
+     "note": "",
+     "children": [],
+     "id": "projects/priority-2-jobpilot-ai-agents/human-approval-before-anything-is-sent"
+    }
+   ],
+   "id": "projects/priority-2-jobpilot-ai-agents"
+  },
+  {
+   "title": "Priority 3: AI Interview Coach (InterviewPilot)",
+   "note": "Shows: Blazor + ASP.NET Core, AI interview simulation, answer evaluation, follow-ups and analytics. You already have most of this.",
+   "children": [
+    {
+     "title": "Blazor + Clean Architecture + DDD state machine",
+     "note": "",
+     "children": [],
+     "id": "projects/interviewpilot-ai-interview-coach/blazor-clean-architecture-ddd-state-mach"
+    },
+    {
+     "title": "Claude explanations with caching",
+     "note": "",
+     "children": [],
+     "id": "projects/interviewpilot-ai-interview-coach/claude-explanations-with-caching"
+    },
+    {
+     "title": "RAG over uploaded references with citations",
+     "note": "",
+     "children": [],
+     "id": "projects/interviewpilot-ai-interview-coach/rag-over-uploaded-references-with-citati"
+    },
+    {
+     "title": "Learning plans and progress tracking",
+     "note": "",
+     "children": [],
+     "id": "projects/interviewpilot-ai-interview-coach/learning-plans-and-progress-tracking"
+    },
+    {
+     "title": "Unit and integration tests in CI",
+     "note": "",
+     "children": [],
+     "id": "projects/interviewpilot-ai-interview-coach/unit-and-integration-tests-in-ci"
+    },
+    {
+     "title": "Architecture diagram and demo video in the README",
+     "note": "",
+     "children": [],
+     "id": "projects/interviewpilot-ai-interview-coach/architecture-diagram-and-demo-video-in-t"
+    }
+   ],
+   "id": "projects/interviewpilot-ai-interview-coach"
+  },
+  {
+   "title": "Optional: Agentic support desk",
+   "note": "Shows: agents, safety and production thinking.",
+   "children": [
+    {
+     "title": "Agent with tools: look up orders, refund, escalate",
+     "note": "",
+     "children": [],
+     "id": "projects/agentic-support-desk/agent-with-tools-look-up-orders-refund-e"
+    },
+    {
+     "title": "Human approval before risky actions",
+     "note": "",
+     "children": [],
+     "id": "projects/agentic-support-desk/human-approval-before-risky-actions"
+    },
+    {
+     "title": "MCP server in C# exposing your tools",
+     "note": "",
+     "children": [],
+     "id": "projects/agentic-support-desk/mcp-server-in-c-exposing-your-tools"
+    },
+    {
+     "title": "Semantic Kernel or Microsoft.Extensions.AI",
+     "note": "",
+     "children": [],
+     "id": "projects/agentic-support-desk/semantic-kernel-or-microsoft-extensions-"
+    },
+    {
+     "title": "OpenTelemetry traces for every agent step",
+     "note": "",
+     "children": [],
+     "id": "projects/agentic-support-desk/opentelemetry-traces-for-every-agent-ste"
+    },
+    {
+     "title": "Cost and latency dashboard",
+     "note": "",
+     "children": [],
+     "id": "projects/agentic-support-desk/cost-and-latency-dashboard"
+    }
+   ],
+   "id": "projects/agentic-support-desk"
+  },
+  {
+   "title": "Optional: Event-driven e-commerce microservices",
+   "note": "Shows: system design and distributed systems at senior level.",
+   "children": [
+    {
+     "title": "Orders, Payments, Inventory, Notifications services",
+     "note": "",
+     "children": [],
+     "id": "projects/event-driven-e-commerce-microservices/orders-payments-inventory-notifications-"
+    },
+    {
+     "title": "Kafka or Service Bus with outbox and saga",
+     "note": "",
+     "children": [],
+     "id": "projects/event-driven-e-commerce-microservices/kafka-or-service-bus-with-outbox-and-sag"
+    },
+    {
+     "title": "PostgreSQL + MongoDB + Redis where each fits",
+     "note": "",
+     "children": [],
+     "id": "projects/event-driven-e-commerce-microservices/postgresql-mongodb-redis-where-each-fits"
+    },
+    {
+     "title": "API gateway (YARP) and gRPC between services",
+     "note": "",
+     "children": [],
+     "id": "projects/event-driven-e-commerce-microservices/api-gateway-yarp-and-grpc-between-servic"
+    },
+    {
+     "title": "Kubernetes (AKS) with Helm and autoscaling",
+     "note": "",
+     "children": [],
+     "id": "projects/event-driven-e-commerce-microservices/kubernetes-aks-with-helm-and-autoscaling"
+    },
+    {
+     "title": "Load test results and a resilience demo",
+     "note": "",
+     "children": [],
+     "id": "projects/event-driven-e-commerce-microservices/load-test-results-and-a-resilience-demo"
+    }
+   ],
+   "id": "projects/event-driven-e-commerce-microservices"
+  },
+  {
+   "title": "Optional: Real-time collaboration app",
+   "note": "Shows: real-time and scaling skills.",
+   "children": [
+    {
+     "title": "SignalR with a Redis backplane",
+     "note": "",
+     "children": [],
+     "id": "projects/real-time-collaboration-app/signalr-with-a-redis-backplane"
+    },
+    {
+     "title": "Presence and live cursors",
+     "note": "",
+     "children": [],
+     "id": "projects/real-time-collaboration-app/presence-and-live-cursors"
+    },
+    {
+     "title": "Conflict handling",
+     "note": "",
+     "children": [],
+     "id": "projects/real-time-collaboration-app/conflict-handling"
+    },
+    {
+     "title": "Scales across multiple instances",
+     "note": "",
+     "children": [],
+     "id": "projects/real-time-collaboration-app/scales-across-multiple-instances"
+    }
+   ],
+   "id": "projects/real-time-collaboration-app"
+  },
+  {
+   "title": "Optional: Open-source .NET library or tool",
+   "note": "Shows: code quality others can depend on.",
+   "children": [
+    {
+     "title": "A focused NuGet package (for example a Claude or RAG helper)",
+     "note": "",
+     "children": [],
+     "id": "projects/open-source-net-library-or-tool/a-focused-nuget-package-for-example-a-cl"
+    },
+    {
+     "title": "Docs, samples and versioning",
+     "note": "",
+     "children": [],
+     "id": "projects/open-source-net-library-or-tool/docs-samples-and-versioning"
+    },
+    {
+     "title": "Benchmarks with BenchmarkDotNet",
+     "note": "",
+     "children": [],
+     "id": "projects/open-source-net-library-or-tool/benchmarks-with-benchmarkdotnet"
+    },
+    {
+     "title": "CI publishing to NuGet",
+     "note": "",
+     "children": [],
+     "id": "projects/open-source-net-library-or-tool/ci-publishing-to-nuget"
+    }
+   ],
+   "id": "projects/open-source-net-library-or-tool"
+  },
+  {
+   "title": "Lead-level evidence",
+   "note": "Shows you can lead, decide and communicate, not only code.",
+   "children": [
+    {
+     "title": "Publish a design doc or RFC for one of your projects",
+     "note": "",
+     "children": [],
+     "id": "projects/lead-level-evidence/publish-a-design-doc-or-rfc-for-one-of-y"
+    },
+    {
+     "title": "Write an ADR log for InterviewPilot",
+     "note": "",
+     "children": [],
+     "id": "projects/lead-level-evidence/write-an-adr-log-for-interviewpilot"
+    },
+    {
+     "title": "An eval dashboard showing AI quality over releases",
+     "note": "",
+     "children": [],
+     "id": "projects/lead-level-evidence/an-eval-dashboard-showing-ai-quality-ove"
+    },
+    {
+     "title": "A case study: modernizing a legacy .NET app (before and after numbers)",
+     "note": "",
+     "children": [],
+     "id": "projects/lead-level-evidence/a-case-study-modernizing-a-legacy-net-ap"
+    },
+    {
+     "title": "A blog post on a production incident and what you changed",
+     "note": "",
+     "children": [],
+     "id": "projects/lead-level-evidence/a-blog-post-on-a-production-incident-and"
+    }
+   ],
+   "id": "projects/lead-level-evidence"
+  }
+ ]
+}

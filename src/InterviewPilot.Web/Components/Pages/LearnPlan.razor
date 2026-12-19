@@ -1,0 +1,256 @@
+@page "/learn/{PlanId}"
+@rendermode InteractiveServer
+@using InterviewPilot.Application.Interfaces
+@using InterviewPilot.Application.Models
+@using InterviewPilot.Application.Services
+@implements IDisposable
+@inject ILearningCatalog Catalog
+@inject ILearningProgressStore Progress
+@inject ISourceLibrary Library
+@inject IAnswerCoach Coach
+@inject IQuestionBank Bank
+
+<PageTitle>@(plan?.Title ?? "Course")</PageTitle>
+
+<div class="container my-4" style="max-width: 950px">
+    <a href="learn" class="small">← All courses</a>
+
+    @if (plan is null)
+    {
+        <h1 class="mt-2">Course not found</h1>
+        <p>That course doesn't exist. <a href="learn">Pick one from the list.</a></p>
+    }
+    else
+    {
+        <div class="d-flex align-items-center gap-3 mt-2">
+            <span class="fs-1" aria-hidden="true">@plan.Icon</span>
+            <div>
+                <h1 class="mb-0">@plan.Title</h1>
+                <small class="text-secondary">@plan.Days.Count days · one hour a day</small>
+            </div>
+        </div>
+        <p class="text-secondary mt-2">@plan.Summary</p>
+
+        <div class="d-flex justify-content-between small text-secondary mb-1">
+            <span>@done.Count of @plan.Days.Count days done</span>
+            @if (NextDay is { } next)
+            {
+                <button class="btn btn-sm btn-primary" @onclick="() => openDay = next.Day">▶ Today: day @next.Day, @next.Title</button>
+            }
+            else
+            {
+                <span class="text-success fw-semibold">🎉 Course complete</span>
+            }
+        </div>
+        <div class="progress mb-4" role="progressbar" aria-label="Course progress" style="height: 8px">
+            <div class="progress-bar bg-success" style="width: @(100 * done.Count / Math.Max(1, plan.Days.Count))%"></div>
+        </div>
+
+        @* ---------------- References for this course ---------------- *@
+        <div class="card p-3 mb-4">
+            <label class="fw-semibold mb-2">📚 References for this course</label>
+            <ReferencePicker PlanId="@plan.Id" OnChanged="OnReferencesChanged" />
+            <small class="text-secondary d-block mt-2">Tick one or more references (or upload new ones from the dropdown). They're used when you press "Explain from my references" on a day.</small>
+        </div>
+
+        @* ---------------- Phases and days ---------------- *@
+        @for (var p = 0; p < plan.Phases.Count; p++)
+        {
+            var phase = plan.Phases[p];
+            var phaseIndex = p;
+            var phaseDays = plan.Days.Where(d => d.Phase == phaseIndex).ToList();
+            <div class="card mb-3 shadow-sm">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between flex-wrap gap-2">
+                        <strong>@phase.Name</strong>
+                        <small class="text-secondary">Days @phase.Days · @phaseDays.Count(d => done.Contains(d.Day)) of @phaseDays.Count done</small>
+                    </div>
+                    <small class="text-secondary d-block">@phase.Description</small>
+                    @if (!string.IsNullOrWhiteSpace(phase.Source))
+                    {
+                        <small class="d-block"><strong>Read:</strong> @phase.Source</small>
+                    }
+                </div>
+                <div class="list-group list-group-flush">
+                    @foreach (var day in phaseDays)
+                    {
+                        var isDone = done.Contains(day.Day);
+                        var isOpen = openDay == day.Day;
+                        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center gap-2 @(isOpen ? "active-day" : "")"
+                                aria-expanded="@(isOpen ? "true" : "false")" @onclick="() => openDay = isOpen ? null : day.Day">
+                            <span>
+                                <span class="day-check @(isDone ? "done" : "")" aria-hidden="true">@(isDone ? "✓" : day.Day.ToString())</span>
+                                <span class="ms-2">Day @day.Day: @day.Title</span>
+                            </span>
+                            <small class="text-secondary text-nowrap">@day.Reference</small>
+                        </button>
+
+                        @if (isOpen)
+                        {
+                            <div class="list-group-item day-panel">
+                                <div class="row g-3 small">
+                                    <div class="col-md-6"><strong>📖 Learn (about 25 minutes):</strong> @day.Learn</div>
+                                    <div class="col-md-6"><strong>✍️ Practise (about 35 minutes):</strong> @day.Practice</div>
+                                </div>
+
+                                @if (day.Lesson is { } lesson)
+                                {
+                                    <div class="lesson mt-3">
+                                        <p>@((MarkupString)lesson.IntroHtml)</p>
+                                        @foreach (var part in lesson.Parts)
+                                        {
+                                            <h6 class="mt-3">@part.Title</h6>
+                                            <p class="mb-2">@((MarkupString)part.Html)</p>
+                                            @if (!string.IsNullOrWhiteSpace(part.Code))
+                                            {
+                                                <pre class="code-block mb-1"><code>@part.Code</code></pre>
+                                            }
+                                            @if (!string.IsNullOrWhiteSpace(part.Output))
+                                            {
+                                                <div class="small text-secondary">Output</div>
+                                                <pre class="lesson-output mb-2">@part.Output</pre>
+                                            }
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(lesson.MistakeHtml))
+                                        {
+                                            <div class="alert alert-warning small mt-3 mb-0"><strong>Common mistake:</strong> @((MarkupString)lesson.MistakeHtml)</div>
+                                        }
+                                    </div>
+                                }
+
+                                <div class="d-flex flex-wrap gap-2 mt-3">
+                                    <button class="btn btn-sm @(isDone ? "btn-outline-success" : "btn-success")" @onclick="() => ToggleDoneAsync(day.Day)">
+                                        @(isDone ? "↩ Mark as not done" : "✓ Mark day done")
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-primary" @onclick="() => ExplainAsync(day, fromReferences: true)"
+                                            disabled="@(chosenRefs.Count == 0 || loadingDay == day.Day)"
+                                            title="@(chosenRefs.Count == 0 ? "Select a reference above first" : "Explain today's topic from your selected references")">
+                                        📚 Explain from my references
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary" @onclick="() => ExplainAsync(day, fromReferences: false)" disabled="@(loadingDay == day.Day)">
+                                        🤖 Teach me this lesson
+                                    </button>
+                                </div>
+
+                                @if (loadingDay == day.Day)
+                                {
+                                    <div class="d-flex align-items-center gap-2 mt-3 text-secondary small">
+                                        <div class="spinner-border spinner-border-sm" role="status"></div>
+                                        <span>Preparing today's lesson... (10 to 30 seconds the first time; saved after that)</span>
+                                    </div>
+                                }
+                                @if (errors.GetValueOrDefault(day.Day) is { } err)
+                                {
+                                    <div class="alert alert-warning small mt-3 mb-0">@err</div>
+                                }
+                                @if (lessons.GetValueOrDefault(day.Day) is { } taught)
+                                {
+                                    <div class="mt-3">
+                                        <small class="text-secondary">@taught.Label · hover <span class="jargon" tabindex="0" data-tip="Jargon words are red. Hover to see the meaning.">red</span> words for meanings</small>
+                                        <TopicSummaryView Summary="taught.Summary" Terms="taught.Terms" Passages="taught.Passages" SummaryTitle="Today's lesson" />
+                                    </div>
+                                }
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    [Parameter] public string PlanId { get; set; } = "";
+
+    private sealed record TaughtLesson(string Label, TopicSummary Summary, IReadOnlyList<JargonTerm> Terms, IReadOnlyList<SourcePassage> Passages);
+
+    private LearningPlan? plan;
+    private IReadOnlySet<int> done = new HashSet<int>();
+    private IReadOnlyList<SourceBook> references = [];
+    private readonly HashSet<string> chosenRefs = new(StringComparer.Ordinal);
+    private int? openDay;
+    private int? loadingDay;
+    private readonly Dictionary<int, TaughtLesson> lessons = [];
+    private readonly Dictionary<int, string> errors = [];
+    private readonly CancellationTokenSource cts = new();
+
+    private PlanDay? NextDay => plan?.Days.FirstOrDefault(d => !done.Contains(d.Day));
+
+    protected override async Task OnParametersSetAsync()
+    {
+        plan = Catalog.GetPlan(PlanId);
+        if (plan is null) return;
+
+        done = await Progress.GetDoneDaysAsync(plan.Id);
+        references = await Library.GetBooksAsync();
+
+        // Keep only attached references that still exist.
+        chosenRefs.Clear();
+        var existing = references.Select(r => r.Id).ToHashSet();
+        foreach (var id in await Progress.GetPlanReferencesAsync(plan.Id))
+            if (existing.Contains(id)) chosenRefs.Add(id);
+
+        openDay ??= NextDay?.Day;
+    }
+
+    private async Task ToggleDoneAsync(int day)
+    {
+        if (plan is null) return;
+        await Progress.SetDayDoneAsync(plan.Id, day, !done.Contains(day));
+        done = await Progress.GetDoneDaysAsync(plan.Id);
+
+        // Finishing a day moves on to the next one.
+        if (done.Contains(day)) openDay = NextDay?.Day ?? day;
+    }
+
+    private void OnReferencesChanged(IReadOnlyCollection<string> ids)
+    {
+        chosenRefs.Clear();
+        chosenRefs.UnionWith(ids);
+    }
+
+    private async Task ExplainAsync(PlanDay day, bool fromReferences)
+    {
+        if (plan is null) return;
+        loadingDay = day.Day;
+        errors.Remove(day.Day);
+        try
+        {
+            var topic = $"{day.Title}: {day.Learn}";
+            var context = $"{plan.Title}, day {day.Day} of {plan.Days.Count}. Reading: {day.Reference}. Practice task: {day.Practice}";
+
+            IReadOnlyList<SourcePassage> passages = [];
+            if (fromReferences)
+            {
+                passages = await Library.SearchAsync(topic, maxPassages: 8, bookIds: chosenRefs.ToList(), cancellationToken: cts.Token);
+                if (passages.Count == 0)
+                {
+                    errors[day.Day] = "Your selected references don't seem to cover this day's topic. Try \"Teach me this lesson\", or attach another reference.";
+                    return;
+                }
+            }
+
+            var summary = await Coach.TeachLessonAsync(topic, context, passages, cts.Token);
+            var label = fromReferences ? "Explained from your references" : "Taught by AI (general knowledge)";
+            lessons[day.Day] = new TaughtLesson(label, summary, JargonHighlighter.WithGlossary(summary.Jargon, Bank.Glossary), passages);
+        }
+        catch (AnswerCoachException ex)
+        {
+            errors[day.Day] = ex.Message;
+        }
+        catch (OperationCanceledException)
+        {
+            // The page closed.
+        }
+        finally
+        {
+            loadingDay = null;
+        }
+    }
+
+    public void Dispose()
+    {
+        cts.Cancel();
+        cts.Dispose();
+    }
+}

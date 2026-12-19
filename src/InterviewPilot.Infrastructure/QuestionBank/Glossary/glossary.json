@@ -1,0 +1,2380 @@
+{
+ "terms": [
+  [
+   "0.0.0.0 vs localhost",
+   "The app must listen on 0.0.0.0 inside the container to be reachable from outside"
+  ],
+  [
+   "1NF",
+   "Each column holds a single value; no lists in one cell"
+  ],
+  [
+   "2NF",
+   "Every non-key column depends on the whole composite key, not part of it"
+  ],
+  [
+   "3NF",
+   "Non-key columns depend only on the key, not on other non-key columns"
+  ],
+  [
+   "401 Unauthorized",
+   "You aren't logged in or your token is invalid"
+  ],
+  [
+   "403 Forbidden",
+   "You're logged in but not allowed to do this"
+  ],
+  [
+   "abstract class",
+   "A base class that can't be created on its own. It can hold shared code and abstract methods children must fill in."
+  ],
+  [
+   "Abstraction",
+   "A contract (usually an interface) that hides how something is done"
+  ],
+  [
+   "ACID",
+   "Atomic, Consistent, Isolated, Durable: the four guarantees of a reliable database transaction."
+  ],
+  [
+   "Acknowledgement",
+   "The consumer telling the broker \"done, delete it\""
+  ],
+  [
+   "ADO.NET",
+   "The low-level .NET database API that both build on"
+  ],
+  [
+   "agentic",
+   "AI that takes actions in steps (reads files, runs commands, calls tools) toward a goal, not just answers."
+  ],
+  [
+   "aggregate",
+   "A cluster of objects changed together as one unit through a single root object."
+  ],
+  [
+   "Aggregate function",
+   "Calculates one value from many rows"
+  ],
+  [
+   "Aggregate root",
+   "The single entry point to an aggregate that enforces its rules"
+  ],
+  [
+   "Ahead-of-Time",
+   "Compiled before running instead of during"
+  ],
+  [
+   "AKS",
+   "Azure Kubernetes Service: Kubernetes managed by Azure."
+  ],
+  [
+   "Allocation",
+   "Reserving memory for something new"
+  ],
+  [
+   "AMQP",
+   "A standard messaging protocol both can speak"
+  ],
+  [
+   "Anonymous function",
+   "A function without a declared name"
+  ],
+  [
+   "Anti-join",
+   "Finding rows with no match, such as customers with no claims"
+  ],
+  [
+   "API gateway",
+   "A single front door that routes outside requests to the right internal service."
+  ],
+  [
+   "Application Insights",
+   "Azure's application monitoring: requests, errors, dependencies, traces."
+  ],
+  [
+   "Application layer",
+   "Use cases that coordinate the domain, and the interfaces it needs"
+  ],
+  [
+   "Approval gate",
+   "A required sign-off before a stage runs"
+  ],
+  [
+   "ArrayPool<T>",
+   "A shared pool of reusable arrays so you don't allocate new big buffers"
+  ],
+  [
+   "AsEnumerable()",
+   "Switches from database-side to in-memory processing from that point on"
+  ],
+  [
+   "Assembly",
+   "The compiled .dll or .exe holding IL and metadata"
+  ],
+  [
+   "AsSplitQuery",
+   "Tells EF Core to load each related collection with a separate query instead of one giant JOIN"
+  ],
+  [
+   "async",
+   "Marks a method that can pause at 'await' without blocking the thread."
+  ],
+  [
+   "Async all the way",
+   "Using await from the controller down to the database call, with no blocking anywhere"
+  ],
+  [
+   "Asynchronous programming",
+   "Starting a slow operation and freeing the thread to do other work while you wait"
+  ],
+  [
+   "At-least-once delivery",
+   "A message may be delivered more than once, so consumers must handle duplicates"
+  ],
+  [
+   "atomic",
+   "Happens completely or not at all, with no in-between state another thread could see."
+  ],
+  [
+   "Atomicity",
+   "All steps happen or none do"
+  ],
+  [
+   "Audience (aud)",
+   "Which API the token is meant for"
+  ],
+  [
+   "authentication",
+   "Checking who you are."
+  ],
+  [
+   "authorization",
+   "Checking what you're allowed to do."
+  ],
+  [
+   "availability zone",
+   "A physically separate data centre within one Azure region."
+  ],
+  [
+   "await",
+   "Pause this method until the task finishes, freeing the thread to do other work meanwhile."
+  ],
+  [
+   "await vs messaging",
+   "C# await is async programming inside one process; it is not the same as asynchronous messaging between services"
+  ],
+  [
+   "Azure API Management",
+   "Azure's managed API gateway product"
+  ],
+  [
+   "Azure Key Vault",
+   "Azure's managed, audited store for secrets, keys and certificates"
+  ],
+  [
+   "Azure Monitor",
+   "Azure's monitoring and alerting service"
+  ],
+  [
+   "B+ tree",
+   "The balanced tree structure indexes use so searches take few steps"
+  ],
+  [
+   "Backend for Frontend (BFF)",
+   "A gateway tailored to one client type, such as mobile"
+  ],
+  [
+   "Background publisher",
+   "A worker that sends pending outbox rows to the broker and marks them done"
+  ],
+  [
+   "Backward compatibility",
+   "The new and old versions working with the same database schema and messages during the switch"
+  ],
+  [
+   "Base62",
+   "Encoding using a-z, A-Z and 0-9 (62 characters); 7 characters give about 3.5 trillion codes"
+  ],
+  [
+   "base64",
+   "A text encoding anyone can decode; not security"
+  ],
+  [
+   "Behavioural pattern",
+   "About how behaviour is chosen or delegated (Strategy)"
+  ],
+  [
+   "Bicep",
+   "Microsoft's language for describing Azure resources as code."
+  ],
+  [
+   "Big O",
+   "A way to describe how an algorithm's time or memory grows as input grows."
+  ],
+  [
+   "Blocking",
+   "A thread is stuck waiting and can't do other work"
+  ],
+  [
+   "Blocking chain",
+   "A queue of sessions waiting behind one long transaction"
+  ],
+  [
+   "BlockingCollection",
+   "Producer-consumer with blocking waits"
+  ],
+  [
+   "blue-green",
+   "Running old (blue) and new (green) versions side by side and switching all traffic at once."
+  ],
+  [
+   "Boilerplate",
+   "Repetitive setup code that doesn't add business value"
+  ],
+  [
+   "bounded context",
+   "A boundary within which a business model and its words have one clear meaning."
+  ],
+  [
+   "boxing",
+   "Wrapping a value type (like an int) inside an object on the heap. Costs memory and time."
+  ],
+  [
+   "broker",
+   "A server that receives, stores and delivers messages."
+  ],
+  [
+   "Build agent",
+   "The machine that runs the pipeline jobs"
+  ],
+  [
+   "Build vs release",
+   "Build makes the artifact; release deploys that same artifact to Dev, UAT and Production"
+  ],
+  [
+   "bulkhead",
+   "Isolating resources so one failing part can't drag down everything else."
+  ],
+  [
+   "Business capability",
+   "A self-contained business function, such as Claims or Payments"
+  ],
+  [
+   "cache",
+   "A fast store of copies of data so you don't fetch or compute it again."
+  ],
+  [
+   "Cache hit",
+   "The data was found in memory, no database trip needed"
+  ],
+  [
+   "Cache stampede",
+   "Many requests rebuild the same expired cache entry at once"
+  ],
+  [
+   "Cache-aside",
+   "Check Redis first; on a miss read the database and store the result in Redis"
+  ],
+  [
+   "Cached plan",
+   "A compiled plan SQL Server reuses to save CPU"
+  ],
+  [
+   "Call stack",
+   "The list of active method calls and their local data"
+  ],
+  [
+   "Callback",
+   "A method you pass in to be called later"
+  ],
+  [
+   "canary",
+   "Releasing to a small share of users first and watching for problems before everyone gets it."
+  ],
+  [
+   "Candidate key",
+   "Any minimal set of columns that could uniquely identify a row"
+  ],
+  [
+   "Captive dependency",
+   "A singleton holding a scoped service such as DbContext"
+  ],
+  [
+   "Captured variable",
+   "An outside variable a lambda uses; it lives as long as the lambda does"
+  ],
+  [
+   "Cardinality estimate",
+   "How many rows SQL Server expects at each step; big misses cause bad plans"
+  ],
+  [
+   "Cartesian explosion",
+   "A big JOIN repeats parent data for every child row, making results huge"
+  ],
+  [
+   "Cascading failure",
+   "One failing service causing its callers to fail too"
+  ],
+  [
+   "Change Tracker",
+   "The part of DbContext that holds those tracked entities"
+  ],
+  [
+   "change tracking",
+   "EF Core remembering loaded objects so it can work out what changed and save only that."
+  ],
+  [
+   "Channel<T>",
+   "A fast async producer-consumer pipeline"
+  ],
+  [
+   "characterization test",
+   "A test that records what existing code currently does, so you can refactor safely."
+  ],
+  [
+   "Choreography",
+   "Services react to each other's events with no central controller"
+  ],
+  [
+   "CI/CD",
+   "Continuous Integration and Continuous Delivery/Deployment: automatically building, testing and releasing code."
+  ],
+  [
+   "circuit breaker",
+   "Stops calling a failing service for a while so your app fails fast instead of hanging."
+  ],
+  [
+   "Claude Code",
+   "Anthropic's agentic coding tool that works in your repo: reads, edits, runs tests."
+  ],
+  [
+   "closure",
+   "A function that remembers variables from the place it was created, even after that place has finished running."
+  ],
+  [
+   "Cluster",
+   "A group of machines managed by Kubernetes"
+  ],
+  [
+   "clustered index",
+   "The index that decides the physical order of the table's rows. One per table."
+  ],
+  [
+   "CMD vs ENTRYPOINT",
+   "ENTRYPOINT is the fixed start command; CMD supplies default arguments you can override"
+  ],
+  [
+   "code coverage",
+   "The percentage of code lines run by your tests."
+  ],
+  [
+   "Cold start",
+   "The delay when a serverless function or container starts fresh"
+  ],
+  [
+   "Collision",
+   "Two links getting the same code; a unique constraint catches it and you generate another"
+  ],
+  [
+   "Column-family",
+   "Wide rows grouped by columns, built for huge write volumes (Cassandra)"
+  ],
+  [
+   "Command logging",
+   "EF Core logs each SQL command with its duration"
+  ],
+  [
+   "compensating",
+   "An undo action that reverses an earlier step, like refunding a payment."
+  ],
+  [
+   "Compensating transaction",
+   "A business action that reverses an earlier one, such as refund or release stock; not a database rollback"
+  ],
+  [
+   "Composite key",
+   "A key made of two or more columns, such as (EmployeeId, ProjectId)"
+  ],
+  [
+   "Concurrency token",
+   "The value EF Core compares on save to detect conflicts"
+  ],
+  [
+   "ConcurrentDictionary",
+   "Thread-safe key-value store"
+  ],
+  [
+   "ConfigMap",
+   "Kubernetes object holding non-secret settings for pods."
+  ],
+  [
+   "Connection pool",
+   "A set of reusable open connections, one pool per unique connection string"
+  ],
+  [
+   "Connection pool limit",
+   "The maximum number of open database connections; more instances means more connections"
+  ],
+  [
+   "connection pooling",
+   "Keeping database connections open and reusing them, because opening new ones is slow."
+  ],
+  [
+   "Consistency (ACID)",
+   "The transaction leaves data obeying all rules and constraints (different from CAP consistency)"
+  ],
+  [
+   "Constraint",
+   "A rule on T, such as where T : class (reference type), struct, new(), a base class, an interface, notnull or unmanaged"
+  ],
+  [
+   "Constructor injection",
+   "Dependencies are passed in as constructor parameters"
+  ],
+  [
+   "consumer group",
+   "A set of consumers sharing the work of reading a topic, each partition handled by one of them."
+  ],
+  [
+   "consumer lag",
+   "How far behind consumers are: messages written but not yet processed."
+  ],
+  [
+   "context window",
+   "The maximum amount of text an AI model can consider at once."
+  ],
+  [
+   "Contiguous memory",
+   "Items stored side by side"
+  ],
+  [
+   "Continuation",
+   "The rest of the method that runs after the awaited work completes"
+  ],
+  [
+   "Control plane",
+   "The \"brain\" that schedules work and stores desired state"
+  ],
+  [
+   "Cooperative cancellation",
+   "The running code checks the token and stops itself"
+  ],
+  [
+   "Copilot",
+   "GitHub Copilot: an AI coding assistant inside your editor."
+  ],
+  [
+   "COPY",
+   "Copies files into the image"
+  ],
+  [
+   "correlation id",
+   "An id attached to a request and passed to every service and log line so you can follow it."
+  ],
+  [
+   "CORS",
+   "Browser rule that blocks a web page from calling an API on another domain unless the API allows it."
+  ],
+  [
+   "Cost",
+   "SQL Server's internal estimate of effort, not actual time"
+  ],
+  [
+   "COUNT(*) vs COUNT(column)",
+   "COUNT(*) counts rows; COUNT(column) counts only non-NULL values"
+  ],
+  [
+   "Coupling",
+   "How strongly one piece of code depends on another; lower is better"
+  ],
+  [
+   "CPU throttling",
+   "What happens when CPU goes over the limit; the container slows down"
+  ],
+  [
+   "CQRS",
+   "Command Query Responsibility Segregation: separate code (and sometimes databases) for writing data and for reading it."
+  ],
+  [
+   "CrashLoopBackOff",
+   "Kubernetes status meaning the container keeps crashing and is being restarted with growing delays."
+  ],
+  [
+   "Creational pattern",
+   "About how objects are created (Factory)"
+  ],
+  [
+   "Cross-cutting concern",
+   "Something many classes need, such as logging, caching, metrics or retries"
+  ],
+  [
+   "Cross-platform",
+   "Runs on Windows, Linux and macOS"
+  ],
+  [
+   "Cross-shard query",
+   "A query needing data from several shards; slow and complex"
+  ],
+  [
+   "CSS Grid",
+   "CSS layout for rows and columns at the same time."
+  ],
+  [
+   "CTE",
+   "Common Table Expression: a named temporary result defined with WITH, used in the next query."
+  ],
+  [
+   "Custom attribute",
+   "Your own class deriving from Attribute"
+  ],
+  [
+   "Dapper",
+   "A small, fast library that runs your SQL and maps results to C# objects."
+  ],
+  [
+   "Data integrity",
+   "Data staying accurate and consistent"
+  ],
+  [
+   "Data ownership",
+   "Only the owning service changes its data and enforces its rules"
+  ],
+  [
+   "Data skew",
+   "Some values have far more rows than others"
+  ],
+  [
+   "Data warehouse",
+   "A central store for cross-service reporting"
+  ],
+  [
+   "DbContext",
+   "EF Core's session with the database: queries, tracks changes and saves them."
+  ],
+  [
+   "DbContext pooling",
+   "A different thing: reusing EF Core context objects"
+  ],
+  [
+   "DbUpdateConcurrencyException",
+   "EF Core's error when the row changed since you read it"
+  ],
+  [
+   "DDD",
+   "Domain-Driven Design: shaping code around the business and its language."
+  ],
+  [
+   "dead letter",
+   "A side queue or topic where messages that keep failing are parked for later inspection."
+  ],
+  [
+   "Dead-letter queue (DLQ)",
+   "Where messages go after repeatedly failing, for investigation"
+  ],
+  [
+   "deadlock",
+   "Two parties each waiting for something the other holds, so both wait forever."
+  ],
+  [
+   "Deadlock graph",
+   "A diagram of which sessions and resources were involved, captured with Extended Events"
+  ],
+  [
+   "debounce",
+   "Waiting until activity stops for a moment before acting, like searching after typing pauses."
+  ],
+  [
+   "Deep vs shallow immutability",
+   "Whether nested objects are also protected"
+  ],
+  [
+   "deferred execution",
+   "The query doesn't run when written, only when you actually loop through it or call ToList."
+  ],
+  [
+   "delegate",
+   "A variable that holds a reference to a method, so you can pass methods around like data."
+  ],
+  [
+   "DELETE",
+   "Removes chosen rows (WHERE allowed), logs each row"
+  ],
+  [
+   "denormalisation",
+   "Deliberately storing data twice to make reading faster."
+  ],
+  [
+   "DENSE_RANK",
+   "Ties share a rank with no gaps (1, 1, 2)"
+  ],
+  [
+   "dependency injection",
+   "Giving a class the objects it needs from outside (usually through its constructor) instead of it creating them."
+  ],
+  [
+   "Dependency Inversion (DIP)",
+   "High-level logic and low-level details both depend on abstractions"
+  ],
+  [
+   "Dependency rule",
+   "Inner layers never reference outer layers"
+  ],
+  [
+   "depends_on",
+   "Start order between services (not the same as waiting until a service is ready)"
+  ],
+  [
+   "Deserialization",
+   "Turning JSON text into a C# object"
+  ],
+  [
+   "Deterministic order",
+   "A unique tie-breaker so pages don't overlap or skip rows"
+  ],
+  [
+   "DI container",
+   "The part of ASP.NET Core that creates objects and supplies their dependencies automatically."
+  ],
+  [
+   "DIP vs DI",
+   "DIP is the design principle; DI is one way to implement it"
+  ],
+  [
+   "dirty read",
+   "Reading another transaction's changes before they're committed (they might be rolled back)."
+  ],
+  [
+   "Distributed cache",
+   "A cache shared by multiple app instances"
+  ],
+  [
+   "Distributed system",
+   "An app whose parts or data live on multiple computers talking over a network"
+  ],
+  [
+   "distributed tracing",
+   "Following one request as it travels through many services, with timing for each step."
+  ],
+  [
+   "DMVs",
+   "Dynamic Management Views: system views showing live sessions, waits and blocking"
+  ],
+  [
+   "DNS name",
+   "A readable name like claims-service that resolves to the right address"
+  ],
+  [
+   "Docker",
+   "The most popular tool to build and run containers."
+  ],
+  [
+   "docker-compose.yml",
+   "The file listing your services, ports, environment and dependencies"
+  ],
+  [
+   "Dockerfile",
+   "A text file with the steps to build a Docker image."
+  ],
+  [
+   "Document database",
+   "Stores JSON-like documents (MongoDB, Cosmos DB)"
+  ],
+  [
+   "Domain event",
+   "A record that something important happened, such as ClaimApproved"
+  ],
+  [
+   "Domain layer",
+   "Business entities and rules; depends on nothing"
+  ],
+  [
+   "dotnet-counters",
+   "A command-line tool showing live GC and memory stats"
+  ],
+  [
+   "DROP",
+   "Removes the whole table definition"
+  ],
+  [
+   "DTO",
+   "Data Transfer Object: a simple class used only to carry data in or out of an API."
+  ],
+  [
+   "DTO (Data Transfer Object)",
+   "A plain object used only to carry data between layers, such as an API response"
+  ],
+  [
+   "Dual-write problem",
+   "Updating the database and publishing a message as two separate steps, where one may fail"
+  ],
+  [
+   "Durability",
+   "Once committed, the data survives a crash"
+  ],
+  [
+   "Eager loading (Include)",
+   "Related data is loaded in the same query up front"
+  ],
+  [
+   "EF Core",
+   "Microsoft's ORM, letting you work with database tables as C# objects"
+  ],
+  [
+   "embedding",
+   "A list of numbers representing the meaning of a piece of text, so similar meanings are close together."
+  ],
+  [
+   "encapsulation",
+   "Hiding an object's data and only allowing changes through its own methods, which enforce the rules."
+  ],
+  [
+   "Encryption at rest",
+   "Data encrypted where it's stored"
+  ],
+  [
+   "endpoint",
+   "A URL plus HTTP method that your API answers, like GET /api/claims."
+  ],
+  [
+   "Entity",
+   "An object with an identity that persists over time (Claim with an ID)"
+  ],
+  [
+   "Entity state",
+   "Unchanged, Added, Modified or Deleted"
+  ],
+  [
+   "Estimated vs actual plan",
+   "The planned route versus what really happened when it ran"
+  ],
+  [
+   "Estimated vs actual rows",
+   "If they differ a lot, SQL Server's statistics may be wrong"
+  ],
+  [
+   "Event",
+   "A record of something meaningful that happened, named in past tense"
+  ],
+  [
+   "event loop",
+   "The mechanism that lets single-threaded JavaScript run callbacks when the main code is free."
+  ],
+  [
+   "event-driven",
+   "Services react to events (things that happened) instead of calling each other directly."
+  ],
+  [
+   "eventual consistency",
+   "Data in different places may differ briefly but will match soon."
+  ],
+  [
+   "Exception boundary",
+   "The place you translate errors, such as global exception middleware"
+  ],
+  [
+   "Exchange (RabbitMQ)",
+   "Receives messages and routes them to queues by rules"
+  ],
+  [
+   "Exclusive (X) lock",
+   "Taken for writing"
+  ],
+  [
+   "execution plan",
+   "The step-by-step method the database chose to run your query."
+  ],
+  [
+   "EXISTS vs IN",
+   "EXISTS checks whether a match exists; IN compares to a list. Beware NOT IN with NULLs, which can return nothing; prefer NOT EXISTS"
+  ],
+  [
+   "Expiry (exp)",
+   "When the token stops being valid"
+  ],
+  [
+   "exponential backoff",
+   "Waiting longer between each retry: 1s, 2s, 4s, 8s."
+  ],
+  [
+   "EXPOSE",
+   "Documents which port the app listens on"
+  ],
+  [
+   "expression tree",
+   "Code represented as data that a library (like EF Core) can read and translate into SQL."
+  ],
+  [
+   "Expression<Func<T,bool>>",
+   "The type that makes a lambda an expression tree instead of a compiled delegate"
+  ],
+  [
+   "Extended Events",
+   "SQL Server's lightweight event tracing tool"
+  ],
+  [
+   "Fallback",
+   "A backup answer, such as cached data, when the main service is down"
+  ],
+  [
+   "Feature-based structure",
+   "Organising code by business feature (Claims, Payments) rather than by technical layer"
+  ],
+  [
+   "Filter",
+   "Code that runs before or after controller actions, for example logging or validation"
+  ],
+  [
+   "Finalizer",
+   "A last-resort cleanup method the GC may run; slow, and rarely needed"
+  ],
+  [
+   "Fire-and-forget",
+   "Starting work and not waiting for or checking its result"
+  ],
+  [
+   "flexbox",
+   "CSS layout for arranging items in one row or column."
+  ],
+  [
+   "foreign key",
+   "A column that points to the primary key of another table, linking them."
+  ],
+  [
+   "Fragmentation",
+   "Free memory broken into small gaps so big objects don't fit"
+  ],
+  [
+   "FROM",
+   "The base image to start from"
+  ],
+  [
+   "Functional requirement",
+   "What the system must do (create a short link, redirect)"
+  ],
+  [
+   "garbage collector",
+   "The part of .NET that automatically frees memory used by objects nothing refers to any more."
+  ],
+  [
+   "Garbage Collector (GC)",
+   "The .NET feature that finds objects nobody uses and frees their memory"
+  ],
+  [
+   "Gateway API",
+   "The newer, more powerful successor to Ingress"
+  ],
+  [
+   "Generic repository",
+   "One IRepository<T> with Add/Get/Update/Delete for everything; often too generic to help"
+  ],
+  [
+   "generics",
+   "Code written once that works with any type, like List<T>, while keeping type safety."
+  ],
+  [
+   "GetHashCode",
+   "The number hash-based collections (HashSet, Dictionary) use to find items; it must agree with your equality logic"
+  ],
+  [
+   "Graph database",
+   "Stores nodes and relationships (Neo4j)"
+  ],
+  [
+   "grounding",
+   "Making AI answer from trusted sources (your documents or database) instead of memory."
+  ],
+  [
+   "gRPC",
+   "A fast, binary way for services to call each other, using HTTP/2 and Protobuf contracts."
+  ],
+  [
+   "Half-open",
+   "Circuit-breaker state where a few test calls are allowed through to see if the service recovered"
+  ],
+  [
+   "hallucination",
+   "When an AI states something false with confidence."
+  ],
+  [
+   "Hash function",
+   "Turns an input into a number; one-way, unlike encryption"
+  ],
+  [
+   "Hash ring",
+   "The imaginary circle used by consistent hashing"
+  ],
+  [
+   "Header.Payload.Signature",
+   "The three parts of a JWT"
+  ],
+  [
+   "Health check",
+   "Confirms a service is actually working, which discovery alone doesn't"
+  ],
+  [
+   "heap",
+   "The big memory area where objects live. The garbage collector cleans it."
+  ],
+  [
+   "Helm chart",
+   "A package of Kubernetes YAML templates with configurable values"
+  ],
+  [
+   "high availability",
+   "Staying up even when parts of the system fail."
+  ],
+  [
+   "hoisting",
+   "JavaScript moving declarations to the top of their scope before running code."
+  ],
+  [
+   "hook",
+   "A React function starting with 'use' that adds features like state or effects to a component."
+  ],
+  [
+   "Host and path routing",
+   "Routing by domain or URL path, such as /claims or /policy"
+  ],
+  [
+   "Hosted service (BackgroundService)",
+   "A long-running background worker inside an ASP.NET Core app"
+  ],
+  [
+   "Hot path",
+   "The operation that gets the most traffic, which you optimise first"
+  ],
+  [
+   "HPA",
+   "Horizontal Pod Autoscaler: adds or removes pods automatically based on load."
+  ],
+  [
+   "HttpContext.User",
+   "Where ASP.NET Core stores who the current user is"
+  ],
+  [
+   "HTTPS",
+   "HTTP encrypted with TLS so nobody can read or change traffic in between."
+  ],
+  [
+   "HybridCache",
+   ".NET's built-in cache with stampede protection"
+  ],
+  [
+   "IaaS",
+   "Infrastructure as a Service: rent virtual machines; you manage the OS."
+  ],
+  [
+   "IAsyncDisposable",
+   "Asynchronous cleanup, for example flushing a stream before closing"
+  ],
+  [
+   "Idempotency",
+   "Doing an operation twice has the same result as doing it once"
+  ],
+  [
+   "idempotency key",
+   "A unique id the client sends with a request so the server can recognise and ignore a repeat of the same request."
+  ],
+  [
+   "idempotent",
+   "Doing it twice has the same effect as doing it once. DELETE /claims/5 twice still leaves claim 5 deleted."
+  ],
+  [
+   "Idempotent consumer",
+   "Processing the same message twice has the same effect as once"
+  ],
+  [
+   "IDOR",
+   "Insecure Direct Object Reference: accessing someone else's data by changing an ID"
+  ],
+  [
+   "IHttpClientFactory",
+   "The recommended way to create HttpClient in .NET; manages connections and plugs in resilience policies"
+  ],
+  [
+   "IL (Intermediate Language)",
+   "CPU-independent instructions produced by the C# compiler"
+  ],
+  [
+   "Image scanning",
+   "Checking images for known vulnerabilities"
+  ],
+  [
+   "ImagePullBackOff",
+   "Kubernetes can't pull the image (wrong name or tag, or no registry permission)"
+  ],
+  [
+   "immutable",
+   "Cannot be changed after it's created. To 'change' it you make a new copy. Strings and records are immutable."
+  ],
+  [
+   "INCLUDE",
+   "Adds extra columns to the leaf of a nonclustered index without making them part of the key"
+  ],
+  [
+   "infrastructure as code",
+   "Describing servers and cloud resources in files (Bicep, Terraform) instead of clicking in a portal."
+  ],
+  [
+   "Infrastructure layer",
+   "Technical details: EF Core, SQL, email, payment gateways"
+  ],
+  [
+   "Ingress",
+   "Kubernetes rules for routing outside HTTP traffic to services."
+  ],
+  [
+   "Ingress controller",
+   "The component, such as NGINX or Application Gateway, that actually applies Ingress rules"
+  ],
+  [
+   "inheritance",
+   "A class getting the members of a parent class and adding or changing behaviour."
+  ],
+  [
+   "init accessor",
+   "A property that can only be set while the object is being created"
+  ],
+  [
+   "Input formatter",
+   "The component that reads the request body and deserializes it"
+  ],
+  [
+   "integration test",
+   "A test of several parts working together, like the API with a real database."
+  ],
+  [
+   "Interceptor",
+   "A hook that runs around every EF Core command, useful for timing or auditing"
+  ],
+  [
+   "interface",
+   "A contract: a list of methods a class promises to provide, with no (or little) code of its own."
+  ],
+  [
+   "Interface Segregation (ISP)",
+   "Don't force classes to implement methods they don't need"
+  ],
+  [
+   "Invalidation",
+   "Removing or updating cache entries when the source data changes"
+  ],
+  [
+   "IServiceScopeFactory",
+   "Lets a singleton create a short-lived scope to safely get scoped services"
+  ],
+  [
+   "Isolation",
+   "Concurrent transactions don't see each other's half-finished work"
+  ],
+  [
+   "isolation level",
+   "How much one transaction can see of others running at the same time."
+  ],
+  [
+   "Issuer (iss)",
+   "Who created the token, your identity provider"
+  ],
+  [
+   "JIT (Just-In-Time) compiler",
+   "Converts IL to native code at runtime, method by method when first called"
+  ],
+  [
+   "jitter",
+   "A small random delay added to retries so many clients don't retry at exactly the same moment."
+  ],
+  [
+   "JSON",
+   "A simple text format for data: { \"name\": \"Sam\" }."
+  ],
+  [
+   "JWT",
+   "JSON Web Token: a signed string holding facts about the user, sent with each API call to prove who they are."
+  ],
+  [
+   "JWT (JSON Web Token)",
+   "A signed token carrying user details that an API can verify"
+  ],
+  [
+   "Kafka",
+   "A distributed system that stores streams of events as an ordered log that many consumers can read."
+  ],
+  [
+   "KEDA",
+   "Kubernetes Event-Driven Autoscaling: scales pods based on queue length, Kafka lag and other events."
+  ],
+  [
+   "Kestrel",
+   "The fast, cross-platform web server built into ASP.NET Core."
+  ],
+  [
+   "Key affinity",
+   "The same key always handled by the same server"
+  ],
+  [
+   "Key column order",
+   "An index on (CustomerId, ClaimStatus) helps queries filtering by CustomerId, or by both, but not by ClaimStatus alone"
+  ],
+  [
+   "Key lookup",
+   "After using a nonclustered index, going back to the clustered index to fetch missing columns; expensive when repeated many times"
+  ],
+  [
+   "Key lookup cost",
+   "Many seeks plus lookups can cost more than one scan"
+  ],
+  [
+   "Key Vault",
+   "Azure's safe for secrets, keys and certificates."
+  ],
+  [
+   "Key-value store",
+   "Stores a value under a key (Redis)"
+  ],
+  [
+   "KQL",
+   "Kusto Query Language: the query language for Azure logs."
+  ],
+  [
+   "kubectl rollout status",
+   "Waits and reports whether a deployment succeeded"
+  ],
+  [
+   "kubectl rollout undo",
+   "The command to roll a Kubernetes Deployment back"
+  ],
+  [
+   "Kubernetes",
+   "A system that runs and manages containers across many machines: scheduling, restarting, scaling."
+  ],
+  [
+   "Kubernetes Service",
+   "A stable name and virtual IP in front of a changing set of pods"
+  ],
+  [
+   "lambda",
+   "A short inline function, like x => x * 2."
+  ],
+  [
+   "latency",
+   "The time a request takes to get a response."
+  ],
+  [
+   "Layer caching",
+   "Each instruction is a cached layer; copying the .csproj and restoring before copying the code makes rebuilds faster"
+  ],
+  [
+   "Layers",
+   "Deployment (Docker, Kubernetes, AKS), Database (SQL Server, EF Core, Dapper), Runtime (C#, CLR, GC, async/await)"
+  ],
+  [
+   "Lazy loading",
+   "Related data is fetched automatically the moment you touch it (one query per touch)"
+  ],
+  [
+   "Least privilege",
+   "Give each identity only the access it needs"
+  ],
+  [
+   "legacy",
+   "Older software still in use, often hard to change."
+  ],
+  [
+   "Limit",
+   "The maximum a container may use"
+  ],
+  [
+   "Linked token",
+   "A token that cancels when any of several sources cancels, for example user disconnect or a timeout"
+  ],
+  [
+   "LINQ",
+   "Language Integrated Query: C# syntax to filter, sort and shape collections or database data, like Where and Select."
+  ],
+  [
+   "Liskov Substitution (LSP)",
+   "A derived class must keep the promises of its base class"
+  ],
+  [
+   "List search",
+   "O(n)"
+  ],
+  [
+   "liveness probe",
+   "A health check; if it fails, Kubernetes restarts the container."
+  ],
+  [
+   "LLM",
+   "Large Language Model: an AI trained on huge amounts of text that generates text and code."
+  ],
+  [
+   "load balancer",
+   "Spreads incoming traffic across several servers."
+  ],
+  [
+   "Local transaction",
+   "A normal database transaction inside one service"
+  ],
+  [
+   "Logical reads",
+   "How many data pages SQL Server read from memory; a good measure of query cost"
+  ],
+  [
+   "LOH (Large Object Heap)",
+   "Area for big objects, collected only with Gen 2"
+  ],
+  [
+   "Lost update",
+   "One user's save silently overwrites another's"
+  ],
+  [
+   "LTS (Long-Term Support)",
+   "Even-numbered .NET releases supported for 3 years"
+  ],
+  [
+   "Managed code",
+   "Code run under the CLR's control"
+  ],
+  [
+   "Managed control plane",
+   "Azure operates the Kubernetes \"brain\" for you"
+  ],
+  [
+   "Managed heap",
+   "Memory the GC looks after"
+  ],
+  [
+   "managed identity",
+   "An identity Azure gives your app so it can access other Azure services without passwords."
+  ],
+  [
+   "Materialise",
+   "Actually run the query and load results (ToList, ToArray, First, Count)"
+  ],
+  [
+   "Max page size",
+   "A server-side cap so nobody requests a million rows"
+  ],
+  [
+   "Max Pool Size",
+   "The pool's upper limit (default 100)"
+  ],
+  [
+   "MCP",
+   "Model Context Protocol: a standard way to connect AI assistants to tools and data sources."
+  ],
+  [
+   "MediatR",
+   "A .NET library that sends a request object to the one handler for it, used to implement CQRS."
+  ],
+  [
+   "memoization",
+   "Remembering a result so it isn't recalculated when inputs haven't changed."
+  ],
+  [
+   "Memory grant",
+   "Memory SQL Server reserves for sorts and hashes"
+  ],
+  [
+   "Message broker",
+   "Middleware that stores and delivers messages (Service Bus, RabbitMQ)"
+  ],
+  [
+   "Message queue",
+   "A store of messages so work can be processed later, for example Azure Service Bus"
+  ],
+  [
+   "Message settlement",
+   "Completing, abandoning or dead-lettering a message in Service Bus"
+  ],
+  [
+   "Metadata",
+   "Information about types stored in the assembly"
+  ],
+  [
+   "Method signature",
+   "A method's parameter and return types"
+  ],
+  [
+   "Metrics",
+   "Numbers over time, such as request rate, error rate and latency"
+  ],
+  [
+   "Micro-ORM",
+   "A lightweight mapper like Dapper"
+  ],
+  [
+   "microservices",
+   "An architecture where an app is split into small, independent services, each doing one business job."
+  ],
+  [
+   "Microsoft Entra ID",
+   "Microsoft's cloud identity service for sign-in and access (formerly Azure Active Directory)."
+  ],
+  [
+   "Microsoft.Extensions.Http.Resilience",
+   "The .NET package adding retry, circuit breaker and timeout to HttpClient (built on Polly)"
+  ],
+  [
+   "microtask",
+   "A high-priority queued callback (promise continuation) that runs before timers."
+  ],
+  [
+   "middleware",
+   "A step in ASP.NET Core's request pipeline that can inspect or change the request and response."
+  ],
+  [
+   "migration",
+   "A versioned script that changes the database schema (tables and columns) step by step."
+  ],
+  [
+   "mock",
+   "A fake object that stands in for a real dependency in tests."
+  ],
+  [
+   "Model validation",
+   "Checking the filled object against rules like [Required] or [Range]"
+  ],
+  [
+   "Modular monolith",
+   "One deployable app with strongly separated internal modules"
+  ],
+  [
+   "Modulo hashing",
+   "server = hash(key) % N; changing N remaps almost every key"
+  ],
+  [
+   "Monitoring",
+   "What tells you which layer is responsible"
+  ],
+  [
+   "monolith",
+   "An application built and deployed as one single unit."
+  ],
+  [
+   "mTLS",
+   "Both sides of a connection prove identity with certificates"
+  ],
+  [
+   "multi-stage",
+   "A Dockerfile that builds in one big image and copies only the result into a small final image."
+  ],
+  [
+   "Multi-tenant SaaS",
+   "One application serving many customer organisations"
+  ],
+  [
+   "Multicast delegate",
+   "One delegate invoking several methods"
+  ],
+  [
+   "mutable",
+   "Can be changed after it's created, like a List you can add to."
+  ],
+  [
+   "N+1",
+   "A performance bug: one query for a list, then one more query for each item in it."
+  ],
+  [
+   "Native AOT",
+   "Compiles to machine code at publish time, with no JIT at runtime"
+  ],
+  [
+   "Navigation property",
+   "A property linking to related data, such as Shipment.Items"
+  ],
+  [
+   "Network partition",
+   "A network failure that splits nodes into groups that can't communicate"
+  ],
+  [
+   "Node pool",
+   "A group of nodes with the same machine size in AKS"
+  ],
+  [
+   "Non-functional requirement",
+   "How well it must do it (latency, availability, security, scale)"
+  ],
+  [
+   "Non-generic collection",
+   "Old collections like ArrayList that store everything as object, so every int gets boxed"
+  ],
+  [
+   "Non-repeatable read",
+   "Reading the same row twice in one transaction and getting different values"
+  ],
+  [
+   "Nonclustered index",
+   "Holds key values plus a pointer (row locator) to the full row"
+  ],
+  [
+   "normalization",
+   "Organising tables to avoid storing the same data twice."
+  ],
+  [
+   "NULL",
+   "\"No value\"; what unmatched columns show in outer joins"
+  ],
+  [
+   "NULL in aggregates",
+   "Most aggregates ignore NULLs"
+  ],
+  [
+   "OAuth 2.0",
+   "A standard for giving an app limited access to an API on your behalf, using tokens instead of your password."
+  ],
+  [
+   "observability",
+   "How well you can understand what a system is doing from its logs, metrics and traces."
+  ],
+  [
+   "offset",
+   "A message's position number within a Kafka partition."
+  ],
+  [
+   "Offset pagination",
+   "Skip(page × size).Take(size); simple but slow for deep pages"
+  ],
+  [
+   "offshore",
+   "The team working from another country, often India, for a foreign client."
+  ],
+  [
+   "onshore",
+   "The team or client located in the client's own country."
+  ],
+  [
+   "OOMKilled",
+   "The container was killed for exceeding its memory limit"
+  ],
+  [
+   "OpenID Connect",
+   "A layer on top of OAuth 2.0 that handles logging in and says who the user is."
+  ],
+  [
+   "OpenID Connect (OIDC)",
+   "Adds login and user identity on top of OAuth 2.0"
+  ],
+  [
+   "OpenTelemetry",
+   "An open standard and set of libraries for collecting traces, metrics and logs."
+  ],
+  [
+   "OperationCanceledException",
+   "The exception thrown when work stops because of cancellation"
+  ],
+  [
+   "optimistic concurrency",
+   "Assume conflicts are rare: don't lock, but check on save whether someone else changed the row."
+  ],
+  [
+   "OPTIMIZE FOR",
+   "Compile the plan for a chosen representative value"
+  ],
+  [
+   "OPTION (RECOMPILE)",
+   "Compile a fresh plan every run (costs CPU)"
+  ],
+  [
+   "Orchestration",
+   "A central coordinator tells each service what to do next and tracks state"
+  ],
+  [
+   "orchestrator",
+   "A system that automatically places, starts, restarts and scales containers."
+  ],
+  [
+   "ORDER BY inside OVER",
+   "Order within each group"
+  ],
+  [
+   "ORM",
+   "Object-Relational Mapper: a library that converts between database rows and C# objects so you don't write all the SQL."
+  ],
+  [
+   "outbox",
+   "A table where events are saved in the same transaction as data, then published reliably by a background worker."
+  ],
+  [
+   "Outbox table",
+   "A table in your service's database holding events waiting to be published"
+  ],
+  [
+   "OVER()",
+   "Marks a function as a window function"
+  ],
+  [
+   "Ownership",
+   "Whoever creates or owns a resource is responsible for disposing it"
+  ],
+  [
+   "p95",
+   "95th percentile: 95% of requests are faster than this time."
+  ],
+  [
+   "PaaS",
+   "Platform as a Service: deploy your code; the provider manages servers."
+  ],
+  [
+   "Pagination",
+   "Returning results one page at a time"
+  ],
+  [
+   "parameterised",
+   "SQL where values are passed separately (@id) instead of glued into the text, which blocks SQL injection."
+  ],
+  [
+   "Partial failure",
+   "Some steps succeeded and others didn't"
+  ],
+  [
+   "partition",
+   "A slice of a Kafka topic. Each is an ordered log; partitions allow parallel processing."
+  ],
+  [
+   "PARTITION BY",
+   "Splits rows into groups, such as per customer"
+  ],
+  [
+   "Partition tolerance (P)",
+   "The system keeps running even when nodes can't talk to each other"
+  ],
+  [
+   "Partitioning",
+   "Splitting one big table into partitions (for example by year) inside one database; helps archiving, maintenance and partition elimination. Different from sharding, which spreads data across servers"
+  ],
+  [
+   "Partitioning vs sharding",
+   "Partitioning splits a dataset into parts; sharding puts those parts on different servers"
+  ],
+  [
+   "peek-lock",
+   "Service Bus receive mode: the message is locked while you work and only deleted when you say Complete."
+  ],
+  [
+   "Pending",
+   "The pod can't be scheduled (not enough resources, or constraints)"
+  ],
+  [
+   "pessimistic",
+   "Lock the data while you work on it so nobody else can change it."
+  ],
+  [
+   "Phantom read",
+   "Re-running a query and new matching rows appear"
+  ],
+  [
+   "Pipeline behaviour",
+   "Code that runs around every handler, used for validation, logging or timing"
+  ],
+  [
+   "PKCE",
+   "An extra security step in the login flow for browser and mobile apps that stops stolen codes being used."
+  ],
+  [
+   "Plan caching",
+   "SQL Server may reuse a procedure's compiled plan"
+  ],
+  [
+   "Plan forcing",
+   "Telling SQL Server to always use a specific known-good plan"
+  ],
+  [
+   "Plan regression",
+   "A query getting slower because its plan changed"
+  ],
+  [
+   "pod",
+   "The smallest unit in Kubernetes: one or more containers running together."
+  ],
+  [
+   "poison message",
+   "A message that always fails processing, no matter how many retries."
+  ],
+  [
+   "polymorphism",
+   "The same method call doing different things depending on the actual object type."
+  ],
+  [
+   "Pool exhaustion",
+   "All connections in use; new requests wait and time out"
+  ],
+  [
+   "Port mapping",
+   "-p 8080:8080 maps a host port to a container port"
+  ],
+  [
+   "Presentation layer",
+   "The API controllers or UI"
+  ],
+  [
+   "primary key",
+   "The column that uniquely identifies each row in a table."
+  ],
+  [
+   "Problem Details",
+   "The standard JSON error format for HTTP APIs (RFC 9457)"
+  ],
+  [
+   "ProblemDetails",
+   "A standard JSON format for describing API errors."
+  ],
+  [
+   "Projection (Select)",
+   "Picking only the fields you need into a new object"
+  ],
+  [
+   "promise",
+   "A JavaScript object representing a value that will be ready later (or an error)."
+  ],
+  [
+   "prompt",
+   "The instructions and context you give an AI model."
+  ],
+  [
+   "prop drilling",
+   "Passing props down through many components that don't need them just to reach a deep child."
+  ],
+  [
+   "props",
+   "Inputs passed into a React component by its parent; read-only."
+  ],
+  [
+   "Protobuf",
+   "Protocol Buffers: a compact binary data format with a defined schema, used by gRPC."
+  ],
+  [
+   "Protocol Buffers (Protobuf)",
+   "A compact binary format with a .proto contract file"
+  ],
+  [
+   "Queue",
+   "One message goes to one consumer"
+  ],
+  [
+   "race condition",
+   "A bug where the result depends on which thread happens to run first."
+  ],
+  [
+   "RAG",
+   "Retrieval-Augmented Generation: searching your data first and giving the results to the AI to answer from."
+  ],
+  [
+   "RANK",
+   "Ties share a rank and leave gaps (1, 1, 3)"
+  ],
+  [
+   "rate limiting",
+   "Capping how many requests a user can make in a time window, to protect the system."
+  ],
+  [
+   "RCA",
+   "Root Cause Analysis: finding the real underlying reason a problem happened."
+  ],
+  [
+   "RCSI",
+   "Read Committed Snapshot Isolation: Read Committed using row versions so readers don't block writers"
+  ],
+  [
+   "RDBMS",
+   "Relational Database Management System: stores data in related tables"
+  ],
+  [
+   "Reachable",
+   "An object can still be accessed from a root such as a static field, a local variable or a CPU register"
+  ],
+  [
+   "READ COMMITTED",
+   "The default; no dirty reads"
+  ],
+  [
+   "Read model",
+   "A query-optimised copy of data, updated from events"
+  ],
+  [
+   "Read replica",
+   "A copy of the database that serves reads; it can lag behind the primary (replication lag)"
+  ],
+  [
+   "READ UNCOMMITTED",
+   "Allows dirty reads (what NOLOCK does)"
+  ],
+  [
+   "Read-your-writes",
+   "A guarantee that you at least see your own changes straight away"
+  ],
+  [
+   "readiness probe",
+   "A check whether a pod can take traffic; if not, traffic is sent elsewhere."
+  ],
+  [
+   "readonly",
+   "A field that can only be set at declaration or in the constructor"
+  ],
+  [
+   "rebalance",
+   "Kafka reassigning partitions among consumers when one joins or leaves."
+  ],
+  [
+   "Rebalancing",
+   "Moving data between shards as they grow unevenly"
+  ],
+  [
+   "reconciliation",
+   "React comparing old and new virtual DOM to decide what to update."
+  ],
+  [
+   "reconciliation job",
+   "A scheduled check comparing your records with another system's to catch mismatches."
+  ],
+  [
+   "record struct",
+   "A value-type record"
+  ],
+  [
+   "Redis",
+   "A very fast in-memory data store, often used as a shared cache."
+  ],
+  [
+   "Redundancy",
+   "The same data stored in several places"
+  ],
+  [
+   "ref struct",
+   "A stack-only type like Span; can't be stored in a class field or used across await"
+  ],
+  [
+   "refactor",
+   "Improving code's structure without changing what it does."
+  ],
+  [
+   "Reference equality",
+   "Two variables point to the exact same object"
+  ],
+  [
+   "Reference semantics",
+   "Assignment shares the same object (classes, arrays, delegates, strings)"
+  ],
+  [
+   "reference type",
+   "A type whose variable holds an address pointing to the object (class, string, array). Copying it copies the address, so both point to the same object."
+  ],
+  [
+   "refresh token",
+   "A long-lived token used to get a new short-lived access token without logging in again."
+  ],
+  [
+   "Refresh-ahead",
+   "Refreshing hot entries before they expire"
+  ],
+  [
+   "regression",
+   "A bug where something that used to work breaks after a change."
+  ],
+  [
+   "Relational",
+   "Tables linked by keys"
+  ],
+  [
+   "REPEATABLE READ",
+   "Rows you've read can't change until you finish; phantoms still possible"
+  ],
+  [
+   "Replica",
+   "A copy of data on another server"
+  ],
+  [
+   "ReplicaSet",
+   "Kubernetes object that ensures a set number of identical pods exist."
+  ],
+  [
+   "Replication lag",
+   "The delay before a change reaches a replica"
+  ],
+  [
+   "Repository",
+   "A class that wraps data access for one kind of entity, such as IClaimRepository"
+  ],
+  [
+   "repository pattern",
+   "A class that hides data access behind simple methods like GetById and Add."
+  ],
+  [
+   "Representative parameters",
+   "Real-world values, not toy ones, when you reproduce a query"
+  ],
+  [
+   "Request",
+   "The CPU and memory Kubernetes reserves when placing a pod"
+  ],
+  [
+   "Request coalescing",
+   "Only one request recomputes a missing key; the others wait and share its result"
+  ],
+  [
+   "Request pipeline",
+   "The ordered chain of middleware a request travels through"
+  ],
+  [
+   "resource group",
+   "An Azure folder for related resources managed together."
+  ],
+  [
+   "Resource-level authorization",
+   "Checking that this specific record belongs to this user"
+  ],
+  [
+   "Response aggregation",
+   "The gateway calls several services and returns one combined response"
+  ],
+  [
+   "REST",
+   "A style of API design using URLs for resources, HTTP verbs for actions and standard status codes."
+  ],
+  [
+   "Restart loop",
+   "Kubernetes restarting a healthy app again and again because of a bad probe"
+  ],
+  [
+   "Retry",
+   "Trying again after a temporary failure"
+  ],
+  [
+   "Retry amplification",
+   "Retries at several layers multiply (3 retries × 3 layers = 27 calls)"
+  ],
+  [
+   "Retry budget",
+   "A cap on what share of traffic may be retries"
+  ],
+  [
+   "Retry storm",
+   "Many clients retrying together and overloading a service that's already struggling"
+  ],
+  [
+   "Reverse proxy",
+   "A server that forwards client requests to backend servers"
+  ],
+  [
+   "Rollback",
+   "Returning to the previous version"
+  ],
+  [
+   "rolling update",
+   "Replacing old pods with new ones a few at a time so the app stays up."
+  ],
+  [
+   "Routing key",
+   "The label an exchange uses to decide where a message goes"
+  ],
+  [
+   "ROW_NUMBER",
+   "1, 2, 3, 4 with no ties"
+  ],
+  [
+   "rowversion",
+   "A SQL Server column that changes automatically on every update; used as a version check, not a timestamp"
+  ],
+  [
+   "RPC (Remote Procedure Call)",
+   "Calling a function on another machine as if it were local"
+  ],
+  [
+   "RPO",
+   "Recovery Point Objective: how much data (in time) you can afford to lose."
+  ],
+  [
+   "RTO",
+   "Recovery Time Objective: how long the system may be down after a disaster."
+  ],
+  [
+   "RUN",
+   "Runs a command while building the image (such as dotnet restore or dotnet publish)"
+  ],
+  [
+   "Running but not Ready",
+   "The readiness probe is failing"
+  ],
+  [
+   "SaaS",
+   "Software as a Service: a ready-made app you just use."
+  ],
+  [
+   "saga",
+   "A sequence of local transactions across services, with undo steps (compensations) if a later step fails."
+  ],
+  [
+   "Saga state",
+   "The saved progress of the workflow, so it can resume after a crash"
+  ],
+  [
+   "SARGable",
+   "A condition the database can use an index for. Wrapping a column in a function usually breaks this."
+  ],
+  [
+   "scalability",
+   "The ability to handle more load by adding resources."
+  ],
+  [
+   "Scalar function",
+   "Returns a single value"
+  ],
+  [
+   "scale out",
+   "Adding more instances (machines or pods)."
+  ],
+  [
+   "scale up",
+   "Making one machine bigger (more CPU or memory)."
+  ],
+  [
+   "Scan",
+   "Reads all or a large part of the index"
+  ],
+  [
+   "schema",
+   "The structure of a database or message: tables, columns, types."
+  ],
+  [
+   "schema registry",
+   "A service that stores message formats and checks new versions stay compatible."
+  ],
+  [
+   "scoped",
+   "A DI lifetime: one instance per HTTP request."
+  ],
+  [
+   "Secrets Store CSI driver",
+   "A common way to mount Key Vault secrets into AKS pods"
+  ],
+  [
+   "Seek",
+   "Navigates the B+ tree to specific keys"
+  ],
+  [
+   "Selectivity",
+   "How few rows a value matches; high selectivity makes a good index key"
+  ],
+  [
+   "semantic HTML",
+   "Using tags that describe meaning (nav, main, article) instead of generic divs."
+  ],
+  [
+   "semantic search",
+   "Searching by meaning rather than exact words."
+  ],
+  [
+   "SERIALIZABLE",
+   "Strongest locking; blocks phantoms with range locks; least concurrency"
+  ],
+  [
+   "serverless",
+   "You run code without managing servers; you pay only when it runs."
+  ],
+  [
+   "Service",
+   "A stable name and IP in front of changing pods"
+  ],
+  [
+   "Service boundary",
+   "Where one service's responsibility ends and another's begins"
+  ],
+  [
+   "Service Bus",
+   "Azure's managed message broker with queues and publish/subscribe topics."
+  ],
+  [
+   "service connection",
+   "Stored, controlled credentials that let an Azure DevOps pipeline access Azure, a registry or a cluster."
+  ],
+  [
+   "service discovery",
+   "How services find each other's current network address automatically."
+  ],
+  [
+   "Service registration",
+   "Telling the container which class to use for which interface, and its lifetime"
+  ],
+  [
+   "Shard",
+   "One database holding a slice of the data"
+  ],
+  [
+   "Shard key",
+   "The value used to route a record to its shard, such as TenantId"
+  ],
+  [
+   "Shared (S) lock",
+   "Taken for reading"
+  ],
+  [
+   "Short-circuit",
+   "A middleware returns a response itself and doesn't call the next step"
+  ],
+  [
+   "Sidecar",
+   "A helper container in the same pod, such as a log shipper or proxy"
+  ],
+  [
+   "Signature",
+   "A cryptographic stamp proving nobody changed the token"
+  ],
+  [
+   "Single Responsibility (SRP)",
+   "One class, one reason to change"
+  ],
+  [
+   "singleton",
+   "Only one instance for the whole application."
+  ],
+  [
+   "SLA",
+   "Service Level Agreement: the promised uptime or response time to a client."
+  ],
+  [
+   "Software architecture",
+   "The overall structure of an app and how its parts talk"
+  ],
+  [
+   "SOLID",
+   "Five design principles for maintainable object-oriented code."
+  ],
+  [
+   "Spill",
+   "A sort or hash that ran out of memory and wrote to tempdb (slow)"
+  ],
+  [
+   "SQL injection",
+   "An attack where user input is treated as SQL code. Prevented with parameters."
+  ],
+  [
+   "SSMS",
+   "SQL Server Management Studio, where you view plans"
+  ],
+  [
+   "STAR",
+   "Situation, Task, Action, Result: a structure for answering experience questions."
+  ],
+  [
+   "State machine",
+   "Compiler-generated code that remembers where the method paused"
+  ],
+  [
+   "Stateless",
+   "The server keeps no user data in its own memory between requests, so any instance can serve any request"
+  ],
+  [
+   "stored procedure",
+   "Saved SQL code in the database that you call by name."
+  ],
+  [
+   "strangler fig",
+   "Replacing an old system gradually by routing feature after feature to new code until the old one can be removed."
+  ],
+  [
+   "Streaming",
+   "Sending a continuous flow of messages instead of one request and one response"
+  ],
+  [
+   "String interning",
+   ".NET keeps one shared copy of identical literal strings to save memory"
+  ],
+  [
+   "StringBuilder",
+   "A class with an internal buffer you can append to without creating a new string each time"
+  ],
+  [
+   "Structural equality",
+   "Two objects count as equal because their contents match"
+  ],
+  [
+   "Structural pattern",
+   "About how objects are composed (Decorator)"
+  ],
+  [
+   "Structured logging",
+   "Logs as key-value data, searchable by field"
+  ],
+  [
+   "Summary table",
+   "A table holding pre-calculated totals"
+  ],
+  [
+   "Surrogate key",
+   "An artificial ID (identity number or GUID) rather than a business value like a name"
+  ],
+  [
+   "SynchronizationContext",
+   "The rule for where code resumes after await, for example the UI thread in desktop apps"
+  ],
+  [
+   "Synchronous chain",
+   "A calls B which calls C which calls D; any one failing or slowing breaks the whole request"
+  ],
+  [
+   "Synchronous completion",
+   "The result is already available, so nothing actually has to wait"
+  ],
+  [
+   "Table scan",
+   "Reading the whole table"
+  ],
+  [
+   "Table-valued function",
+   "Returns a table you can query"
+  ],
+  [
+   "Tag vs digest",
+   "A tag (v1.2, latest) can be moved; a digest (sha256:...) always points to exactly one image"
+  ],
+  [
+   "Target framework",
+   "The .NET version a project is built for"
+  ],
+  [
+   "Task",
+   "An object representing work that will finish in the future"
+  ],
+  [
+   "Task.Run",
+   "Queues CPU work onto a thread-pool thread"
+  ],
+  [
+   "TDD",
+   "Test-Driven Development: write a failing test first, then the code to pass it."
+  ],
+  [
+   "Temp table",
+   "A real table in tempdb for the session"
+  ],
+  [
+   "tempdb",
+   "SQL Server's shared scratch database"
+  ],
+  [
+   "Temporal coupling",
+   "Both services must be up at the same moment for the call to work"
+  ],
+  [
+   "thread",
+   "A path of execution the CPU runs. Each one costs memory, so we reuse them."
+  ],
+  [
+   "thread pool",
+   "A shared set of ready-made threads that .NET reuses for tasks instead of creating new ones."
+  ],
+  [
+   "Thread-pool starvation",
+   "All worker threads are busy or blocked, so new requests queue up"
+  ],
+  [
+   "thread-safe",
+   "Works correctly even when many threads use it at the same time."
+  ],
+  [
+   "throttle",
+   "Running something at most once per time interval."
+  ],
+  [
+   "throughput",
+   "How much work gets done per second."
+  ],
+  [
+   "throw; vs throw ex;",
+   "throw; rethrows and keeps the original stack trace; throw ex; resets it and loses where the error came from"
+  ],
+  [
+   "Timeout",
+   "The maximum time you'll wait for a response"
+  ],
+  [
+   "topic",
+   "A named stream or channel of messages."
+  ],
+  [
+   "Topic + subscriptions",
+   "One message goes to every subscriber"
+  ],
+  [
+   "ToQueryString()",
+   "Prints the SQL a LINQ query will produce, without running it"
+  ],
+  [
+   "Trade-off",
+   "Gaining one benefit means accepting a downside"
+  ],
+  [
+   "transaction",
+   "A group of database changes that succeed or fail together."
+  ],
+  [
+   "transient",
+   "A DI lifetime: a new instance every time it's requested."
+  ],
+  [
+   "Transient failure",
+   "A temporary error such as a network blip or a 503"
+  ],
+  [
+   "Trimming",
+   "Removing unused code at publish; reflection can break it"
+  ],
+  [
+   "TRUNCATE",
+   "Removes all rows quickly, resets the identity counter, no WHERE, restricted with foreign keys; can still be rolled back in a transaction"
+  ],
+  [
+   "TTL",
+   "Time To Live: how long an entry stays in the cache"
+  ],
+  [
+   "Two-Phase Commit (2PC)",
+   "A coordinator asks every participant to \"prepare\", then tells all to commit or abort; strong but slow and fragile"
+  ],
+  [
+   "Type parameter",
+   "The placeholder, such as T in List<T>"
+  ],
+  [
+   "Type-safe",
+   "The compiler stops you mixing incompatible types"
+  ],
+  [
+   "Ubiquitous language",
+   "Shared vocabulary used by developers and the business"
+  ],
+  [
+   "Unhandled exception",
+   "An error nobody catches; in a server it can crash the process"
+  ],
+  [
+   "UNION vs UNION ALL",
+   "UNION removes duplicates (extra work); UNION ALL keeps them and is usually faster"
+  ],
+  [
+   "Unique constraint",
+   "A database rule that blocks two rows with the same value"
+  ],
+  [
+   "unit of work",
+   "Groups several changes into one transaction committed together."
+  ],
+  [
+   "unit test",
+   "A test of one small piece of code in isolation."
+  ],
+  [
+   "unmanaged",
+   "Resources outside .NET's control, like file handles, database connections and sockets. You must release them yourself with Dispose."
+  ],
+  [
+   "Unmanaged resource",
+   "Something outside .NET memory, like a file handle or socket"
+  ],
+  [
+   "Update (U) lock",
+   "Used during updates to reduce deadlocks"
+  ],
+  [
+   "Update anomaly",
+   "Changing a repeated value in some rows but not others"
+  ],
+  [
+   "Value object",
+   "Defined only by its values, usually immutable (Money, Address)"
+  ],
+  [
+   "Value semantics",
+   "Assignment makes an independent copy (structs, enums, int)"
+  ],
+  [
+   "value type",
+   "A type whose variable holds the data itself (int, bool, struct). Copying it copies the data."
+  ],
+  [
+   "Value-based equality",
+   "Two objects are equal when their contents match, not when they are the same object in memory"
+  ],
+  [
+   "Variable group",
+   "Shared pipeline variables, which can be linked to Key Vault"
+  ],
+  [
+   "vector database",
+   "A database that stores embeddings and finds the most similar ones quickly."
+  ],
+  [
+   "Version store",
+   "Where old row versions are kept (in tempdb)"
+  ],
+  [
+   "vibe coding",
+   "Building software by describing what you want to an AI and accepting its code with little reading, steering by results."
+  ],
+  [
+   "virtual DOM",
+   "React's in-memory copy of the UI used to work out the minimum real page changes."
+  ],
+  [
+   "Virtual nodes",
+   "Each server appears several times on the ring to balance load more evenly"
+  ],
+  [
+   "VNet",
+   "Virtual Network: your private network inside Azure."
+  ],
+  [
+   "WAF",
+   "Web Application Firewall: blocks common web attacks before they reach your app."
+  ],
+  [
+   "Waits",
+   "What a query spent time waiting on (locks, I/O, CPU)"
+  ],
+  [
+   "webhook",
+   "A URL your system exposes that another system calls when something happens."
+  ],
+  [
+   "Window frame",
+   "Which rows count for a running total, such as ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW"
+  ],
+  [
+   "window function",
+   "A function that calculates across related rows (like a rank within a department) without grouping them away."
+  ],
+  [
+   "with expression",
+   "Creates a copy of a record with some properties changed"
+  ],
+  [
+   "WORKDIR",
+   "Sets the folder inside the image"
+  ],
+  [
+   "Wrapping",
+   "The decorator holds the original object and calls it"
+  ],
+  [
+   "Writable layer",
+   "Data written inside a container; lost when the container is removed unless you use a volume"
+  ],
+  [
+   "XSS",
+   "Cross-site scripting: an attack that injects malicious script into a web page."
+  ],
+  [
+   "YAML",
+   "A human-readable text format for configuration, using indentation."
+  ],
+  [
+   "YARP",
+   "Microsoft's .NET reverse-proxy library, used to build gateways"
+  ],
+  [
+   "Zero-downtime deployment",
+   "Releasing without users noticing an outage"
+  ]
+ ]
+}

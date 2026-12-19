@@ -1,0 +1,97 @@
+@page "/saved"
+@rendermode InteractiveServer
+@using InterviewPilot.Application.Interfaces
+@using InterviewPilot.Application.Models
+@inject ISavedAnswerStore Store
+
+<PageTitle>Saved answers</PageTitle>
+
+<div class="container my-4" style="max-width: 900px">
+    <h1 class="mb-1">💾 Saved answers</h1>
+    <p class="text-secondary">
+        Answers you saved instead of submitting. When the same question comes up in an interview, your saved answer
+        is filled in for you. Edit them here any time.
+    </p>
+
+    @if (answers is null)
+    {
+        <div class="spinner-border spinner-border-sm" role="status"></div>
+    }
+    else if (answers.Count == 0)
+    {
+        <p class="text-secondary">Nothing saved yet. In an interview, press 💾 Save answer to keep an answer for later.</p>
+    }
+    else
+    {
+        <input class="form-control mb-3" placeholder="Filter by question or topic" @bind="filter" @bind:event="oninput" />
+
+        @foreach (var a in Filtered)
+        {
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="badge text-bg-primary align-self-start">@a.Topic</span>
+                        <small class="text-secondary">Saved @a.SavedAt.ToLocalTime().ToString("d MMM yyyy, h:mm tt")</small>
+                    </div>
+                    <h6 class="mt-2">@a.Question</h6>
+
+                    @if (editing == a.QuestionId)
+                    {
+                        <textarea class="form-control mb-2" rows="6" @bind="draft" @bind:event="oninput"></textarea>
+                        <button class="btn btn-sm btn-success" @onclick="() => SaveEditAsync(a)" disabled="@string.IsNullOrWhiteSpace(draft)">Save changes</button>
+                        <button class="btn btn-sm btn-outline-secondary" @onclick="() => editing = null">Cancel</button>
+                    }
+                    else
+                    {
+                        <p class="pre-wrap mb-2">@a.Answer</p>
+                        <button class="btn btn-sm btn-outline-primary" @onclick="() => StartEdit(a)">Edit</button>
+                        @if (confirmDelete == a.QuestionId)
+                        {
+                            <button class="btn btn-sm btn-danger" @onclick="() => DeleteAsync(a)">Yes, delete</button>
+                            <button class="btn btn-sm btn-outline-secondary" @onclick="() => confirmDelete = null">Cancel</button>
+                        }
+                        else
+                        {
+                            <button class="btn btn-sm btn-outline-danger" @onclick="() => confirmDelete = a.QuestionId">Delete</button>
+                        }
+                    }
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    private IReadOnlyList<SavedAnswer>? answers;
+    private string filter = "";
+    private string? editing;
+    private string draft = "";
+    private string? confirmDelete;
+
+    private IEnumerable<SavedAnswer> Filtered => string.IsNullOrWhiteSpace(filter)
+        ? answers ?? []
+        : (answers ?? []).Where(a => a.Question.Contains(filter, StringComparison.OrdinalIgnoreCase)
+                                     || a.Topic.Contains(filter, StringComparison.OrdinalIgnoreCase));
+
+    protected override async Task OnInitializedAsync() => answers = await Store.GetAllAsync();
+
+    private void StartEdit(SavedAnswer a)
+    {
+        editing = a.QuestionId;
+        draft = a.Answer;
+    }
+
+    private async Task SaveEditAsync(SavedAnswer a)
+    {
+        await Store.SaveAsync(a.QuestionId, a.Topic, a.Question, draft);
+        editing = null;
+        answers = await Store.GetAllAsync();
+    }
+
+    private async Task DeleteAsync(SavedAnswer a)
+    {
+        await Store.DeleteAsync(a.QuestionId);
+        confirmDelete = null;
+        answers = await Store.GetAllAsync();
+    }
+}

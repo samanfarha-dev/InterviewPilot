@@ -1,0 +1,66 @@
+@using InterviewPilot.Application.Models
+
+@* Shows a topic summary or a taught lesson: summary, key points, real-time scenario, code,
+   and the reference pages it came from. Jargon is red with the meaning on hover. *@
+@if (!string.IsNullOrWhiteSpace(Summary.NotInBooks))
+{
+    <div class="alert alert-info small mt-2 mb-0">@Summary.NotInBooks</div>
+}
+
+<Section Title="@SummaryTitle" Icon="🧠">
+    <p class="pre-wrap mb-0"><JargonText Text="@Summary.Summary" Terms="Terms" /></p>
+</Section>
+
+@if (Summary.KeyPoints.Count > 0)
+{
+    <Section Title="Key points" Icon="✅">
+        <ul class="mb-0">@foreach (var p in Summary.KeyPoints) { <li><JargonText Text="@p" Terms="Terms" /></li> }</ul>
+    </Section>
+}
+
+@if (!string.IsNullOrWhiteSpace(Summary.RealTimeScenario))
+{
+    <Section Title="Real-time scenario" Icon="🏢">
+        <p class="pre-wrap mb-0"><JargonText Text="@Summary.RealTimeScenario" Terms="Terms" /></p>
+    </Section>
+}
+
+@if (!string.IsNullOrWhiteSpace(Summary.CodeExample))
+{
+    <Section Title="@($"Code example ({Summary.CodeLanguage})")" Icon="💻">
+        <pre class="code-block mb-0"><code>@Summary.CodeExample</code></pre>
+    </Section>
+}
+
+@if (Summary.Sources.Count > 0)
+{
+    <Section Title="From these pages" Icon="📖">
+        <ul class="mb-0 small">
+            @foreach (var src in Summary.Sources)
+            {
+                <li><strong>@src.Book, page @src.Page</strong>: <JargonText Text="@src.WhatItSays" Terms="Terms" /></li>
+            }
+        </ul>
+    </Section>
+}
+
+@if (Passages.Count > 0)
+{
+    <details class="mt-2 small">
+        <summary class="text-secondary">Show the exact reference passages (@Passages.Count)</summary>
+        @foreach (var p in Passages)
+        {
+            <div class="border-start border-3 ps-2 mt-2">
+                <div class="fw-semibold">@p.BookTitle, page @p.Page</div>
+                <div class="text-secondary">@p.Text</div>
+            </div>
+        }
+    </details>
+}
+
+@code {
+    [Parameter, EditorRequired] public TopicSummary Summary { get; set; } = default!;
+    [Parameter] public IReadOnlyList<JargonTerm> Terms { get; set; } = [];
+    [Parameter] public IReadOnlyList<SourcePassage> Passages { get; set; } = [];
+    [Parameter] public string SummaryTitle { get; set; } = "Summary";
+}

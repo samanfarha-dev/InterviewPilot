@@ -1,0 +1,2639 @@
+{
+ "id": "python",
+ "title": "Learn Python",
+ "icon": "🐍",
+ "minutesPerDay": 60,
+ "summary": "From your first line of code to pro-level Python: Python Crash Course, then Fluent Python, then your own project.",
+ "phases": [
+  {
+   "name": "Foundations",
+   "days": "1–21",
+   "source": "Python Crash Course, Part I",
+   "description": "Every core building block: variables, lists, loops, if statements, dictionaries, functions, classes, files and tests."
+  },
+  {
+   "name": "Build real projects",
+   "days": "22–33",
+   "source": "Python Crash Course, Part II",
+   "description": "Put the basics to work on a game, data charts and live web APIs, so the ideas stick."
+  },
+  {
+   "name": "Think in Python",
+   "days": "34–47",
+   "source": "Fluent Python, Parts I–III",
+   "description": "Move from code that works to code that reads like Python: the data model, sequences, dicts, text, functions and decorators."
+  },
+  {
+   "name": "Pro-level Python",
+   "days": "48–57",
+   "source": "Fluent Python, Parts IV–VI",
+   "description": "Objects done right, iterators and generators, context managers, concurrency and a first look at metaprogramming."
+  },
+  {
+   "name": "Capstone",
+   "days": "58–60",
+   "source": "Your own project",
+   "description": "Plan, build, test and publish one project of your own choice."
+  }
+ ],
+ "days": [
+  {
+   "day": 1,
+   "phase": 0,
+   "title": "Install Python and say hello",
+   "reference": "PCC Ch 1",
+   "learn": "Install Python and VS Code, run hello_world.py from the editor and from the terminal.",
+   "practice": "Try It Yourself 1-1 to 1-3. Break your program on purpose and read the error.",
+   "lesson": {
+    "introHtml": "A <b>program</b> is a list of instructions for the computer. <b>Python</b> is a language for writing those instructions in words that look close to English. The <b>Python interpreter</b> is the program that reads your file line by line and carries out each instruction.",
+    "parts": [
+     {
+      "title": "What you install",
+      "html": "Two things: <b>Python</b> itself (from python.org, tick “Add Python to PATH” on Windows) and a <b>code editor</b>, VS Code, where you type your programs. In VS Code, install the Python extension. A Python file is plain text whose name ends in <code>.py</code>.",
+      "code": "# check it worked: open a terminal and type\npython --version      # Windows\npython3 --version     # macOS / Linux",
+      "output": "Python 3.12.1"
+     },
+     {
+      "title": "Your first line: print()",
+      "html": "<b>Definition:</b> a <b>function</b> is a named action you can run. <code>print()</code> is a built-in function that shows whatever you put inside its brackets on the screen.<br><b>Syntax:</b> <code>print(value)</code>. Text must go inside quotes, single or double. Text in quotes is called a <b>string</b>.",
+      "code": "print(\"Hello Python world!\")\nprint('Single quotes work too')\nprint(42)            # numbers need no quotes",
+      "output": "Hello Python world!\nSingle quotes work too\n42"
+     },
+     {
+      "title": "Running a program",
+      "html": "Save the file as <code>hello_world.py</code>, then press the ▶ Run button in VS Code, or type the command below in a terminal opened in the same folder. The interpreter runs every line from top to bottom.",
+      "code": "python hello_world.py",
+      "output": "Hello Python world!"
+     },
+     {
+      "title": "The interactive shell",
+      "html": "Typing <code>python</code> alone opens the <b>shell</b>, marked by <code>&gt;&gt;&gt;</code>. Each line runs as soon as you press Enter, which is perfect for quick experiments. Type <code>exit()</code> to leave.",
+      "code": ">>> print(\"quick test\")\nquick test\n>>> 2 + 3\n5",
+      "output": ""
+     },
+     {
+      "title": "Reading an error",
+      "html": "Errors are normal. Python prints a <b>traceback</b>: read it from the bottom line up. The last line names the error type and what went wrong.",
+      "code": "print(\"Hello)",
+      "output": "  File \"hello_world.py\", line 1\n    print(\"Hello)\n          ^\nSyntaxError: unterminated string literal"
+     }
+    ],
+    "mistakeHtml": "Forgetting a closing quote or bracket is the most common day-one error. Every <code>(</code> needs a <code>)</code> and every <code>\"</code> needs a partner."
+   }
+  },
+  {
+   "day": 2,
+   "phase": 0,
+   "title": "Variables and strings",
+   "reference": "PCC Ch 2",
+   "learn": "Variables, naming rules, strings, changing case, f-strings, whitespace.",
+   "practice": "Try It Yourself 2-1 to 2-7: personal message, name cases, famous quote.",
+   "lesson": {
+    "introHtml": "A <b>variable</b> is a name that points to a value, like a label stuck on a box. Today you will store text in variables and change how that text looks.",
+    "parts": [
+     {
+      "title": "Creating a variable",
+      "html": "<b>Syntax:</b> <code>name = value</code>. The <code>=</code> sign means “assign”, not “equals”: take the value on the right and attach the name on the left to it. You can reassign the name later and it then points to the new value.",
+      "code": "message = \"Hello Python world!\"\nprint(message)\n\nmessage = \"Hello again!\"\nprint(message)",
+      "output": "Hello Python world!\nHello again!"
+     },
+     {
+      "title": "Naming rules",
+      "html": "Names may contain letters, numbers and underscores, but cannot start with a number and cannot contain spaces. Don’t use Python keywords such as <code>print</code> or <code>if</code>. Use short, descriptive, lowercase names joined with underscores: this style is called <b>snake_case</b>.",
+      "code": "first_name = \"ada\"     # good\nstudent_1 = \"lin\"      # good\n1_student = \"x\"        # error: starts with a number\nfirst name = \"x\"       # error: space",
+      "output": ""
+     },
+     {
+      "title": "NameError",
+      "html": "If you use a name that was never assigned, or misspell it, Python raises a <b>NameError</b>. Python doesn’t check spelling, it checks that names match exactly. <code>Message</code> and <code>message</code> are different names.",
+      "code": "message = \"Hi\"\nprint(mesage)",
+      "output": "NameError: name 'mesage' is not defined. Did you mean: 'message'?"
+     },
+     {
+      "title": "Strings and methods",
+      "html": "A <b>string</b> is a series of characters in quotes. A <b>method</b> is an action that belongs to a value, called with a dot: <code>value.method()</code>. The brackets hold extra information, or stay empty.",
+      "code": "name = \"ada lovelace\"\nprint(name.title())   # capitalise each word\nprint(name.upper())\nprint(name.lower())",
+      "output": "Ada Lovelace\nADA LOVELACE\nada lovelace"
+     },
+     {
+      "title": "f-strings: putting variables inside text",
+      "html": "Put <code>f</code> just before the opening quote, then any variable inside curly braces <code>{ }</code> is replaced with its value. The f stands for “format”.",
+      "code": "first = \"ada\"\nlast = \"lovelace\"\nfull = f\"{first} {last}\"\nprint(f\"Hello, {full.title()}!\")",
+      "output": "Hello, Ada Lovelace!"
+     },
+     {
+      "title": "Whitespace and stripping",
+      "html": "<code>\\t</code> inserts a tab and <code>\\n</code> a new line. <code>strip()</code>, <code>lstrip()</code> and <code>rstrip()</code> remove extra spaces from both ends, the left or the right. <code>removeprefix()</code> removes a known start.",
+      "code": "print(\"Languages:\\n\\tPython\\n\\tC\")\nlang = \"  python  \"\nprint(f\"[{lang.strip()}]\")\nurl = \"https://python.org\"\nprint(url.removeprefix(\"https://\"))",
+      "output": "Languages:\n\tPython\n\tC\n[python]\npython.org"
+     }
+    ],
+    "mistakeHtml": "Mixing quotes breaks a string: <code>'I'm here'</code> ends at the apostrophe. Use double quotes around text that contains an apostrophe: <code>\"I'm here\"</code>."
+   }
+  },
+  {
+   "day": 3,
+   "phase": 0,
+   "title": "Numbers and the Zen of Python",
+   "reference": "PCC Ch 2",
+   "learn": "Integers, floats, underscores in numbers, constants, comments, import this.",
+   "practice": "Try It Yourself 2-8 to 2-11, then write a tip calculator that prints a bill split three ways.",
+   "lesson": {
+    "introHtml": "Python has two kinds of number: <b>integers</b> (whole numbers, type <code>int</code>) and <b>floats</b> (numbers with a decimal point, type <code>float</code>). You will also learn comments and Python’s design philosophy.",
+    "parts": [
+     {
+      "title": "Arithmetic operators",
+      "html": "<code>+</code> add, <code>-</code> subtract, <code>*</code> multiply, <code>/</code> divide, <code>**</code> power, <code>//</code> whole-number division, <code>%</code> remainder (called modulo). Python follows normal maths order; use brackets to be clear.",
+      "code": "print(3 + 2)\nprint(2 ** 3)\nprint(7 // 2)\nprint(7 % 2)\nprint(2 + 3 * 4)\nprint((2 + 3) * 4)",
+      "output": "5\n8\n3\n1\n14\n20"
+     },
+     {
+      "title": "Floats",
+      "html": "Dividing always gives a float, even when the result is whole. Any calculation mixing an int and a float gives a float. Floats can show tiny rounding surprises because computers store decimals in binary; use <code>round()</code> to tidy them.",
+      "code": "print(4 / 2)\nprint(1 + 2.0)\nprint(0.1 + 0.2)\nprint(round(0.1 + 0.2, 2))",
+      "output": "2.0\n3.0\n0.30000000000000004\n0.3"
+     },
+     {
+      "title": "Underscores, multiple assignment and constants",
+      "html": "Underscores make long numbers readable and are ignored by Python. You can assign several variables in one line. A <b>constant</b> is a value meant never to change; by convention its name is in CAPITALS.",
+      "code": "universe_age = 14_000_000_000\nx, y, z = 0, 0, 0\nMAX_CONNECTIONS = 5000\nprint(universe_age)",
+      "output": "14000000000"
+     },
+     {
+      "title": "Comments",
+      "html": "A <b>comment</b> starts with <code>#</code>. Python ignores everything after it on that line. Write comments to explain <i>why</i> your code does something, for future you.",
+      "code": "# Work out the bill split three ways\nbill = 90\nshare = bill / 3   # each person's part\nprint(share)",
+      "output": "30.0"
+     },
+     {
+      "title": "Mixing numbers and text",
+      "html": "<code>input()</code> and text are strings; you cannot add a number to a string. Convert with <code>str()</code>, <code>int()</code> or <code>float()</code>, or just use an f-string.",
+      "code": "age = 23\nprint(\"Happy \" + str(age) + \"rd birthday\")\nprint(f\"Happy {age}rd birthday\")",
+      "output": "Happy 23rd birthday\nHappy 23rd birthday"
+     },
+     {
+      "title": "The Zen of Python",
+      "html": "Type <code>import this</code> in the shell to read 19 short guidelines behind Python’s design. Three to remember: “Beautiful is better than ugly”, “Simple is better than complex”, “Readability counts.”",
+      "code": "import this",
+      "output": "The Zen of Python, by Tim Peters\nBeautiful is better than ugly.\n..."
+     }
+    ],
+    "mistakeHtml": "<code>\"5\" + 3</code> raises <b>TypeError</b>: you can't add a string and an int. Convert first: <code>int(\"5\") + 3</code>."
+   }
+  },
+  {
+   "day": 4,
+   "phase": 0,
+   "title": "Your first lists",
+   "reference": "PCC Ch 3",
+   "learn": "What a list is, indexing (including -1), changing, adding and removing items.",
+   "practice": "Try It Yourself 3-1 to 3-7: the dinner guest list series.",
+   "lesson": {
+    "introHtml": "A <b>list</b> is an ordered collection of items kept in one variable. Lists are written with square brackets, with items separated by commas. They are one of the most used tools in Python.",
+    "parts": [
+     {
+      "title": "Creating a list",
+      "html": "<b>Syntax:</b> <code>name = [item1, item2, item3]</code>. Use a plural name since a list holds many things. Printing a list shows the brackets too.",
+      "code": "bicycles = [\"trek\", \"cannondale\", \"redline\"]\nprint(bicycles)",
+      "output": "['trek', 'cannondale', 'redline']"
+     },
+     {
+      "title": "Indexing: getting one item",
+      "html": "Each item has a position called an <b>index</b>. Counting starts at <b>0</b>, not 1. <b>Syntax:</b> <code>list[index]</code>. Negative indexes count from the end: <code>-1</code> is the last item.",
+      "code": "print(bicycles[0])\nprint(bicycles[1].title())\nprint(bicycles[-1])\nprint(f\"My first bike was a {bicycles[0].title()}.\")",
+      "output": "trek\nCannondale\nredline\nMy first bike was a Trek."
+     },
+     {
+      "title": "Changing an item",
+      "html": "Assign to a position to replace what is there.",
+      "code": "motorcycles = [\"honda\", \"yamaha\", \"suzuki\"]\nmotorcycles[0] = \"ducati\"\nprint(motorcycles)",
+      "output": "['ducati', 'yamaha', 'suzuki']"
+     },
+     {
+      "title": "Adding items",
+      "html": "<code>append(x)</code> adds to the end. <code>insert(i, x)</code> adds at position i and shifts the rest right. You can start with an empty list <code>[]</code> and fill it.",
+      "code": "motorcycles = []\nmotorcycles.append(\"honda\")\nmotorcycles.append(\"suzuki\")\nmotorcycles.insert(0, \"ducati\")\nprint(motorcycles)",
+      "output": "['ducati', 'honda', 'suzuki']"
+     },
+     {
+      "title": "Removing items",
+      "html": "Four ways: <code>del list[i]</code> removes by position. <code>pop()</code> removes the last item <i>and gives it back</i> so you can use it; <code>pop(i)</code> does that at position i. <code>remove(value)</code> removes the first item with that value.",
+      "code": "m = [\"honda\", \"yamaha\", \"suzuki\", \"ducati\"]\ndel m[0]\nlast = m.pop()\nprint(f\"Last owned: {last}\")\nm.remove(\"yamaha\")\nprint(m)",
+      "output": "Last owned: ducati\n['suzuki']"
+     }
+    ],
+    "mistakeHtml": "<code>remove()</code> only deletes the <b>first</b> match. To remove every copy you need a loop (day 13)."
+   }
+  },
+  {
+   "day": 5,
+   "phase": 0,
+   "title": "Organising a list",
+   "reference": "PCC Ch 3",
+   "learn": "sort() vs sorted(), reverse(), len(), and avoiding IndexError.",
+   "practice": "Try It Yourself 3-8 to 3-11: places you want to visit.",
+   "lesson": {
+    "introHtml": "Lists often arrive in an unpredictable order. Python gives you ways to sort, reverse and measure them, and you will learn to avoid the classic <b>IndexError</b>.",
+    "parts": [
+     {
+      "title": "sort(): permanent sorting",
+      "html": "<code>list.sort()</code> rearranges the list itself in alphabetical (or numerical) order. Pass <code>reverse=True</code> for the opposite order. The original order is gone.",
+      "code": "cars = [\"bmw\", \"audi\", \"toyota\", \"subaru\"]\ncars.sort()\nprint(cars)\ncars.sort(reverse=True)\nprint(cars)",
+      "output": "['audi', 'bmw', 'subaru', 'toyota']\n['toyota', 'subaru', 'bmw', 'audi']"
+     },
+     {
+      "title": "sorted(): temporary sorting",
+      "html": "<code>sorted(list)</code> is a function that gives back a <b>new</b> sorted list and leaves the original untouched.",
+      "code": "cars = [\"bmw\", \"audi\", \"toyota\"]\nprint(sorted(cars))\nprint(cars)",
+      "output": "['audi', 'bmw', 'toyota']\n['bmw', 'audi', 'toyota']"
+     },
+     {
+      "title": "reverse() and len()",
+      "html": "<code>reverse()</code> flips the current order (not alphabetical). <code>len(list)</code> gives the number of items.",
+      "code": "cars = [\"bmw\", \"audi\", \"toyota\"]\ncars.reverse()\nprint(cars)\nprint(len(cars))",
+      "output": "['toyota', 'audi', 'bmw']\n3"
+     },
+     {
+      "title": "Avoiding IndexError",
+      "html": "A list of 3 items has indexes 0, 1 and 2. Asking for index 3 raises <b>IndexError</b>. Use <code>-1</code> to always get the last item safely, as long as the list isn’t empty.",
+      "code": "cars = [\"bmw\", \"audi\", \"toyota\"]\nprint(cars[3])",
+      "output": "IndexError: list index out of range"
+     }
+    ],
+    "mistakeHtml": "<code>cars = cars.sort()</code> sets cars to <code>None</code>, because <code>sort()</code> changes the list and returns nothing. Write <code>cars.sort()</code> on its own line."
+   }
+  },
+  {
+   "day": 6,
+   "phase": 0,
+   "title": "Looping through lists",
+   "reference": "PCC Ch 4",
+   "learn": "for loops, doing work inside and after a loop, indentation errors.",
+   "practice": "Try It Yourself 4-1 and 4-2, then loop over your guest list and print an invite for each.",
+   "lesson": {
+    "introHtml": "A <b>loop</b> repeats code. A <code>for</code> loop runs the same block once for every item in a list, so ten lines of copy-paste become two.",
+    "parts": [
+     {
+      "title": "for loop syntax",
+      "html": "<b>Syntax:</b> <code>for item in list:</code> followed by an <b>indented</b> block. On each pass the variable (here <code>magician</code>) holds the next item. Pick a singular name for it and the plural for the list.",
+      "code": "magicians = [\"alice\", \"david\", \"carolina\"]\nfor magician in magicians:\n    print(magician)",
+      "output": "alice\ndavid\ncarolina"
+     },
+     {
+      "title": "Doing more inside the loop",
+      "html": "Every indented line runs once per item. Lines after the loop that are <b>not</b> indented run once, when the loop is finished.",
+      "code": "for magician in magicians:\n    print(f\"{magician.title()}, that was a great trick!\")\n    print(f\"I can't wait to see your next trick, {magician.title()}.\\n\")\n\nprint(\"Thank you, everyone.\")",
+      "output": "Alice, that was a great trick!\nI can't wait to see your next trick, Alice.\n...\nThank you, everyone."
+     },
+     {
+      "title": "Indentation is the syntax",
+      "html": "Python uses indentation (4 spaces) to know which lines belong to a block. Other languages use braces; Python uses whitespace. Forgetting it, or indenting by accident, causes errors.",
+      "code": "for magician in magicians:\nprint(magician)",
+      "output": "IndentationError: expected an indented block after 'for' statement on line 1"
+     },
+     {
+      "title": "Don’t forget the colon",
+      "html": "The <code>for</code> line must end with <code>:</code>. It tells Python a block is coming.",
+      "code": "for magician in magicians\n    print(magician)",
+      "output": "SyntaxError: expected ':'"
+     }
+    ],
+    "mistakeHtml": "A <b>logical error</b> runs without complaint but does the wrong thing, for example indenting \"Thank you, everyone.\" so it prints after every magician. Read your indentation as carefully as your words."
+   }
+  },
+  {
+   "day": 7,
+   "phase": 0,
+   "title": "range, slices and tuples",
+   "reference": "PCC Ch 4",
+   "learn": "range(), min/max/sum, list comprehensions, slicing, copying lists, tuples, PEP 8 style.",
+   "practice": "Try It Yourself 4-3 to 4-15. Do 4-5 (sum 1 to a million) without looking.",
+   "lesson": {
+    "introHtml": "Today: making lists of numbers, building lists in one line, working with parts of a list, and <b>tuples</b>, which are lists that can’t change.",
+    "parts": [
+     {
+      "title": "range()",
+      "html": "<code>range(start, stop)</code> produces numbers from start up to but <b>not including</b> stop. <code>range(stop)</code> starts at 0. A third value is the step. Wrap it in <code>list()</code> to see the numbers.",
+      "code": "for value in range(1, 5):\n    print(value)\nprint(list(range(2, 11, 2)))",
+      "output": "1\n2\n3\n4\n[2, 4, 6, 8, 10]"
+     },
+     {
+      "title": "Simple statistics",
+      "html": "<code>min()</code>, <code>max()</code> and <code>sum()</code> work on any list of numbers.",
+      "code": "digits = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]\nprint(min(digits), max(digits), sum(digits))",
+      "output": "0 9 45"
+     },
+     {
+      "title": "List comprehensions",
+      "html": "A <b>list comprehension</b> builds a list in one line. <b>Syntax:</b> <code>[expression for item in iterable]</code>. Read it as “give me expression, for each item”.",
+      "code": "# long way\nsquares = []\nfor value in range(1, 6):\n    squares.append(value ** 2)\n\n# comprehension\nsquares = [value ** 2 for value in range(1, 6)]\nprint(squares)",
+      "output": "[1, 4, 9, 16, 25]"
+     },
+     {
+      "title": "Slicing",
+      "html": "A <b>slice</b> is part of a list. <b>Syntax:</b> <code>list[start:stop]</code>, stop not included. Leave out start to begin at 0, leave out stop to go to the end. <code>[-3:]</code> gives the last three.",
+      "code": "players = [\"charles\", \"martina\", \"michael\", \"florence\", \"eli\"]\nprint(players[0:3])\nprint(players[:2])\nprint(players[2:])\nprint(players[-3:])",
+      "output": "['charles', 'martina', 'michael']\n['charles', 'martina']\n['michael', 'florence', 'eli']\n['michael', 'florence', 'eli']"
+     },
+     {
+      "title": "Copying a list",
+      "html": "<code>new = old[:]</code> makes a real copy. <code>new = old</code> does <b>not</b> copy; both names point to the same list, so changing one changes the other.",
+      "code": "my_foods = [\"pizza\", \"falafel\"]\nfriend_foods = my_foods[:]\nmy_foods.append(\"cannoli\")\nprint(friend_foods)",
+      "output": "['pizza', 'falafel']"
+     },
+     {
+      "title": "Tuples",
+      "html": "A <b>tuple</b> is like a list but <b>immutable</b>: it can’t be changed after creation. Written with round brackets. Use it for values that should stay fixed. A one-item tuple needs a trailing comma: <code>(3,)</code>.",
+      "code": "dimensions = (200, 50)\nprint(dimensions[0])\ndimensions[0] = 250",
+      "output": "200\nTypeError: 'tuple' object does not support item assignment"
+     },
+     {
+      "title": "Style: PEP 8",
+      "html": "<b>PEP 8</b> is Python’s style guide: 4 spaces per indent, lines under about 80 characters, blank lines to group code. Readable code is easier to fix.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "<code>range(1, 5)</code> stops at 4, not 5. This “off by one” is normal in Python: the stop value is never included."
+   }
+  },
+  {
+   "day": 8,
+   "phase": 0,
+   "title": "if statements",
+   "reference": "PCC Ch 5",
+   "learn": "Conditional tests, ==, !=, and, or, in, not in, booleans, if/elif/else chains.",
+   "practice": "Try It Yourself 5-1 to 5-7: alien colours and stages of life.",
+   "lesson": {
+    "introHtml": "An <code>if</code> statement lets your program make decisions: run some code only when a condition is true.",
+    "parts": [
+     {
+      "title": "Conditional tests",
+      "html": "A <b>conditional test</b> is an expression that is either <code>True</code> or <code>False</code> (a <b>Boolean</b>). <code>==</code> checks equality (two equals signs; one is assignment). <code>!=</code> means not equal. <code>&lt; &lt;= &gt; &gt;=</code> compare numbers. Tests are case sensitive.",
+      "code": "car = \"Audi\"\nprint(car == \"audi\")\nprint(car.lower() == \"audi\")\nage = 19\nprint(age >= 21)",
+      "output": "False\nTrue\nFalse"
+     },
+     {
+      "title": "and, or, in",
+      "html": "<code>and</code> is true only if both sides are. <code>or</code> is true if either is. <code>in</code> checks if a value is in a list; <code>not in</code> checks it isn’t.",
+      "code": "age_0, age_1 = 22, 18\nprint(age_0 >= 21 and age_1 >= 21)\nprint(age_0 >= 21 or age_1 >= 21)\nbanned = [\"andrew\", \"carolina\"]\nprint(\"marie\" not in banned)",
+      "output": "False\nTrue\nTrue"
+     },
+     {
+      "title": "if, else",
+      "html": "<b>Syntax:</b> <code>if test:</code> then an indented block. <code>else:</code> runs when the test is false.",
+      "code": "age = 17\nif age >= 18:\n    print(\"You can vote.\")\nelse:\n    print(\"Sorry, too young to vote.\")",
+      "output": "Sorry, too young to vote."
+     },
+     {
+      "title": "if-elif-else chain",
+      "html": "<code>elif</code> means “else if”. Python checks each test in order and runs only the <b>first</b> block whose test is true. <code>else</code> catches everything left.",
+      "code": "age = 12\nif age < 4:\n    price = 0\nelif age < 18:\n    price = 25\nelse:\n    price = 40\nprint(f\"Your admission cost is {price} dollars.\")",
+      "output": "Your admission cost is 25 dollars."
+     },
+     {
+      "title": "Several independent ifs",
+      "html": "When more than one condition can be true and you want each checked, use separate <code>if</code> statements, not elif.",
+      "code": "toppings = [\"mushrooms\", \"extra cheese\"]\nif \"mushrooms\" in toppings:\n    print(\"Adding mushrooms.\")\nif \"extra cheese\" in toppings:\n    print(\"Adding extra cheese.\")",
+      "output": "Adding mushrooms.\nAdding extra cheese."
+     }
+    ],
+    "mistakeHtml": "<code>if age = 18:</code> is a SyntaxError. Comparing uses <code>==</code>; a single <code>=</code> assigns."
+   }
+  },
+  {
+   "day": 9,
+   "phase": 0,
+   "title": "if with lists, plus checkpoint",
+   "reference": "PCC Ch 5",
+   "learn": "Checking for special items, empty lists, multiple lists.",
+   "practice": "Try It Yourself 5-8 to 5-11. Then redo two exercises from days 2 to 7 from a blank file.",
+   "lesson": {
+    "introHtml": "Combining <code>if</code> with lists lets you handle special items, empty lists and checks between two lists. Then a short checkpoint to lock in days 1–8.",
+    "parts": [
+     {
+      "title": "Special items inside a loop",
+      "html": "Put an <code>if</code> inside a <code>for</code> loop to treat some items differently.",
+      "code": "toppings = [\"mushrooms\", \"green peppers\", \"extra cheese\"]\nfor topping in toppings:\n    if topping == \"green peppers\":\n        print(\"Sorry, we are out of green peppers.\")\n    else:\n        print(f\"Adding {topping}.\")",
+      "output": "Adding mushrooms.\nSorry, we are out of green peppers.\nAdding extra cheese."
+     },
+     {
+      "title": "Checking a list isn’t empty",
+      "html": "In an <code>if</code>, a list counts as <b>True</b> when it has at least one item and <b>False</b> when empty. This is called <b>truthiness</b>.",
+      "code": "toppings = []\nif toppings:\n    for t in toppings:\n        print(f\"Adding {t}.\")\nelse:\n    print(\"Are you sure you want a plain pizza?\")",
+      "output": "Are you sure you want a plain pizza?"
+     },
+     {
+      "title": "Comparing two lists",
+      "html": "Loop through one list and check each item against another with <code>in</code>.",
+      "code": "available = [\"mushrooms\", \"olives\", \"pepperoni\"]\nrequested = [\"mushrooms\", \"fries\"]\nfor item in requested:\n    if item in available:\n        print(f\"Adding {item}.\")\n    else:\n        print(f\"Sorry, we don't have {item}.\")",
+      "output": "Adding mushrooms.\nSorry, we don't have fries."
+     },
+     {
+      "title": "Checkpoint",
+      "html": "From a blank file and without looking: make a list of 5 usernames including <code>admin</code>. Loop through and greet admin specially, everyone else normally. If the list is empty, print “We need users!”. If you get stuck, reread days 4, 6 and 8.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Style: put spaces around comparison operators. <code>if age < 4:</code> reads better than <code>if age<4:</code>."
+   }
+  },
+  {
+   "day": 10,
+   "phase": 0,
+   "title": "Dictionaries",
+   "reference": "PCC Ch 6",
+   "learn": "Key-value pairs, adding, changing and removing, get(), looping over keys, values and items.",
+   "practice": "Try It Yourself 6-1 to 6-6: person, favourite numbers, glossary, rivers.",
+   "lesson": {
+    "introHtml": "A <b>dictionary</b> stores <b>key-value pairs</b>: each key is linked to a value, like a word and its meaning. Use it to describe one thing with many properties.",
+    "parts": [
+     {
+      "title": "Creating and reading",
+      "html": "<b>Syntax:</b> <code>{key: value, key2: value2}</code> with curly braces. Read a value with <code>dict[key]</code>. Keys are usually strings.",
+      "code": "alien = {\"color\": \"green\", \"points\": 5}\nprint(alien[\"color\"])\nprint(f\"You just earned {alien['points']} points!\")",
+      "output": "green\nYou just earned 5 points!"
+     },
+     {
+      "title": "Adding, changing, removing",
+      "html": "Assign to a new key to add it; assign to an existing key to change it. <code>del dict[key]</code> removes a pair.",
+      "code": "alien = {}\nalien[\"color\"] = \"green\"\nalien[\"x\"] = 0\nalien[\"color\"] = \"yellow\"\ndel alien[\"x\"]\nprint(alien)",
+      "output": "{'color': 'yellow'}"
+     },
+     {
+      "title": "get(): safe lookup",
+      "html": "Asking for a missing key raises <b>KeyError</b>. <code>get(key, default)</code> returns the default instead of crashing.",
+      "code": "alien = {\"color\": \"green\"}\nprint(alien.get(\"points\", \"No point value set.\"))",
+      "output": "No point value set."
+     },
+     {
+      "title": "Looping over a dictionary",
+      "html": "<code>items()</code> gives key and value pairs; <code>keys()</code> gives keys (also the default); <code>values()</code> gives values. <code>sorted()</code> sorts keys; <code>set()</code> removes duplicate values.",
+      "code": "fav = {\"jen\": \"python\", \"sarah\": \"c\", \"phil\": \"python\"}\nfor name, lang in fav.items():\n    print(f\"{name.title()}'s favourite is {lang.title()}.\")\nfor name in sorted(fav.keys()):\n    print(name)\nfor lang in set(fav.values()):\n    print(lang)",
+      "output": "Jen's favourite is Python.\nSarah's favourite is C.\nPhil's favourite is Python.\njen\nphil\nsarah\npython\nc"
+     },
+     {
+      "title": "Writing a long dictionary",
+      "html": "Put each pair on its own line, indented, with a comma after each, including the last. It makes adding pairs easy.",
+      "code": "favorite_languages = {\n    \"jen\": \"python\",\n    \"sarah\": \"c\",\n    \"edward\": \"rust\",\n}",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Keys must be unique. Writing the same key twice keeps only the last value, with no warning."
+   }
+  },
+  {
+   "day": 11,
+   "phase": 0,
+   "title": "Nesting data",
+   "reference": "PCC Ch 6",
+   "learn": "Lists of dictionaries, lists in dictionaries, dictionaries in dictionaries.",
+   "practice": "Try It Yourself 6-7 to 6-12, then model a small contact book as a list of dicts.",
+   "lesson": {
+    "introHtml": "<b>Nesting</b> means storing collections inside collections: a list of dictionaries, a list inside a dictionary, or a dictionary inside a dictionary. This is how real data looks.",
+    "parts": [
+     {
+      "title": "A list of dictionaries",
+      "html": "Use this when you have many things of the same kind, each with properties, like many aliens or many contacts.",
+      "code": "aliens = []\nfor n in range(3):\n    aliens.append({\"color\": \"green\", \"points\": 5})\naliens[0][\"color\"] = \"yellow\"\nfor alien in aliens:\n    print(alien)\nprint(f\"Total aliens: {len(aliens)}\")",
+      "output": "{'color': 'yellow', 'points': 5}\n{'color': 'green', 'points': 5}\n{'color': 'green', 'points': 5}\nTotal aliens: 3"
+     },
+     {
+      "title": "A list in a dictionary",
+      "html": "Use this when one key needs several values.",
+      "code": "pizza = {\n    \"crust\": \"thick\",\n    \"toppings\": [\"mushrooms\", \"extra cheese\"],\n}\nprint(f\"A {pizza['crust']}-crust pizza with:\")\nfor t in pizza[\"toppings\"]:\n    print(f\"\\t{t}\")",
+      "output": "A thick-crust pizza with:\n\tmushrooms\n\textra cheese"
+     },
+     {
+      "title": "A dictionary in a dictionary",
+      "html": "Use this to store several items, each with the same set of details, looked up by a unique key such as a username.",
+      "code": "users = {\n    \"aeinstein\": {\"first\": \"albert\", \"location\": \"princeton\"},\n    \"mcurie\": {\"first\": \"marie\", \"location\": \"paris\"},\n}\nfor username, info in users.items():\n    print(f\"{username}: {info['first'].title()} in {info['location'].title()}\")",
+      "output": "aeinstein: Albert in Princeton\nmcurie: Marie in Paris"
+     },
+     {
+      "title": "Mini project: contact book",
+      "html": "Make <code>contacts</code> a list of dictionaries with keys <code>name</code>, <code>phone</code> and <code>city</code>. Print each one neatly, then print only the contacts in one city.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Don't nest too deeply. If you need <code>data[0][\"a\"][\"b\"][2]</code>, a class (day 16) is usually clearer."
+   }
+  },
+  {
+   "day": 12,
+   "phase": 0,
+   "title": "User input and while loops",
+   "reference": "PCC Ch 7",
+   "learn": "input(), int(), the modulo operator, while loops, flags, break, continue, infinite loops.",
+   "practice": "Try It Yourself 7-1 to 7-7: rental car, restaurant seating, pizza toppings.",
+   "lesson": {
+    "introHtml": "So far your programs ran the same way every time. Today they start to listen: <code>input()</code> reads what the user types, and a <code>while</code> loop keeps running for as long as a condition is true.",
+    "parts": [
+     {
+      "title": "input()",
+      "html": "<code>input(prompt)</code> shows the prompt, waits for the user to press Enter, and gives back what they typed <b>as a string</b>. Store it in a variable.",
+      "code": "name = input(\"Please enter your name: \")\nprint(f\"Hello, {name}!\")",
+      "output": "Please enter your name: Sam\nHello, Sam!"
+     },
+     {
+      "title": "int(): turning text into a number",
+      "html": "Because input is always a string, convert it with <code>int()</code> before comparing or doing maths.",
+      "code": "height = input(\"How tall are you, in cm? \")\nheight = int(height)\nif height >= 120:\n    print(\"You're tall enough to ride!\")",
+      "output": "How tall are you, in cm? 130\nYou're tall enough to ride!"
+     },
+     {
+      "title": "Modulo for even and odd",
+      "html": "<code>n % 2</code> is 0 for even numbers and 1 for odd ones.",
+      "code": "number = int(input(\"Enter a number: \"))\nif number % 2 == 0:\n    print(f\"{number} is even.\")\nelse:\n    print(f\"{number} is odd.\")",
+      "output": "Enter a number: 7\n7 is odd."
+     },
+     {
+      "title": "while loops",
+      "html": "<b>Syntax:</b> <code>while test:</code> plus an indented block. The block repeats as long as the test is true. Something inside must eventually make it false.",
+      "code": "current = 1\nwhile current <= 3:\n    print(current)\n    current += 1     # same as current = current + 1",
+      "output": "1\n2\n3"
+     },
+     {
+      "title": "Letting the user quit",
+      "html": "Keep asking until the user types a quit word. A <b>flag</b> is a variable (often <code>active</code>) that holds True while the program should keep running.",
+      "code": "active = True\nwhile active:\n    message = input(\"Say something ('quit' to stop): \")\n    if message == \"quit\":\n        active = False\n    else:\n        print(message)",
+      "output": ""
+     },
+     {
+      "title": "break and continue",
+      "html": "<code>break</code> leaves the loop immediately. <code>continue</code> skips the rest of this pass and goes back to the test.",
+      "code": "n = 0\nwhile n < 10:\n    n += 1\n    if n % 2 == 0:\n        continue      # skip even numbers\n    if n > 7:\n        break\n    print(n)",
+      "output": "1\n3\n5\n7"
+     },
+     {
+      "title": "Infinite loops",
+      "html": "If the test never becomes false, the loop runs forever. Press <b>Ctrl+C</b> in the terminal to stop it, then fix the code, usually a missing <code>+= 1</code>.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "<code>input(\"Age: \") >= 18</code> raises TypeError, because you're comparing a string with a number. Wrap it: <code>int(input(\"Age: \"))</code>."
+   }
+  },
+  {
+   "day": 13,
+   "phase": 0,
+   "title": "Mini project: terminal to-do app",
+   "reference": "PCC Ch 7",
+   "learn": "while loops with lists and dictionaries, removing all instances of a value.",
+   "practice": "Try It Yourself 7-8 to 7-10, then build a to-do menu: add, list, done, quit.",
+   "lesson": {
+    "introHtml": "A <code>for</code> loop shouldn’t change the list it is looping over. A <code>while</code> loop can, which makes it the right tool for moving items between lists, removing every copy of a value, and filling a dictionary from user input. You’ll finish with your first real app.",
+    "parts": [
+     {
+      "title": "Moving items between lists",
+      "html": "<code>pop()</code> takes an item off one list; <code>append()</code> puts it on another. The loop stops when the first list is empty, because an empty list is False.",
+      "code": "unconfirmed = [\"alice\", \"brian\", \"candace\"]\nconfirmed = []\nwhile unconfirmed:\n    user = unconfirmed.pop()\n    print(f\"Verifying: {user.title()}\")\n    confirmed.append(user)\nprint(confirmed)",
+      "output": "Verifying: Candace\nVerifying: Brian\nVerifying: Alice\n['candace', 'brian', 'alice']"
+     },
+     {
+      "title": "Removing every copy of a value",
+      "html": "Keep calling <code>remove()</code> while the value is still in the list.",
+      "code": "pets = [\"dog\", \"cat\", \"dog\", \"goldfish\", \"cat\"]\nwhile \"cat\" in pets:\n    pets.remove(\"cat\")\nprint(pets)",
+      "output": "['dog', 'dog', 'goldfish']"
+     },
+     {
+      "title": "Filling a dictionary from input",
+      "html": "Ask questions in a loop and store each answer under the person’s name.",
+      "code": "responses = {}\npolling = True\nwhile polling:\n    name = input(\"Name? \")\n    answer = input(\"Which mountain would you climb? \")\n    responses[name] = answer\n    if input(\"Another person? (yes/no) \") == \"no\":\n        polling = False\nfor name, mountain in responses.items():\n    print(f\"{name} would climb {mountain}.\")",
+      "output": ""
+     },
+     {
+      "title": "Mini project: to-do app",
+      "html": "Put it all together. This is the starting point; you’ll improve it on days 15 and 19.",
+      "code": "tasks = []\nwhile True:\n    choice = input(\"\\n(a)dd, (l)ist, (d)one, (q)uit: \")\n    if choice == \"a\":\n        tasks.append(input(\"Task: \"))\n    elif choice == \"l\":\n        for i, task in enumerate(tasks, start=1):\n            print(f\"{i}. {task}\")\n    elif choice == \"d\":\n        number = int(input(\"Number finished: \"))\n        print(f\"Done: {tasks.pop(number - 1)}\")\n    elif choice == \"q\":\n        break",
+      "output": ""
+     },
+     {
+      "title": "enumerate()",
+      "html": "<code>enumerate(list, start=1)</code> gives you the position and the item together on each loop pass, which is handy for numbered lists.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "<code>while True:</code> runs forever unless there's a <code>break</code> inside. Always check that a way out exists."
+   }
+  },
+  {
+   "day": 14,
+   "phase": 0,
+   "title": "Functions",
+   "reference": "PCC Ch 8",
+   "learn": "def, arguments vs parameters, positional and keyword arguments, defaults, return values.",
+   "practice": "Try It Yourself 8-1 to 8-8: t-shirt, cities, city names, album.",
+   "lesson": {
+    "introHtml": "A <b>function</b> is a named block of code that does one job. You write it once with <code>def</code> and <b>call</b> it whenever you need it. Functions make programs shorter, easier to read and easier to fix.",
+    "parts": [
+     {
+      "title": "Defining and calling",
+      "html": "<b>Syntax:</b> <code>def name():</code> plus an indented body. The text in triple quotes is a <b>docstring</b> that describes what the function does. Calling means writing the name with brackets.",
+      "code": "def greet_user():\n    \"\"\"Display a simple greeting.\"\"\"\n    print(\"Hello!\")\n\ngreet_user()",
+      "output": "Hello!"
+     },
+     {
+      "title": "Parameters and arguments",
+      "html": "A <b>parameter</b> is a variable listed in the definition (<code>username</code>). An <b>argument</b> is the actual value you pass in the call (<code>&quot;jesse&quot;</code>).",
+      "code": "def greet_user(username):\n    print(f\"Hello, {username.title()}!\")\n\ngreet_user(\"jesse\")",
+      "output": "Hello, Jesse!"
+     },
+     {
+      "title": "Positional and keyword arguments",
+      "html": "<b>Positional</b> arguments are matched by order. <b>Keyword</b> arguments are matched by name, so order doesn’t matter.",
+      "code": "def describe_pet(animal_type, pet_name):\n    print(f\"I have a {animal_type} named {pet_name.title()}.\")\n\ndescribe_pet(\"hamster\", \"harry\")\ndescribe_pet(pet_name=\"willie\", animal_type=\"dog\")",
+      "output": "I have a hamster named Harry.\nI have a dog named Willie."
+     },
+     {
+      "title": "Default values",
+      "html": "Give a parameter a default with <code>=</code>; the argument becomes optional. Parameters with defaults go after those without.",
+      "code": "def describe_pet(pet_name, animal_type=\"dog\"):\n    print(f\"I have a {animal_type} named {pet_name.title()}.\")\n\ndescribe_pet(\"willie\")\ndescribe_pet(\"harry\", \"hamster\")",
+      "output": "I have a dog named Willie.\nI have a hamster named Harry."
+     },
+     {
+      "title": "Return values",
+      "html": "<code>return</code> sends a value back to the line that called the function, so you can store or use it. A function without <code>return</code> gives back <code>None</code>.",
+      "code": "def get_formatted_name(first, last, middle=\"\"):\n    \"\"\"Return a neatly formatted full name.\"\"\"\n    if middle:\n        full = f\"{first} {middle} {last}\"\n    else:\n        full = f\"{first} {last}\"\n    return full.title()\n\nmusician = get_formatted_name(\"john\", \"hooker\", \"lee\")\nprint(musician)",
+      "output": "John Lee Hooker"
+     },
+     {
+      "title": "Returning a dictionary",
+      "html": "A function can return any value, including a dictionary or a list.",
+      "code": "def build_person(first, last, age=None):\n    person = {\"first\": first, \"last\": last}\n    if age:\n        person[\"age\"] = age\n    return person\n\nprint(build_person(\"jimi\", \"hendrix\", age=27))",
+      "output": "{'first': 'jimi', 'last': 'hendrix', 'age': 27}"
+     }
+    ],
+    "mistakeHtml": "Calling with the wrong number of arguments gives <code>TypeError: describe_pet() missing 1 required positional argument</code>. Read the message: it names what's missing."
+   }
+  },
+  {
+   "day": 15,
+   "phase": 0,
+   "title": "More functions and modules",
+   "reference": "PCC Ch 8",
+   "learn": "Passing lists, *args, **kwargs, storing functions in modules, import styles.",
+   "practice": "Try It Yourself 8-9 to 8-17. Move your to-do app's logic into functions.",
+   "lesson": {
+    "introHtml": "More power for functions: passing lists, accepting any number of arguments, and storing functions in separate files called <b>modules</b>.",
+    "parts": [
+     {
+      "title": "Passing a list",
+      "html": "A function can loop through a list you pass in. Changes it makes to the list are permanent, which is useful for processing work.",
+      "code": "def print_models(unprinted, completed):\n    while unprinted:\n        design = unprinted.pop()\n        print(f\"Printing: {design}\")\n        completed.append(design)\n\ndesigns = [\"phone case\", \"robot pendant\"]\ndone = []\nprint_models(designs, done)\nprint(done)",
+      "output": "Printing: robot pendant\nPrinting: phone case\n['robot pendant', 'phone case']"
+     },
+     {
+      "title": "Protecting the original",
+      "html": "Pass a copy with a slice, <code>list[:]</code>, if the function must not change the original.",
+      "code": "print_models(designs[:], done)",
+      "output": ""
+     },
+     {
+      "title": "*args: any number of positional arguments",
+      "html": "A parameter with one star collects all extra positional arguments into a <b>tuple</b>. By convention it’s called <code>*args</code>.",
+      "code": "def make_pizza(size, *toppings):\n    print(f\"A {size}-inch pizza with:\")\n    for t in toppings:\n        print(f\"- {t}\")\n\nmake_pizza(12, \"mushrooms\", \"green peppers\", \"extra cheese\")",
+      "output": "A 12-inch pizza with:\n- mushrooms\n- green peppers\n- extra cheese"
+     },
+     {
+      "title": "**kwargs: any number of keyword arguments",
+      "html": "Two stars collect extra keyword arguments into a <b>dictionary</b>.",
+      "code": "def build_profile(first, last, **info):\n    info[\"first_name\"] = first\n    info[\"last_name\"] = last\n    return info\n\nprint(build_profile(\"albert\", \"einstein\", location=\"princeton\", field=\"physics\"))",
+      "output": "{'location': 'princeton', 'field': 'physics', 'first_name': 'albert', 'last_name': 'einstein'}"
+     },
+     {
+      "title": "Modules and import",
+      "html": "A <b>module</b> is just a <code>.py</code> file. Put functions in <code>pizza.py</code>, then use them from another file in the same folder.",
+      "code": "# pizza.py\ndef make_pizza(size, *toppings):\n    print(f\"Making a {size}-inch pizza\")\n\n# main.py\nimport pizza\npizza.make_pizza(16, \"pepperoni\")\n\nfrom pizza import make_pizza          # import one function\nfrom pizza import make_pizza as mp    # give it a short alias\nimport pizza as p                     # alias the module",
+      "output": "Making a 16-inch pizza"
+     },
+     {
+      "title": "Function style",
+      "html": "Use descriptive lowercase names, a docstring in every function, no spaces around <code>=</code> in default values (<code>animal_type=&quot;dog&quot;</code>), and two blank lines between functions.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Avoid <code>from pizza import *</code>. It pulls in every name and can silently overwrite your own functions."
+   }
+  },
+  {
+   "day": 16,
+   "phase": 0,
+   "title": "Classes",
+   "reference": "PCC Ch 9",
+   "learn": "Creating a class, __init__, self, instances, setting and changing attributes.",
+   "practice": "Try It Yourself 9-1 to 9-5: Restaurant, User, login attempts.",
+   "lesson": {
+    "introHtml": "<b>Object-oriented programming</b> means modelling real things in code. A <b>class</b> is a blueprint (the idea of a dog); an <b>instance</b> is one thing built from it (your dog, Willie). Classes bundle data (<b>attributes</b>) and actions (<b>methods</b>) together.",
+    "parts": [
+     {
+      "title": "Writing a class",
+      "html": "Class names use <b>CamelCase</b>. <code>__init__()</code> is a special method that runs automatically when you create an instance; it sets up the attributes. <code>self</code> is the instance itself and must be the first parameter of every method. <code>self.name = name</code> stores the value on the instance.",
+      "code": "class Dog:\n    \"\"\"A simple model of a dog.\"\"\"\n\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n    def sit(self):\n        print(f\"{self.name} is now sitting.\")\n\n    def roll_over(self):\n        print(f\"{self.name} rolled over!\")",
+      "output": ""
+     },
+     {
+      "title": "Creating instances",
+      "html": "Call the class like a function. You pass every <code>__init__</code> argument except <code>self</code>. Use a dot to read attributes and call methods.",
+      "code": "my_dog = Dog(\"Willie\", 6)\nyour_dog = Dog(\"Lucy\", 3)\nprint(f\"My dog is {my_dog.age} years old.\")\nmy_dog.sit()\nyour_dog.roll_over()",
+      "output": "My dog is 6 years old.\nWillie is now sitting.\nLucy rolled over!"
+     },
+     {
+      "title": "Default attribute values",
+      "html": "An attribute can start with a value set inside <code>__init__</code> instead of from a parameter.",
+      "code": "class Car:\n    def __init__(self, make, model, year):\n        self.make = make\n        self.model = model\n        self.year = year\n        self.odometer = 0\n\n    def describe(self):\n        return f\"{self.year} {self.make} {self.model}\".title()",
+      "output": ""
+     },
+     {
+      "title": "Changing attributes",
+      "html": "Three ways: set it directly, use a method that sets it, or use a method that adds to it. Methods let you add rules, such as never rolling the odometer back.",
+      "code": "car = Car(\"audi\", \"a4\", 2024)\ncar.odometer = 23                     # directly\n\ndef update_odometer(self, km):        # (inside the class)\n    if km >= self.odometer:\n        self.odometer = km\n    else:\n        print(\"You can't roll back an odometer!\")",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Forgetting <code>self</code> as the first method parameter gives <code>TypeError: sit() takes 0 positional arguments but 1 was given</code>."
+   }
+  },
+  {
+   "day": 17,
+   "phase": 0,
+   "title": "Inheritance and imports",
+   "reference": "PCC Ch 9",
+   "learn": "Child classes, super(), overriding methods, composition, importing classes, the random module.",
+   "practice": "Try It Yourself 9-6 to 9-15: ice cream stand, admin, dice, lottery.",
+   "lesson": {
+    "introHtml": "<b>Inheritance</b> lets a new class take on everything from an existing one and add its own extras. The original is the <b>parent</b> (or superclass); the new one is the <b>child</b> (or subclass).",
+    "parts": [
+     {
+      "title": "A child class",
+      "html": "Put the parent's name in brackets. <code>super().__init__()</code> runs the parent's setup so the child gets all its attributes. Then add new ones.",
+      "code": "class ElectricCar(Car):\n    def __init__(self, make, model, year):\n        super().__init__(make, model, year)\n        self.battery_kwh = 75\n\n    def describe_battery(self):\n        print(f\"This car has a {self.battery_kwh}-kWh battery.\")\n\ntesla = ElectricCar(\"tesla\", \"model s\", 2024)\nprint(tesla.describe())\ntesla.describe_battery()",
+      "output": "2024 Tesla Model S\nThis car has a 75-kWh battery."
+     },
+     {
+      "title": "Overriding a method",
+      "html": "Define a method with the same name in the child and Python uses the child's version.",
+      "code": "class ElectricCar(Car):\n    def fill_gas_tank(self):\n        print(\"This car doesn't have a gas tank!\")",
+      "output": ""
+     },
+     {
+      "title": "Composition: instances as attributes",
+      "html": "When a class grows big, split part of it into its own class and store an instance of it as an attribute. A car <i>has a</i> battery.",
+      "code": "class Battery:\n    def __init__(self, size=40):\n        self.size = size\n    def get_range(self):\n        return 150 if self.size == 40 else 225\n\nclass ElectricCar(Car):\n    def __init__(self, make, model, year):\n        super().__init__(make, model, year)\n        self.battery = Battery()\n\ncar = ElectricCar(\"nissan\", \"leaf\", 2024)\nprint(car.battery.get_range())",
+      "output": "150"
+     },
+     {
+      "title": "Importing classes",
+      "html": "Store classes in a module like <code>car.py</code> and import them just like functions.",
+      "code": "from car import Car, ElectricCar\nimport car     # then use car.Car(...)",
+      "output": ""
+     },
+     {
+      "title": "The standard library: random",
+      "html": "Python ships with many ready modules. <code>random</code> picks random values.",
+      "code": "from random import randint, choice\nprint(randint(1, 6))\nplayers = [\"charles\", \"martina\", \"florence\"]\nprint(choice(players))",
+      "output": "4\nmartina"
+     }
+    ],
+    "mistakeHtml": "Forgetting <code>super().__init__(...)</code> in a child's <code>__init__</code> means the parent's attributes never get created, and you'll see an AttributeError later."
+   }
+  },
+  {
+   "day": 18,
+   "phase": 0,
+   "title": "Files and exceptions",
+   "reference": "PCC Ch 10",
+   "learn": "pathlib, reading and writing files, try/except/else, FileNotFoundError, failing silently.",
+   "practice": "Try It Yourself 10-1 to 10-10: learning Python file, guest book, word counter.",
+   "lesson": {
+    "introHtml": "Real programs read and save data in files, and they keep running when something goes wrong. <b>Exceptions</b> are Python's way of reporting errors, and you can catch them.",
+    "parts": [
+     {
+      "title": "Reading a file",
+      "html": "<code>pathlib.Path</code> represents a file location. <code>read_text()</code> returns the whole file as one string. <code>splitlines()</code> turns it into a list of lines.",
+      "code": "from pathlib import Path\n\npath = Path(\"pi_digits.txt\")\ncontents = path.read_text()\nfor line in contents.splitlines():\n    print(line.strip())",
+      "output": "3.1415926535\n8979323846"
+     },
+     {
+      "title": "Writing a file",
+      "html": "<code>write_text()</code> creates the file, or replaces everything in it. It only writes strings, so convert numbers with <code>str()</code>.",
+      "code": "path = Path(\"programming.txt\")\ncontents = \"I love programming.\\n\"\ncontents += \"I love making games.\\n\"\npath.write_text(contents)",
+      "output": ""
+     },
+     {
+      "title": "try and except",
+      "html": "Code that might fail goes in <code>try</code>. If a specific error happens, Python jumps to the matching <code>except</code> block instead of crashing with a traceback.",
+      "code": "try:\n    print(5 / 0)\nexcept ZeroDivisionError:\n    print(\"You can't divide by zero!\")",
+      "output": "You can't divide by zero!"
+     },
+     {
+      "title": "The else block",
+      "html": "<code>else</code> runs only when the <code>try</code> block succeeded. Keep only the risky line in <code>try</code>.",
+      "code": "a = input(\"First number: \")\nb = input(\"Second number: \")\ntry:\n    answer = int(a) / int(b)\nexcept ZeroDivisionError:\n    print(\"You can't divide by 0!\")\nexcept ValueError:\n    print(\"Please type numbers only.\")\nelse:\n    print(answer)",
+      "output": ""
+     },
+     {
+      "title": "Handling a missing file",
+      "html": "Reading a file that doesn't exist raises <b>FileNotFoundError</b>. Catch it to show a friendly message, or use <code>pass</code> to fail silently.",
+      "code": "path = Path(\"alice.txt\")\ntry:\n    contents = path.read_text(encoding=\"utf-8\")\nexcept FileNotFoundError:\n    print(f\"Sorry, the file {path} does not exist.\")\nelse:\n    words = contents.split()\n    print(f\"The file has about {len(words)} words.\")",
+      "output": "Sorry, the file alice.txt does not exist."
+     }
+    ],
+    "mistakeHtml": "A bare <code>except:</code> with no error name hides every bug, including your typos. Always name the error you expect."
+   }
+  },
+  {
+   "day": 19,
+   "phase": 0,
+   "title": "Saving data with JSON",
+   "reference": "PCC Ch 10",
+   "learn": "json.dumps and json.loads, saving user data, refactoring into functions.",
+   "practice": "Try It Yourself 10-11 to 10-14, then make your to-do app save to and load from tasks.json.",
+   "lesson": {
+    "introHtml": "<b>JSON</b> (JavaScript Object Notation) is a text format for saving lists and dictionaries. Nearly every language can read it, so it's the standard way to store data and send it over the web.",
+    "parts": [
+     {
+      "title": "Saving with json.dumps()",
+      "html": "<code>json.dumps(data)</code> turns a Python list or dict into a JSON string. Write that string to a file.",
+      "code": "from pathlib import Path\nimport json\n\nnumbers = [2, 3, 5, 7, 11, 13]\npath = Path(\"numbers.json\")\npath.write_text(json.dumps(numbers))",
+      "output": ""
+     },
+     {
+      "title": "Loading with json.loads()",
+      "html": "<code>json.loads(text)</code> turns a JSON string back into Python data.",
+      "code": "contents = path.read_text()\nnumbers = json.loads(contents)\nprint(numbers)",
+      "output": "[2, 3, 5, 7, 11, 13]"
+     },
+     {
+      "title": "Remembering the user",
+      "html": "Load a saved name if the file exists, otherwise ask and save it.",
+      "code": "path = Path(\"username.json\")\nif path.exists():\n    username = json.loads(path.read_text())\n    print(f\"Welcome back, {username}!\")\nelse:\n    username = input(\"What is your name? \")\n    path.write_text(json.dumps(username))\n    print(f\"We'll remember you, {username}!\")",
+      "output": ""
+     },
+     {
+      "title": "Refactoring",
+      "html": "<b>Refactoring</b> means restructuring working code into smaller functions, each with one job, without changing what it does. It makes code easier to read, test and extend.",
+      "code": "def get_stored_username(path):\n    if path.exists():\n        return json.loads(path.read_text())\n    return None\n\ndef greet_user():\n    path = Path(\"username.json\")\n    username = get_stored_username(path)\n    if username:\n        print(f\"Welcome back, {username}!\")\n    else:\n        username = input(\"What is your name? \")\n        path.write_text(json.dumps(username))",
+      "output": ""
+     },
+     {
+      "title": "Upgrade your to-do app",
+      "html": "Load <code>tasks</code> from <code>tasks.json</code> at the start (or an empty list if the file doesn't exist), and save after every change. Your tasks now survive closing the program.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "JSON keys are always strings. If you save <code>{1: \"a\"}</code> and load it back, you get <code>{\"1\": \"a\"}</code>."
+   }
+  },
+  {
+   "day": 20,
+   "phase": 0,
+   "title": "Testing your code",
+   "reference": "PCC Ch 11",
+   "learn": "Installing pytest with pip, testing functions and classes, fixtures.",
+   "practice": "Try It Yourself 11-1 to 11-3, then write two tests for your to-do app's functions.",
+   "lesson": {
+    "introHtml": "A <b>test</b> is code that checks your other code gives the right answers. Tests let you change code with confidence: if you break something, a test fails and tells you. You'll use <b>pytest</b>, the most popular testing tool.",
+    "parts": [
+     {
+      "title": "Installing pytest with pip",
+      "html": "<b>pip</b> installs third-party packages. Run this in the terminal.",
+      "code": "python -m pip install --user pytest",
+      "output": ""
+     },
+     {
+      "title": "The code to test",
+      "html": "Save this in <code>name_function.py</code>.",
+      "code": "def get_formatted_name(first, last):\n    \"\"\"Generate a neatly formatted full name.\"\"\"\n    full_name = f\"{first} {last}\"\n    return full_name.title()",
+      "output": ""
+     },
+     {
+      "title": "Writing a test",
+      "html": "Test files and test functions must start with <code>test_</code>. An <code>assert</code> statement claims something is true; if it isn't, the test fails.",
+      "code": "# test_name_function.py\nfrom name_function import get_formatted_name\n\ndef test_first_last_name():\n    \"\"\"Do names like 'Janis Joplin' work?\"\"\"\n    formatted = get_formatted_name(\"janis\", \"joplin\")\n    assert formatted == \"Janis Joplin\"",
+      "output": ""
+     },
+     {
+      "title": "Running tests",
+      "html": "Type <code>pytest</code> in the folder. A dot means a passing test; <code>F</code> means a failure, with details showing what was expected and what came back.",
+      "code": "pytest",
+      "output": "test_name_function.py .                      [100%]\n========== 1 passed in 0.01s =========="
+     },
+     {
+      "title": "Common assertions",
+      "html": "Any expression that should be True can follow <code>assert</code>.",
+      "code": "assert a == b\nassert a != b\nassert a          # a is truthy\nassert not a\nassert item in my_list\nassert item not in my_list",
+      "output": ""
+     },
+     {
+      "title": "Fixtures",
+      "html": "A <b>fixture</b> is a reusable piece of setup. Mark a function with <code>@pytest.fixture</code> and use its name as a test parameter; pytest runs it and passes in the result.",
+      "code": "import pytest\nfrom survey import AnonymousSurvey\n\n@pytest.fixture\ndef survey():\n    return AnonymousSurvey(\"What language did you first learn?\")\n\ndef test_store_response(survey):\n    survey.store_response(\"English\")\n    assert \"English\" in survey.responses",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "When a test fails, fix your code, not the test, unless the test itself is wrong."
+   }
+  },
+  {
+   "day": 21,
+   "phase": 0,
+   "title": "Phase 1 project: expense tracker",
+   "reference": "Review Ch 1–11",
+   "learn": "No new reading. Skim your notes from days 1 to 20.",
+   "practice": "Build a command-line expense tracker: an Expense class, add and list, totals by category, saved as JSON, with three pytest tests.",
+   "lesson": {
+    "introHtml": "Project day. You'll build a complete program using what you learned in days 1–20. No new reading: work in small steps, run the code after each one, and look back at your notes when stuck.",
+    "parts": [
+     {
+      "title": "What you're building",
+      "html": "A command-line <b>expense tracker</b>: add expenses, list them, see totals by category, and keep them saved between runs.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Step 1: the Expense class",
+      "html": "",
+      "code": "class Expense:\n    def __init__(self, amount, category, note=\"\"):\n        self.amount = amount\n        self.category = category\n        self.note = note\n\n    def to_dict(self):\n        return {\"amount\": self.amount, \"category\": self.category, \"note\": self.note}",
+      "output": ""
+     },
+     {
+      "title": "Step 2: save and load with JSON",
+      "html": "",
+      "code": "from pathlib import Path\nimport json\n\nPATH = Path(\"expenses.json\")\n\ndef load():\n    if not PATH.exists():\n        return []\n    return [Expense(**d) for d in json.loads(PATH.read_text())]\n\ndef save(expenses):\n    PATH.write_text(json.dumps([e.to_dict() for e in expenses]))",
+      "output": ""
+     },
+     {
+      "title": "Step 3: totals by category",
+      "html": "",
+      "code": "def totals(expenses):\n    result = {}\n    for e in expenses:\n        result[e.category] = result.get(e.category, 0) + e.amount\n    return result",
+      "output": ""
+     },
+     {
+      "title": "Step 4: the menu loop",
+      "html": "Write a <code>while True</code> menu like your to-do app: (a)dd asks for amount (use <code>float()</code> inside try/except ValueError), category and note; (l)ist prints each expense; (t)otals prints the totals; (q)uit saves and exits.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Step 5: three tests",
+      "html": "In <code>test_expenses.py</code>, test that <code>totals()</code> adds two expenses in the same category, keeps different categories apart, and returns an empty dict for an empty list.",
+      "code": "def test_totals_same_category():\n    es = [Expense(5, \"food\"), Expense(7, \"food\")]\n    assert totals(es) == {\"food\": 12}",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Build one step at a time and run it. Writing 80 lines before running anything makes errors much harder to find."
+   }
+  },
+  {
+   "day": 22,
+   "phase": 1,
+   "title": "Alien Invasion: the game window",
+   "reference": "PCC Ch 12",
+   "learn": "Installing Pygame, the game loop, a Settings class, drawing the ship.",
+   "practice": "Follow the chapter to a window with your ship drawn at the bottom.",
+   "lesson": {
+    "introHtml": "For six days you'll build a 2D shooting game with <b>Pygame</b>, a library for games. A <b>library</b> (or package) is code other people wrote that you install and import. Games teach classes, loops and events better than anything else.",
+    "parts": [
+     {
+      "title": "Install Pygame",
+      "html": "",
+      "code": "python -m pip install --user pygame",
+      "output": ""
+     },
+     {
+      "title": "The game loop",
+      "html": "Every game runs a <b>main loop</b>: check for events (key presses, closing the window), update positions, then redraw the screen. It repeats about 60 times a second.",
+      "code": "import sys\nimport pygame\n\npygame.init()\nscreen = pygame.display.set_mode((1200, 800))\npygame.display.set_caption(\"Alien Invasion\")\nclock = pygame.time.Clock()\n\nwhile True:\n    for event in pygame.event.get():      # 1. events\n        if event.type == pygame.QUIT:\n            sys.exit()\n    screen.fill((230, 230, 230))          # 3. redraw\n    pygame.display.flip()\n    clock.tick(60)                        # 60 frames per second",
+      "output": ""
+     },
+     {
+      "title": "Colours and coordinates",
+      "html": "Colours are <b>RGB</b> tuples: red, green, blue, each 0 to 255. The screen's top-left corner is <code>(0, 0)</code>; x grows to the right and y grows <b>downwards</b>.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "A Settings class",
+      "html": "Store all settings in one class so you can tune the game in one place.",
+      "code": "class Settings:\n    def __init__(self):\n        self.screen_width = 1200\n        self.screen_height = 800\n        self.bg_color = (230, 230, 230)",
+      "output": ""
+     },
+     {
+      "title": "The game as a class",
+      "html": "Wrap the whole game in an <code>AlienInvasion</code> class with <code>run_game()</code> holding the loop. Split the loop into helper methods whose names start with an underscore, such as <code>_check_events()</code> and <code>_update_screen()</code>. The underscore means “used inside this class only”.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Drawing the ship",
+      "html": "Load an image with <code>pygame.image.load()</code>. Every image and shape has a <b>rect</b>, a rectangle with handy positions like <code>midbottom</code> and <code>center</code>. <code>blit()</code> draws an image at a rect.",
+      "code": "class Ship:\n    def __init__(self, game):\n        self.screen = game.screen\n        self.image = pygame.image.load(\"images/ship.bmp\")\n        self.rect = self.image.get_rect()\n        self.rect.midbottom = game.screen.get_rect().midbottom\n\n    def blitme(self):\n        self.screen.blit(self.image, self.rect)",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "If the window opens and closes instantly or freezes, check that <code>pygame.display.flip()</code> is inside the loop and that you handle <code>pygame.QUIT</code>."
+   }
+  },
+  {
+   "day": 23,
+   "phase": 1,
+   "title": "Alien Invasion: moving and firing",
+   "reference": "PCC Ch 12",
+   "learn": "Responding to keys, continuous movement, limiting range, firing and removing bullets.",
+   "practice": "Finish Chapter 12. Try It Yourself 12-5 or 12-6 (sideways shooter).",
+   "lesson": {
+    "introHtml": "Today the ship moves left and right with the arrow keys and fires bullets with the space bar. You'll meet <b>events</b> and <b>sprite groups</b>.",
+    "parts": [
+     {
+      "title": "Key events",
+      "html": "A <code>KEYDOWN</code> event happens when a key is pressed and <code>KEYUP</code> when released. Setting a movement <b>flag</b> on press and clearing it on release gives smooth, continuous movement.",
+      "code": "for event in pygame.event.get():\n    if event.type == pygame.KEYDOWN:\n        if event.key == pygame.K_RIGHT:\n            self.ship.moving_right = True\n    elif event.type == pygame.KEYUP:\n        if event.key == pygame.K_RIGHT:\n            self.ship.moving_right = False",
+      "output": ""
+     },
+     {
+      "title": "Updating position",
+      "html": "Store x as a float for smooth speed, then copy it into the rect, which only holds whole numbers. Check the screen edge before moving.",
+      "code": "def update(self):\n    if self.moving_right and self.rect.right < self.screen_rect.right:\n        self.x += self.settings.ship_speed\n    if self.moving_left and self.rect.left > 0:\n        self.x -= self.settings.ship_speed\n    self.rect.x = self.x",
+      "output": ""
+     },
+     {
+      "title": "Sprites and groups",
+      "html": "A <b>sprite</b> is a game object; subclass <code>pygame.sprite.Sprite</code>. A <code>Group</code> holds many sprites and can update or draw them all at once.",
+      "code": "class Bullet(pygame.sprite.Sprite):\n    def __init__(self, game):\n        super().__init__()\n        self.rect = pygame.Rect(0, 0, 3, 15)\n        self.rect.midtop = game.ship.rect.midtop\n        self.y = float(self.rect.y)\n\n    def update(self):\n        self.y -= 2.0          # move up\n        self.rect.y = self.y\n\n# in the game:\nself.bullets = pygame.sprite.Group()\nself.bullets.add(Bullet(self))\nself.bullets.update()",
+      "output": ""
+     },
+     {
+      "title": "Removing old bullets",
+      "html": "Bullets that leave the screen still exist and slow the game down. Loop over a <b>copy</b> of the group, because you can't remove items from something you are looping through.",
+      "code": "for bullet in self.bullets.copy():\n    if bullet.rect.bottom <= 0:\n        self.bullets.remove(bullet)",
+      "output": ""
+     },
+     {
+      "title": "Limiting bullets",
+      "html": "Only fire if <code>len(self.bullets) &lt; self.settings.bullets_allowed</code>. Small rules like this make a game feel designed.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Removing items from a list or group while looping over it skips items. Loop over <code>.copy()</code> instead."
+   }
+  },
+  {
+   "day": 24,
+   "phase": 1,
+   "title": "Alien Invasion: the fleet",
+   "reference": "PCC Ch 13",
+   "learn": "Creating one alien, building rows of aliens, moving the fleet.",
+   "practice": "Get the full fleet moving side to side and dropping down.",
+   "lesson": {
+    "introHtml": "Time to build the enemy fleet: one alien first, then rows that fill the screen, then movement side to side and down.",
+    "parts": [
+     {
+      "title": "One alien",
+      "html": "The <code>Alien</code> class is like <code>Ship</code>: a sprite with an image and a rect, starting near the top-left corner with a margin of one alien width.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Filling a row",
+      "html": "Keep adding aliens, spaced two alien widths apart, while there's room before the right edge.",
+      "code": "alien = Alien(self)\nw, h = alien.rect.size\nx, y = w, h\nwhile y < (self.settings.screen_height - 3 * h):\n    while x < (self.settings.screen_width - 2 * w):\n        self._create_alien(x, y)\n        x += 2 * w\n    x = w            # back to the left\n    y += 2 * h       # next row down",
+      "output": ""
+     },
+     {
+      "title": "Nested loops",
+      "html": "A loop inside a loop is a <b>nested loop</b>: the inner one runs completely on every pass of the outer one. Here the outer loop makes rows and the inner loop makes aliens in each row.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Moving the fleet",
+      "html": "Each alien moves by <code>speed * direction</code>, where direction is 1 (right) or -1 (left). When any alien touches an edge, drop the whole fleet and flip the direction.",
+      "code": "def check_edges(self):\n    r = self.screen.get_rect()\n    return self.rect.right >= r.right or self.rect.left <= 0\n\ndef _check_fleet_edges(self):\n    for alien in self.aliens.sprites():\n        if alien.check_edges():\n            for a in self.aliens.sprites():\n                a.rect.y += self.settings.fleet_drop_speed\n            self.settings.fleet_direction *= -1\n            break",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Forgetting <code>break</code> after flipping direction makes the fleet flip once per alien touching the edge, and it jitters in place."
+   }
+  },
+  {
+   "day": 25,
+   "phase": 1,
+   "title": "Alien Invasion: hits and game over",
+   "reference": "PCC Ch 13",
+   "learn": "Collisions, repopulating the fleet, ship hits, ending the game.",
+   "practice": "Finish Chapter 13. Try It Yourself 13-1 or 13-2 (stars).",
+   "lesson": {
+    "introHtml": "Now the game becomes a game: bullets destroy aliens, a new fleet appears when you clear one, and you lose ships when aliens reach you.",
+    "parts": [
+     {
+      "title": "Collisions",
+      "html": "<code>pygame.sprite.groupcollide()</code> compares two groups and returns a dictionary of everything that overlaps. The two <code>True</code> values tell it to delete both the bullet and the alien.",
+      "code": "collisions = pygame.sprite.groupcollide(\n    self.bullets, self.aliens, True, True)",
+      "output": ""
+     },
+     {
+      "title": "A new fleet",
+      "html": "When the alien group is empty, clear the bullets and create a new fleet.",
+      "code": "if not self.aliens:\n    self.bullets.empty()\n    self._create_fleet()",
+      "output": ""
+     },
+     {
+      "title": "When the ship is hit",
+      "html": "<code>spritecollideany(sprite, group)</code> returns the first sprite in the group touching the given sprite, or <code>None</code>. Use it to detect an alien hitting the ship.",
+      "code": "if pygame.sprite.spritecollideany(self.ship, self.aliens):\n    self._ship_hit()",
+      "output": ""
+     },
+     {
+      "title": "Game statistics",
+      "html": "A <code>GameStats</code> class tracks things that change during play, like ships left. On a hit, subtract one, clear the screen, recentre the ship and pause briefly with <code>time.sleep(0.5)</code>. At zero ships, set <code>game_active = False</code>.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "If aliens vanish without being hit, check that the arguments to <code>groupcollide</code> are in the order bullets, aliens."
+   }
+  },
+  {
+   "day": 26,
+   "phase": 1,
+   "title": "Alien Invasion: Play button and levels",
+   "reference": "PCC Ch 14",
+   "learn": "Adding a Play button, resetting, speeding up each level.",
+   "practice": "Get the Play button and levels working.",
+   "lesson": {
+    "introHtml": "A real game needs a start button and gets harder as you improve. Today: a Play button, mouse events and speeding up.",
+    "parts": [
+     {
+      "title": "A Button class",
+      "html": "Draw a filled rectangle and render text onto it with a font. <code>font.render()</code> turns text into an image you can blit.",
+      "code": "class Button:\n    def __init__(self, game, msg):\n        self.screen = game.screen\n        self.rect = pygame.Rect(0, 0, 200, 50)\n        self.rect.center = self.screen.get_rect().center\n        self.font = pygame.font.SysFont(None, 48)\n        self.msg_image = self.font.render(msg, True, (255, 255, 255), (0, 135, 0))\n        self.msg_rect = self.msg_image.get_rect(center=self.rect.center)\n\n    def draw(self):\n        self.screen.fill((0, 135, 0), self.rect)\n        self.screen.blit(self.msg_image, self.msg_rect)",
+      "output": ""
+     },
+     {
+      "title": "Mouse events",
+      "html": "<code>MOUSEBUTTONDOWN</code> fires on a click. <code>rect.collidepoint(pos)</code> checks if a point is inside a rectangle.",
+      "code": "elif event.type == pygame.MOUSEBUTTONDOWN:\n    if self.play_button.rect.collidepoint(pygame.mouse.get_pos()):\n        self._start_game()",
+      "output": ""
+     },
+     {
+      "title": "Resetting the game",
+      "html": "Starting means: reset stats, set the game active, empty aliens and bullets, make a new fleet, centre the ship and hide the mouse cursor with <code>pygame.mouse.set_visible(False)</code>.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Levelling up",
+      "html": "Split settings into fixed ones and <b>dynamic</b> ones that change during play. Multiply speeds by a <code>speedup_scale</code> each time a fleet is cleared, and reset them when a new game starts.",
+      "code": "def increase_speed(self):\n    self.ship_speed *= self.speedup_scale\n    self.bullet_speed *= self.speedup_scale\n    self.alien_speed *= self.speedup_scale",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "The invisible Play button can still be clicked during play unless you check <code>not self.game_active</code> before starting a new game."
+   }
+  },
+  {
+   "day": 27,
+   "phase": 1,
+   "title": "Alien Invasion: scoring and your twist",
+   "reference": "PCC Ch 14",
+   "learn": "Scoreboard, high score, level and ships remaining.",
+   "practice": "Finish Chapter 14, then add one twist of your own: new colours, sounds or a power-up.",
+   "lesson": {
+    "introHtml": "Final game day: a scoreboard showing score, high score, level and ships left. Then make the game your own.",
+    "parts": [
+     {
+      "title": "Rendering a score",
+      "html": "Turn the number into text, then into an image. <code>f'{score:,}'</code> adds thousands separators; <code>round(score, -1)</code> rounds to the nearest 10.",
+      "code": "rounded = round(self.stats.score, -1)\nscore_str = f\"{rounded:,}\"\nself.score_image = self.font.render(score_str, True, (30, 30, 30))\nself.score_rect = self.score_image.get_rect()\nself.score_rect.right = self.screen_rect.right - 20\nself.score_rect.top = 20",
+      "output": "12,340"
+     },
+     {
+      "title": "Scoring hits",
+      "html": "Each value in the collisions dictionary is a list of aliens hit by one bullet. Add points for every alien in every list.",
+      "code": "for aliens in collisions.values():\n    self.stats.score += self.settings.alien_points * len(aliens)",
+      "output": ""
+     },
+     {
+      "title": "High score",
+      "html": "Keep <code>high_score</code> in stats and update it when the score beats it. Bonus: save it to a JSON file (day 19) so it survives restarts.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Your twist",
+      "html": "Pick one: a sound effect with <code>pygame.mixer.Sound</code>, a new colour scheme, aliens that shoot back, or a power-up. Changing someone else's design is how you really learn it.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "If the score doesn't change on screen, you probably updated the number but forgot to call <code>prep_score()</code> to re-render the image."
+   }
+  },
+  {
+   "day": 28,
+   "phase": 1,
+   "title": "Charts with Matplotlib",
+   "reference": "PCC Ch 15",
+   "learn": "Installing Matplotlib, line graphs, styles, scatter plots, colormaps, saving plots.",
+   "practice": "Try It Yourself 15-1 and 15-2: cubes, coloured cubes.",
+   "lesson": {
+    "introHtml": "<b>Data visualisation</b> means showing data as pictures so patterns jump out. <b>Matplotlib</b> is Python's classic plotting library.",
+    "parts": [
+     {
+      "title": "Install and first line graph",
+      "html": "<code>plt.subplots()</code> creates a <b>figure</b> (the whole image) and an <b>axes</b> object (one plot). <code>ax.plot()</code> draws a line; <code>plt.show()</code> opens a window.",
+      "code": "python -m pip install --user matplotlib",
+      "output": ""
+     },
+     {
+      "title": "Plotting with labels",
+      "html": "Always pass both x and y values, and label the chart and axes.",
+      "code": "import matplotlib.pyplot as plt\n\ninputs = [1, 2, 3, 4, 5]\nsquares = [1, 4, 9, 16, 25]\n\nplt.style.use(\"seaborn-v0_8\")\nfig, ax = plt.subplots()\nax.plot(inputs, squares, linewidth=3)\nax.set_title(\"Square Numbers\", fontsize=24)\nax.set_xlabel(\"Value\", fontsize=14)\nax.set_ylabel(\"Square of Value\", fontsize=14)\nplt.show()",
+      "output": ""
+     },
+     {
+      "title": "Scatter plots",
+      "html": "<code>ax.scatter(x, y, s=size)</code> draws individual points. Generate data with a list comprehension.",
+      "code": "x = range(1, 1001)\ny = [n ** 2 for n in x]\nfig, ax = plt.subplots()\nax.scatter(x, y, c=y, cmap=plt.cm.Blues, s=10)\nax.axis([0, 1100, 0, 1_100_000])\nax.ticklabel_format(style=\"plain\")",
+      "output": ""
+     },
+     {
+      "title": "Colormaps and saving",
+      "html": "A <b>colormap</b> shades points by value (<code>c=y</code>, <code>cmap=plt.cm.Blues</code>). Save instead of showing with <code>plt.savefig(&quot;squares.png&quot;, bbox_inches=&quot;tight&quot;)</code>.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "<code>ax.plot(squares)</code> with only one list assumes x starts at 0, so your graph is shifted by one. Pass both lists."
+   }
+  },
+  {
+   "day": 29,
+   "phase": 1,
+   "title": "Random walks and dice",
+   "reference": "PCC Ch 15",
+   "learn": "A RandomWalk class, plotting walks, rolling dice with Plotly, histograms.",
+   "practice": "Try It Yourself 15-3 to 15-10. Pick two.",
+   "lesson": {
+    "introHtml": "Two classic simulations: a <b>random walk</b>, where each step goes in a random direction, and rolling dice thousands of times. You'll also try <b>Plotly</b>, which makes interactive charts.",
+    "parts": [
+     {
+      "title": "A RandomWalk class",
+      "html": "",
+      "code": "from random import choice\n\nclass RandomWalk:\n    def __init__(self, num_points=5000):\n        self.num_points = num_points\n        self.x_values = [0]\n        self.y_values = [0]\n\n    def fill_walk(self):\n        while len(self.x_values) < self.num_points:\n            x_step = choice([1, -1]) * choice([0, 1, 2, 3, 4])\n            y_step = choice([1, -1]) * choice([0, 1, 2, 3, 4])\n            if x_step == 0 and y_step == 0:\n                continue\n            self.x_values.append(self.x_values[-1] + x_step)\n            self.y_values.append(self.y_values[-1] + y_step)",
+      "output": ""
+     },
+     {
+      "title": "Plotting the walk",
+      "html": "Colour points by order so you can see where the walk went, and mark start and end.",
+      "code": "rw = RandomWalk(50_000)\nrw.fill_walk()\nfig, ax = plt.subplots(figsize=(15, 9))\norder = range(rw.num_points)\nax.scatter(rw.x_values, rw.y_values, c=order, cmap=plt.cm.Blues, s=1)\nax.scatter(0, 0, c=\"green\", s=100)\nax.scatter(rw.x_values[-1], rw.y_values[-1], c=\"red\", s=100)\nplt.show()",
+      "output": ""
+     },
+     {
+      "title": "Rolling dice",
+      "html": "A <code>Die</code> class with <code>roll()</code> returning <code>randint(1, self.num_sides)</code>. Roll 1,000 times and count each result with a list comprehension.",
+      "code": "results = [die.roll() for _ in range(1000)]\nfrequencies = [results.count(v) for v in range(1, 7)]",
+      "output": ""
+     },
+     {
+      "title": "A Plotly histogram",
+      "html": "Plotly Express draws interactive bar charts you can hover over in the browser.",
+      "code": "python -m pip install --user plotly\n\nimport plotly.express as px\nfig = px.bar(x=list(range(1, 7)), y=frequencies,\n             title=\"Results of rolling one D6 1,000 times\",\n             labels={\"x\": \"Result\", \"y\": \"Frequency\"})\nfig.show()",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "The variable name <code>_</code> in a loop means “I don't need this value”. It's a convention, not special syntax."
+   }
+  },
+  {
+   "day": 30,
+   "phase": 1,
+   "title": "Weather data from CSV",
+   "reference": "PCC Ch 16",
+   "learn": "The csv module, datetime, plotting highs and lows, handling missing data.",
+   "practice": "Follow the Sitka and Death Valley example, then Try It Yourself 16-1 or 16-2.",
+   "lesson": {
+    "introHtml": "<b>CSV</b> (comma-separated values) is the simplest data format: one record per line, values separated by commas. Today you'll chart real weather data.",
+    "parts": [
+     {
+      "title": "Reading a CSV file",
+      "html": "The <code>csv</code> module splits lines correctly. <code>next(reader)</code> takes the first line, the <b>header row</b> with column names.",
+      "code": "from pathlib import Path\nimport csv\n\nlines = Path(\"weather_data/sitka.csv\").read_text().splitlines()\nreader = csv.reader(lines)\nheader = next(reader)\nfor index, name in enumerate(header):\n    print(index, name)",
+      "output": "0 STATION\n1 NAME\n2 DATE\n..."
+     },
+     {
+      "title": "Pulling out a column",
+      "html": "Loop through the remaining rows and convert the text you need.",
+      "code": "highs = []\nfor row in reader:\n    highs.append(int(row[4]))",
+      "output": ""
+     },
+     {
+      "title": "Dates with datetime",
+      "html": "<code>datetime.strptime(text, format)</code> turns a date string into a date object. <code>%Y</code> is the 4-digit year, <code>%m</code> month, <code>%d</code> day.",
+      "code": "from datetime import datetime\nd = datetime.strptime(\"2021-07-01\", \"%Y-%m-%d\")\nprint(d)",
+      "output": "2021-07-01 00:00:00"
+     },
+     {
+      "title": "Shading between lines",
+      "html": "Plot highs and lows and fill the space between with <code>ax.fill_between(dates, highs, lows, alpha=0.1)</code>. <code>fig.autofmt_xdate()</code> tilts date labels so they don't overlap.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Missing data",
+      "html": "Real files have gaps. Wrap the conversion in try/except and skip bad rows.",
+      "code": "try:\n    high = int(row[4])\nexcept ValueError:\n    print(f\"Missing data for {row[2]}\")\nelse:\n    highs.append(high)",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Column positions differ between files. Print the header with <code>enumerate()</code> first instead of guessing indexes."
+   }
+  },
+  {
+   "day": 31,
+   "phase": 1,
+   "title": "Mapping earthquakes",
+   "reference": "PCC Ch 16",
+   "learn": "GeoJSON, json module on real data, a world map with Plotly scatter_geo.",
+   "practice": "Build the earthquake map. Try It Yourself 16-6 to 16-9, pick one.",
+   "lesson": {
+    "introHtml": "<b>GeoJSON</b> is JSON for map data. You'll load a real list of earthquakes and plot them on a world map.",
+    "parts": [
+     {
+      "title": "Exploring the data",
+      "html": "Load the file with <code>json.loads()</code>, then save a pretty version with <code>json.dumps(data, indent=4)</code> so you can read its structure.",
+      "code": "import json\nfrom pathlib import Path\n\ncontents = Path(\"eq_data/eq_data_1_day_m1.geojson\").read_text(encoding=\"utf-8\")\nall_eq = json.loads(contents)\nPath(\"readable.geojson\").write_text(json.dumps(all_eq, indent=4))",
+      "output": ""
+     },
+     {
+      "title": "Pulling out values",
+      "html": "Each earthquake is a <b>feature</b>. Magnitude is under <code>properties</code>; location is under <code>geometry</code>, with longitude first.",
+      "code": "mags, lons, lats = [], [], []\nfor eq in all_eq[\"features\"]:\n    mags.append(eq[\"properties\"][\"mag\"])\n    lons.append(eq[\"geometry\"][\"coordinates\"][0])\n    lats.append(eq[\"geometry\"][\"coordinates\"][1])",
+      "output": ""
+     },
+     {
+      "title": "A world map",
+      "html": "Plotly's <code>scatter_geo</code> places points by latitude and longitude. Size and colour them by magnitude.",
+      "code": "import plotly.express as px\nfig = px.scatter_geo(lat=lats, lon=lons, size=mags,\n                     color=mags, color_continuous_scale=\"Viridis\",\n                     projection=\"natural earth\",\n                     title=\"Global Earthquakes\")\nfig.show()",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "GeoJSON coordinates are [longitude, latitude], the opposite of how people usually say them."
+   }
+  },
+  {
+   "day": 32,
+   "phase": 1,
+   "title": "Talking to a web API",
+   "reference": "PCC Ch 17",
+   "learn": "requests, the GitHub API, processing a JSON response, a Plotly bar chart.",
+   "practice": "Chart the most-starred Python repos. Try It Yourself 17-1 (other languages).",
+   "lesson": {
+    "introHtml": "An <b>API</b> (application programming interface) is a website that sends data to programs instead of people, usually as JSON. You'll ask GitHub which Python projects are most popular.",
+    "parts": [
+     {
+      "title": "Install requests",
+      "html": "<b>requests</b> is the standard library for talking to websites.",
+      "code": "python -m pip install --user requests",
+      "output": ""
+     },
+     {
+      "title": "Making a call",
+      "html": "<code>requests.get(url)</code> sends the request. The <b>status code</b> 200 means success. <code>.json()</code> turns the reply into Python data.",
+      "code": "import requests\n\nurl = \"https://api.github.com/search/repositories\"\nurl += \"?q=language:python+sort:stars+stars:>10000\"\nheaders = {\"Accept\": \"application/vnd.github.v3+json\"}\nr = requests.get(url, headers=headers)\nprint(f\"Status code: {r.status_code}\")\n\nresponse = r.json()\nprint(f\"Total repositories: {response['total_count']}\")\nrepos = response[\"items\"]",
+      "output": "Status code: 200\nTotal repositories: ..."
+     },
+     {
+      "title": "Working with the results",
+      "html": "Each repository is a dictionary. Explore one with <code>print(repos[0].keys())</code>, then collect the fields you need.",
+      "code": "names = [repo[\"name\"] for repo in repos]\nstars = [repo[\"stargazers_count\"] for repo in repos]",
+      "output": ""
+     },
+     {
+      "title": "Chart it",
+      "html": "",
+      "code": "import plotly.express as px\nfig = px.bar(x=names, y=stars, title=\"Most-starred Python projects on GitHub\",\n             labels={\"x\": \"Repository\", \"y\": \"Stars\"})\nfig.show()",
+      "output": ""
+     },
+     {
+      "title": "Rate limits",
+      "html": "APIs limit how many requests you can make. GitHub allows a few searches per minute without signing in; if you get status 403, wait a minute.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Always check <code>r.status_code</code> before using the data. An error reply is also JSON, just without the keys you expect, so you'll get a confusing KeyError."
+   }
+  },
+  {
+   "day": 33,
+   "phase": 1,
+   "title": "Hacker News API and review",
+   "reference": "PCC Ch 17",
+   "learn": "The Hacker News API, looping over many requests, testing API code.",
+   "practice": "Try It Yourself 17-2 to 17-4. Write down three things from Phase 2 you want to use again.",
+   "lesson": {
+    "introHtml": "One more API, then a look back. Hacker News shares its top stories through a free API; you'll make many requests in a loop.",
+    "parts": [
+     {
+      "title": "Top stories",
+      "html": "One call gives a list of story IDs; then one call per ID gives the details.",
+      "code": "import requests\n\nurl = \"https://hacker-news.firebaseio.com/v0/topstories.json\"\nids = requests.get(url).json()\n\nstories = []\nfor story_id in ids[:10]:\n    url = f\"https://hacker-news.firebaseio.com/v0/item/{story_id}.json\"\n    item = requests.get(url).json()\n    stories.append({\n        \"title\": item[\"title\"],\n        \"comments\": item.get(\"descendants\", 0),\n    })",
+      "output": ""
+     },
+     {
+      "title": "Sorting dictionaries",
+      "html": "<code>sorted()</code> takes a <code>key</code>: a function that picks what to sort by. <code>itemgetter(&quot;comments&quot;)</code> picks that key from each dictionary.",
+      "code": "from operator import itemgetter\nstories = sorted(stories, key=itemgetter(\"comments\"), reverse=True)\nfor s in stories:\n    print(f\"{s['comments']:>4}  {s['title']}\")",
+      "output": ""
+     },
+     {
+      "title": "Phase 2 review",
+      "html": "You've built a game, charts from files and charts from live web data. Write down three techniques you want to keep using (for example classes for game objects, try/except for messy data, list comprehensions for pulling out columns).",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Use <code>dict.get(key, default)</code> on API data. Not every item has every key; here, some stories have no comments field at all."
+   }
+  },
+  {
+   "day": 34,
+   "phase": 2,
+   "title": "The Python data model",
+   "reference": "Fluent Ch 1",
+   "learn": "Special (dunder) methods, the FrenchDeck example, __len__, __getitem__, __repr__, __bool__.",
+   "practice": "Type out FrenchDeck and Vector. Add __repr__ to your Expense class from day 21.",
+   "lesson": {
+    "introHtml": "Welcome to Fluent Python. The big idea of chapter 1: Python's built-in behaviour (<code>len()</code>, <code>[]</code>, <code>for</code>, <code>+</code>, printing) is driven by <b>special methods</b>, whose names start and end with double underscores. People call them <b>dunder methods</b> (“double underscore”). Implement them and your own objects behave like built-in ones.",
+    "parts": [
+     {
+      "title": "How len() really works",
+      "html": "When you write <code>len(x)</code>, Python calls <code>x.__len__()</code>. <code>x[i]</code> calls <code>x.__getitem__(i)</code>. You almost never call dunders yourself; you write them, and Python calls them.",
+      "code": "print(len([1, 2, 3]))\nprint([1, 2, 3].__len__())   # what len() does behind the scenes",
+      "output": "3\n3"
+     },
+     {
+      "title": "A deck of cards",
+      "html": "Just two dunders make a class feel like a list. <code>namedtuple</code> creates a tiny class for records with named fields.",
+      "code": "import collections\nfrom random import choice\n\nCard = collections.namedtuple(\"Card\", [\"rank\", \"suit\"])\n\nclass FrenchDeck:\n    ranks = [str(n) for n in range(2, 11)] + list(\"JQKA\")\n    suits = \"spades diamonds clubs hearts\".split()\n\n    def __init__(self):\n        self._cards = [Card(r, s) for s in self.suits for r in self.ranks]\n\n    def __len__(self):\n        return len(self._cards)\n\n    def __getitem__(self, position):\n        return self._cards[position]\n\ndeck = FrenchDeck()\nprint(len(deck))\nprint(deck[0])\nprint(choice(deck))\nprint(deck[:3])",
+      "output": "52\nCard(rank='2', suit='spades')\nCard(rank='7', suit='hearts')\n[Card(rank='2', suit='spades'), Card(rank='3', suit='spades'), Card(rank='4', suit='spades')]"
+     },
+     {
+      "title": "Free features",
+      "html": "Because of <code>__getitem__</code>, the deck also supports slicing, <code>for card in deck</code>, <code>in</code> and <code>sorted()</code>, without writing any more code. That is the power of following Python's data model.",
+      "code": "print(Card(\"Q\", \"hearts\") in deck)\nfor card in reversed(deck[-2:]):\n    print(card)",
+      "output": "True\nCard(rank='A', suit='hearts')\nCard(rank='K', suit='hearts')"
+     },
+     {
+      "title": "__repr__, __add__, __bool__",
+      "html": "<code>__repr__</code> gives the text shown when you print or inspect an object. <code>__add__</code> defines <code>+</code>, <code>__mul__</code> defines <code>*</code>. <code>__bool__</code> decides whether the object counts as True.",
+      "code": "import math\n\nclass Vector:\n    def __init__(self, x=0, y=0):\n        self.x, self.y = x, y\n    def __repr__(self):\n        return f\"Vector({self.x!r}, {self.y!r})\"\n    def __abs__(self):\n        return math.hypot(self.x, self.y)\n    def __bool__(self):\n        return bool(abs(self))\n    def __add__(self, other):\n        return Vector(self.x + other.x, self.y + other.y)\n    def __mul__(self, scalar):\n        return Vector(self.x * scalar, self.y * scalar)\n\nv = Vector(3, 4)\nprint(v + Vector(1, 1), abs(v), v * 3, bool(Vector()))",
+      "output": "Vector(4, 5) 5.0 Vector(9, 12) False"
+     }
+    ],
+    "mistakeHtml": "<code>{self.x!r}</code> uses the value's repr, so strings show their quotes. Always make <code>__repr__</code> unambiguous; it's what you see when debugging."
+   }
+  },
+  {
+   "day": 35,
+   "phase": 2,
+   "title": "Sequences: comprehensions and tuples",
+   "reference": "Fluent Ch 2",
+   "learn": "Built-in sequences, listcomps vs generator expressions, tuples as records, unpacking.",
+   "practice": "Rewrite three loops from Phase 1 as comprehensions. Use tuple unpacking in a for loop.",
+   "lesson": {
+    "introHtml": "Chapter 2 surveys Python's <b>sequences</b>: ordered collections like lists, tuples, strings and ranges. Some are <b>mutable</b> (can change: list) and some are <b>immutable</b> (can't: tuple, str).",
+    "parts": [
+     {
+      "title": "List comprehensions, again, properly",
+      "html": "Use a listcomp when you are building a new list. Keep it short; if it needs more than two lines, use a normal loop. Variables inside a comprehension don't leak out.",
+      "code": "symbols = \"$¢£¥€\"\ncodes = [ord(s) for s in symbols if ord(s) > 127]\nprint(codes)\n\ncolors = [\"black\", \"white\"]\nsizes = [\"S\", \"M\", \"L\"]\ntshirts = [(c, s) for c in colors for s in sizes]\nprint(tshirts[:3])",
+      "output": "[162, 163, 165, 8364]\n[('black', 'S'), ('black', 'M'), ('black', 'L')]"
+     },
+     {
+      "title": "Generator expressions",
+      "html": "Same syntax with round brackets. A <b>generator expression</b> produces items one at a time instead of building the whole list in memory. Use it when you only need to loop once, for example inside <code>sum()</code>.",
+      "code": "total = sum(n * n for n in range(1_000_000))\nprint(total)",
+      "output": "333332833333500000"
+     },
+     {
+      "title": "Tuples as records",
+      "html": "A tuple can be a <b>record</b>: each position has a meaning, like (city, year, population). The position gives the field its meaning.",
+      "code": "lax = (\"Los Angeles\", 2003, 32_450)\ncity, year, pop = lax          # unpacking\nprint(city, year)",
+      "output": "Los Angeles 2003"
+     },
+     {
+      "title": "Unpacking tricks",
+      "html": "Swap without a temporary variable; use <code>*</code> to grab the rest; use <code>_</code> for values you don't need.",
+      "code": "a, b = 1, 2\na, b = b, a\nfirst, *rest = [1, 2, 3, 4]\nprint(a, b, first, rest)\n_, filename = \"/home/sam/notes.txt\".rsplit(\"/\", 1)\nprint(filename)",
+      "output": "2 1 1 [2, 3, 4]\nnotes.txt"
+     },
+     {
+      "title": "Pattern matching (Python 3.10+)",
+      "html": "<code>match</code> compares a value against shapes. It's a powerful upgrade on long if/elif chains when handling structured data.",
+      "code": "def handle(command):\n    match command.split():\n        case [\"go\", direction]:\n            return f\"Going {direction}\"\n        case [\"pick\", \"up\", item]:\n            return f\"Picked up {item}\"\n        case _:\n            return \"Unknown command\"\n\nprint(handle(\"go north\"))\nprint(handle(\"pick up key\"))",
+      "output": "Going north\nPicked up key"
+     }
+    ],
+    "mistakeHtml": "<code>[x for x in data]</code> with nothing else is just <code>list(data)</code>. Comprehensions should transform or filter something."
+   }
+  },
+  {
+   "day": 36,
+   "phase": 2,
+   "title": "Slicing, sorting and beyond lists",
+   "reference": "Fluent Ch 2",
+   "learn": "Slice objects, + and * on sequences, += pitfalls, sort vs sorted, bisect, array and deque.",
+   "practice": "Use deque(maxlen=5) to keep your last five expenses. Try bisect for grading scores.",
+   "lesson": {
+    "introHtml": "More from chapter 2: slicing in depth, the pitfalls of <code>+</code> and <code>*</code> on sequences, sorting, and when a list is the wrong tool.",
+    "parts": [
+     {
+      "title": "Slices with a step",
+      "html": "<b>Syntax:</b> <code>seq[start:stop:step]</code>. A step of -1 reverses.",
+      "code": "s = \"bicycle\"\nprint(s[::3])\nprint(s[::-1])\nprint(s[::-2])",
+      "output": "bye\nelcycib\neccb"
+     },
+     {
+      "title": "Assigning to slices",
+      "html": "On a mutable sequence you can replace, insert or delete a whole slice at once.",
+      "code": "nums = list(range(10))\nnums[2:5] = [20, 30]\ndel nums[5:7]\nprint(nums)",
+      "output": "[0, 1, 20, 30, 5, 8, 9]"
+     },
+     {
+      "title": "The list-of-lists trap",
+      "html": "<code>[[0] * 3] * 3</code> makes three references to <b>the same</b> inner list. Change one row and all rows change. Build it with a comprehension instead.",
+      "code": "bad = [[\"_\"] * 3] * 3\nbad[0][0] = \"X\"\nprint(bad)\ngood = [[\"_\"] * 3 for _ in range(3)]\ngood[0][0] = \"X\"\nprint(good)",
+      "output": "[['X', '_', '_'], ['X', '_', '_'], ['X', '_', '_']]\n[['X', '_', '_'], ['_', '_', '_'], ['_', '_', '_']]"
+     },
+     {
+      "title": "sort() vs sorted() with key",
+      "html": "Both accept <code>key</code>, a function applied to each item to decide its order, and <code>reverse</code>. Remember: <code>list.sort()</code> returns <code>None</code>.",
+      "code": "fruits = [\"grape\", \"raspberry\", \"apple\", \"banana\"]\nprint(sorted(fruits, key=len))\nprint(sorted(fruits, key=len, reverse=True))",
+      "output": "['grape', 'apple', 'banana', 'raspberry']\n['raspberry', 'banana', 'grape', 'apple']"
+     },
+     {
+      "title": "bisect: searching sorted data",
+      "html": "<code>bisect.bisect(sorted_list, x)</code> finds where x would go, very fast. Classic use: turning scores into grades.",
+      "code": "import bisect\ndef grade(score, breakpoints=[60, 70, 80, 90], grades=\"FDCBA\"):\n    return grades[bisect.bisect(breakpoints, score)]\nprint([grade(s) for s in [33, 99, 77, 70, 89, 90, 100]])",
+      "output": "['F', 'A', 'C', 'C', 'B', 'A', 'A']"
+     },
+     {
+      "title": "When not to use a list",
+      "html": "<code>deque</code> (double-ended queue) adds and removes quickly at both ends, and <code>maxlen</code> keeps only the latest items. <code>array</code> stores large amounts of numbers compactly.",
+      "code": "from collections import deque\nrecent = deque(maxlen=3)\nfor n in range(6):\n    recent.append(n)\nprint(recent)",
+      "output": "deque([3, 4, 5], maxlen=3)"
+     }
+    ],
+    "mistakeHtml": "<code>t = (1, 2, [30, 40]); t[2] += [50]</code> raises TypeError <b>and</b> still changes the list. Never put mutable items in a tuple you rely on being fixed."
+   }
+  },
+  {
+   "day": 37,
+   "phase": 2,
+   "title": "Dictionaries the smart way",
+   "reference": "Fluent Ch 3",
+   "learn": "dict comprehensions, setdefault, defaultdict, Counter, OrderedDict, missing keys.",
+   "practice": "Count word frequencies in a text file with Counter. Group expenses with defaultdict.",
+   "lesson": {
+    "introHtml": "Dictionaries power Python itself: variables, modules and class attributes are all stored in dicts. Chapter 3 shows the professional ways to build and use them.",
+    "parts": [
+     {
+      "title": "Dict comprehensions",
+      "html": "<b>Syntax:</b> <code>{key_expr: value_expr for item in iterable}</code>.",
+      "code": "codes = [(880, \"Bangladesh\"), (55, \"Brazil\"), (86, \"China\")]\ncountry_code = {country: code for code, country in codes}\nprint(country_code)\nprint({c.upper(): code for c, code in country_code.items() if code < 70})",
+      "output": "{'Bangladesh': 880, 'Brazil': 55, 'China': 86}\n{'BRAZIL': 55}"
+     },
+     {
+      "title": "Merging and unpacking",
+      "html": "<code>**d</code> unpacks a dict inside another. <code>|</code> merges two dicts (Python 3.9+); the right side wins on duplicate keys.",
+      "code": "a = {\"x\": 1, \"y\": 2}\nb = {\"y\": 20, \"z\": 30}\nprint({**a, **b})\nprint(a | b)",
+      "output": "{'x': 1, 'y': 20, 'z': 30}\n{'x': 1, 'y': 20, 'z': 30}"
+     },
+     {
+      "title": "setdefault: grouping in one line",
+      "html": "<code>d.setdefault(key, default)</code> returns the value for key, inserting the default first if the key is missing.",
+      "code": "index = {}\nfor word in [\"apple\", \"avocado\", \"banana\"]:\n    index.setdefault(word[0], []).append(word)\nprint(index)",
+      "output": "{'a': ['apple', 'avocado'], 'b': ['banana']}"
+     },
+     {
+      "title": "defaultdict",
+      "html": "A <code>defaultdict(list)</code> creates an empty list automatically for any missing key. Cleaner still.",
+      "code": "from collections import defaultdict\ngroups = defaultdict(list)\nfor word in [\"apple\", \"avocado\", \"banana\"]:\n    groups[word[0]].append(word)\nprint(dict(groups))",
+      "output": "{'a': ['apple', 'avocado'], 'b': ['banana']}"
+     },
+     {
+      "title": "Counter",
+      "html": "<code>Counter</code> counts things. <code>most_common(n)</code> gives the top n.",
+      "code": "from collections import Counter\nct = Counter(\"abracadabra\")\nprint(ct.most_common(2))\nct.update(\"aaaaazzz\")\nprint(ct[\"a\"])",
+      "output": "[('a', 5), ('b', 2)]\n10"
+     },
+     {
+      "title": "Views: keys(), values(), items()",
+      "html": "These return live <b>views</b>, not copies: they update when the dict changes, and <code>keys()</code> and <code>items()</code> support set operations like <code>&amp;</code>.",
+      "code": "d = {\"a\": 1, \"b\": 2}\nk = d.keys()\nd[\"c\"] = 3\nprint(k)\nprint(d.keys() & {\"b\", \"c\", \"z\"})",
+      "output": "dict_keys(['a', 'b', 'c'])\n{'b', 'c'}"
+     }
+    ],
+    "mistakeHtml": "<code>d[key]</code> on a missing key raises KeyError; <code>d.get(key)</code> returns None. Pick based on whether a missing key is a bug or a normal case."
+   }
+  },
+  {
+   "day": 38,
+   "phase": 2,
+   "title": "Sets and how dicts work",
+   "reference": "Fluent Ch 3",
+   "learn": "Set operations, set comprehensions, why keys must be hashable, how hash tables behave.",
+   "practice": "Find words two texts share and words unique to each using set operators.",
+   "lesson": {
+    "introHtml": "A <b>set</b> is an unordered collection of unique items. Sets make membership tests and comparisons between collections fast and short. Chapter 3 also explains <b>hashing</b>, the trick behind both sets and dicts.",
+    "parts": [
+     {
+      "title": "Creating sets",
+      "html": "Use <code>{1, 2, 3}</code> or <code>set(iterable)</code>. An empty set is <code>set()</code>, because <code>{}</code> is an empty dict. Duplicates disappear.",
+      "code": "print(set(\"mississippi\"))\nnums = {1, 2, 2, 3}\nprint(nums)",
+      "output": "{'m', 'p', 's', 'i'}\n{1, 2, 3}"
+     },
+     {
+      "title": "Set operations",
+      "html": "<code>|</code> union, <code>&amp;</code> intersection, <code>-</code> difference, <code>^</code> items in exactly one.",
+      "code": "a = {\"python\", \"java\", \"c\"}\nb = {\"python\", \"rust\"}\nprint(a | b)\nprint(a & b)\nprint(a - b)\nprint(a ^ b)",
+      "output": "{'c', 'rust', 'java', 'python'}\n{'python'}\n{'c', 'java'}\n{'c', 'rust', 'java'}"
+     },
+     {
+      "title": "Set comprehensions",
+      "html": "Curly braces with no colon.",
+      "code": "print({len(w) for w in [\"hi\", \"hello\", \"hey\", \"yo\"]})",
+      "output": "{2, 3, 5}"
+     },
+     {
+      "title": "Hashable",
+      "html": "An object is <b>hashable</b> if it has a hash value that never changes during its life and can be compared for equality. Only hashable objects can be set items or dict keys. Strings, numbers and tuples of hashable items are hashable; lists and dicts are not.",
+      "code": "print(hash(\"python\") == hash(\"python\"))\ns = {[1, 2]}",
+      "output": "True\nTypeError: unhashable type: 'list'"
+     },
+     {
+      "title": "Why it's fast",
+      "html": "A dict or set computes the key's hash to jump straight to its slot in a <b>hash table</b>, instead of checking every item. So <code>x in my_set</code> takes about the same time with 10 items or 10 million. <code>x in my_list</code> checks one by one.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Sets have no order, so <code>my_set[0]</code> raises TypeError. Convert with <code>sorted(my_set)</code> if you need order."
+   }
+  },
+  {
+   "day": 39,
+   "phase": 2,
+   "title": "Text versus bytes",
+   "reference": "Fluent Ch 4",
+   "learn": "Unicode, encode and decode, UnicodeError, reading files with an explicit encoding.",
+   "practice": "Write a script that reads a file with accented names and saves it safely as UTF-8.",
+   "lesson": {
+    "introHtml": "Humans use <b>text</b> (<code>str</code>); computers store and send <b>bytes</b>. Chapter 4 explains how they convert, and how to stop the dreaded UnicodeDecodeError.",
+    "parts": [
+     {
+      "title": "Characters and code points",
+      "html": "<b>Unicode</b> gives every character a number called a <b>code point</b>. <code>ord()</code> gets it; <code>chr()</code> goes back.",
+      "code": "print(ord(\"A\"), ord(\"é\"), ord(\"€\"))\nprint(chr(8364))",
+      "output": "65 233 8364\n€"
+     },
+     {
+      "title": "Encoding and decoding",
+      "html": "<b>Encoding</b> turns a str into bytes using a set of rules such as UTF-8. <b>Decoding</b> turns bytes back into a str. Bytes literals start with <code>b</code>.",
+      "code": "s = \"café\"\nb = s.encode(\"utf-8\")\nprint(b, len(s), len(b))\nprint(b.decode(\"utf-8\"))",
+      "output": "b'caf\\xc3\\xa9' 4 5\ncafé"
+     },
+     {
+      "title": "When it goes wrong",
+      "html": "Decoding with the wrong encoding gives garbage or an error.",
+      "code": "b = \"café\".encode(\"utf-8\")\nprint(b.decode(\"cp1252\"))\n\"€\".encode(\"ascii\")",
+      "output": "cafÃ©\nUnicodeEncodeError: 'ascii' codec can't encode character '\\u20ac'"
+     },
+     {
+      "title": "The Unicode sandwich",
+      "html": "The rule from the book: decode bytes to str as early as possible (when reading input), work only with str inside your program, and encode to bytes as late as possible (when writing output). Always pass <code>encoding=\"utf-8\"</code> when opening text files; the default differs between Windows and macOS.",
+      "code": "from pathlib import Path\ntext = Path(\"names.txt\").read_text(encoding=\"utf-8\")\nPath(\"out.txt\").write_text(text.upper(), encoding=\"utf-8\")",
+      "output": ""
+     },
+     {
+      "title": "Comparing text safely",
+      "html": "<code>casefold()</code> is a stronger <code>lower()</code> for case-insensitive comparison in any language.",
+      "code": "print(\"Straße\".casefold() == \"STRASSE\".casefold())",
+      "output": "True"
+     }
+    ],
+    "mistakeHtml": "Code that works on your Mac can crash on Windows when reading files without <code>encoding=\"utf-8\"</code>. Always state it."
+   }
+  },
+  {
+   "day": 40,
+   "phase": 2,
+   "title": "Functions are objects",
+   "reference": "Fluent Ch 5",
+   "learn": "First-class functions, higher-order functions, lambda, map and filter vs comprehensions, functools.partial.",
+   "practice": "Sort a list of dicts with key=lambda, then with operator.itemgetter.",
+   "lesson": {
+    "introHtml": "In Python, functions are <b>first-class objects</b>: you can store them in variables, put them in lists, pass them to other functions and return them from functions, just like numbers or strings.",
+    "parts": [
+     {
+      "title": "A function is an object",
+      "html": "Without brackets, a function's name refers to the function itself. With brackets, you call it.",
+      "code": "def factorial(n):\n    \"\"\"returns n!\"\"\"\n    return 1 if n < 2 else n * factorial(n - 1)\n\nfact = factorial\nprint(fact(5))\nprint(factorial.__doc__)\nprint(list(map(factorial, range(6))))",
+      "output": "120\nreturns n!\n[1, 1, 2, 6, 24, 120]"
+     },
+     {
+      "title": "Higher-order functions",
+      "html": "A <b>higher-order function</b> takes a function as an argument or returns one. <code>sorted(key=...)</code>, <code>map()</code> and <code>filter()</code> are examples.",
+      "code": "fruits = [\"strawberry\", \"fig\", \"apple\", \"cherry\"]\nprint(sorted(fruits, key=len))",
+      "output": "['fig', 'apple', 'cherry', 'strawberry']"
+     },
+     {
+      "title": "lambda",
+      "html": "A <b>lambda</b> is a tiny nameless function written in one expression. <b>Syntax:</b> <code>lambda params: expression</code>. Use it only for short arguments to other functions.",
+      "code": "print(sorted(fruits, key=lambda w: w[::-1]))",
+      "output": "['apple', 'fig', 'strawberry', 'cherry']"
+     },
+     {
+      "title": "Prefer comprehensions to map and filter",
+      "html": "They do the same and usually read better.",
+      "code": "print(list(map(factorial, filter(lambda n: n % 2, range(6)))))\nprint([factorial(n) for n in range(6) if n % 2])",
+      "output": "[1, 6, 120]\n[1, 6, 120]"
+     },
+     {
+      "title": "Keyword-only arguments",
+      "html": "Parameters after a bare <code>*</code> must be passed by name, which makes calls clearer.",
+      "code": "def tag(name, *, cls=None):\n    return f'<{name} class=\"{cls}\">'\nprint(tag(\"p\", cls=\"intro\"))",
+      "output": "<p class=\"intro\">"
+     },
+     {
+      "title": "operator and functools.partial",
+      "html": "<code>itemgetter</code> and <code>attrgetter</code> replace simple lambdas. <code>partial</code> fixes some arguments of a function to make a new one.",
+      "code": "from operator import itemgetter\nfrom functools import partial\n\ndata = [(\"tokyo\", 37), (\"delhi\", 31), (\"shanghai\", 27)]\nprint(sorted(data, key=itemgetter(1)))\n\ntriple = partial(lambda a, b: a * b, 3)\nprint(triple(7))",
+      "output": "[('shanghai', 27), ('delhi', 31), ('tokyo', 37)]\n21"
+     }
+    ],
+    "mistakeHtml": "<code>sorted(fruits, key=len())</code> fails: pass the function itself, <code>key=len</code>, not the result of calling it."
+   }
+  },
+  {
+   "day": 41,
+   "phase": 2,
+   "title": "Design patterns with functions",
+   "reference": "Fluent Ch 6",
+   "learn": "Strategy pattern, replacing classes with functions, the Command pattern.",
+   "practice": "Rebuild the discount strategy example from the chapter with plain functions.",
+   "lesson": {
+    "introHtml": "A <b>design pattern</b> is a well-known solution to a common problem. Chapter 6 shows that many classic patterns, which in other languages need several classes, become simple with first-class functions.",
+    "parts": [
+     {
+      "title": "The Strategy pattern",
+      "html": "Strategy means: choose one of several interchangeable algorithms at run time. Example: an online shop with different discount rules.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Strategies as plain functions",
+      "html": "Each discount is a function that takes an order and returns the discount. The order receives the function it should use.",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Order:\n    total: float\n    items: int\n    loyal: bool\n\ndef loyalty_promo(order):\n    return order.total * 0.05 if order.loyal else 0\n\ndef bulk_promo(order):\n    return order.total * 0.10 if order.items >= 20 else 0\n\ndef checkout(order, promo=None):\n    discount = promo(order) if promo else 0\n    return order.total - discount\n\no = Order(total=200, items=25, loyal=True)\nprint(checkout(o, loyalty_promo))\nprint(checkout(o, bulk_promo))",
+      "output": "190.0\n180.0"
+     },
+     {
+      "title": "Picking the best strategy",
+      "html": "Because functions are objects, you can keep them in a list and try each one.",
+      "code": "promos = [loyalty_promo, bulk_promo]\ndef best_promo(order):\n    return max(promo(order) for promo in promos)\nprint(checkout(o, best_promo))",
+      "output": "180.0"
+     },
+     {
+      "title": "dataclass in one line",
+      "html": "<code>@dataclass</code> writes <code>__init__</code>, <code>__repr__</code> and <code>__eq__</code> for you from the annotated fields. You'll use it constantly.",
+      "code": "print(o)",
+      "output": "Order(total=200, items=25, loyal=True)"
+     },
+     {
+      "title": "The Command pattern",
+      "html": "Command means: wrap an action so it can be stored and run later. In Python, a function or any object with <code>__call__</code> is already a command.",
+      "code": "queue = [lambda: print(\"save\"), lambda: print(\"email\")]\nfor command in queue:\n    command()",
+      "output": "save\nemail"
+     }
+    ],
+    "mistakeHtml": "If a class has only one method besides <code>__init__</code>, it can probably be a function."
+   }
+  },
+  {
+   "day": 42,
+   "phase": 2,
+   "title": "Decorators and closures",
+   "reference": "Fluent Ch 7",
+   "learn": "How decorators run, variable scope, closures, nonlocal.",
+   "practice": "Write a @timer decorator that prints how long a function took. Use it on day 29's random walk.",
+   "lesson": {
+    "introHtml": "A <b>decorator</b> is a function that takes another function and returns a modified one. Written with <code>@</code>, decorators add behaviour (timing, logging, caching) without touching the original code. To understand them you need <b>closures</b>.",
+    "parts": [
+     {
+      "title": "What @ means",
+      "html": "These two are identical. The decorator runs once, right when the function is defined.",
+      "code": "@decorate\ndef target():\n    print(\"running target()\")\n\n# is the same as\ndef target():\n    print(\"running target()\")\ntarget = decorate(target)",
+      "output": ""
+     },
+     {
+      "title": "Variable scope",
+      "html": "A <b>local</b> variable lives inside a function; a <b>global</b> one lives at the module level. If a function assigns to a name anywhere in its body, Python treats it as local everywhere in that function.",
+      "code": "b = 6\ndef f(a):\n    print(a)\n    print(b)\n    b = 9\nf(3)",
+      "output": "3\nUnboundLocalError: cannot access local variable 'b' where it is not associated with a value"
+     },
+     {
+      "title": "Closures",
+      "html": "A <b>closure</b> is an inner function that remembers variables from the function that created it, even after that outer function has finished.",
+      "code": "def make_averager():\n    series = []\n    def averager(new_value):\n        series.append(new_value)\n        return sum(series) / len(series)\n    return averager\n\navg = make_averager()\nprint(avg(10), avg(11), avg(12))",
+      "output": "10.0 10.5 11.0"
+     },
+     {
+      "title": "nonlocal",
+      "html": "To <b>reassign</b> (not just change) a variable from the enclosing function, declare it <code>nonlocal</code>.",
+      "code": "def make_counter():\n    count = 0\n    def counter():\n        nonlocal count\n        count += 1\n        return count\n    return counter\n\nc1 = make_counter()\nprint(c1(), c1(), c1())",
+      "output": "1 2 3"
+     },
+     {
+      "title": "Your first real decorator: @timer",
+      "html": "The inner function accepts any arguments with <code>*args, **kwargs</code>, runs the original, measures it, and returns its result.",
+      "code": "import time\n\ndef timer(func):\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = func(*args, **kwargs)\n        elapsed = time.perf_counter() - start\n        print(f\"{func.__name__} took {elapsed:.4f}s\")\n        return result\n    return wrapper\n\n@timer\ndef slow_sum(n):\n    return sum(range(n))\n\nprint(slow_sum(10_000_000))",
+      "output": "slow_sum took 0.1835s\n49999995000000"
+     }
+    ],
+    "mistakeHtml": "Forgetting <code>return result</code> in the wrapper makes every decorated function return <code>None</code>."
+   }
+  },
+  {
+   "day": 43,
+   "phase": 2,
+   "title": "Decorators in the standard library",
+   "reference": "Fluent Ch 7",
+   "learn": "functools.wraps, lru_cache, singledispatch, decorators with arguments.",
+   "practice": "Speed up a recursive Fibonacci with lru_cache. Write @repeat(n).",
+   "lesson": {
+    "introHtml": "The standard library includes ready-made decorators you'll use for real, and you'll learn to write decorators that take their own arguments.",
+    "parts": [
+     {
+      "title": "functools.wraps",
+      "html": "A plain wrapper hides the original's name and docstring. Decorate the wrapper with <code>@wraps(func)</code> to copy them across. Always do this.",
+      "code": "from functools import wraps\n\ndef timer(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        return func(*args, **kwargs)\n    return wrapper",
+      "output": ""
+     },
+     {
+      "title": "lru_cache and cache: memoisation",
+      "html": "<b>Memoisation</b> means remembering results so the same call isn't computed twice. It turns slow recursive functions fast.",
+      "code": "from functools import cache\n\n@cache\ndef fibonacci(n):\n    return n if n < 2 else fibonacci(n - 2) + fibonacci(n - 1)\n\nprint(fibonacci(80))",
+      "output": "23416728348467685"
+     },
+     {
+      "title": "Stacking decorators",
+      "html": "Decorators apply bottom up: the one nearest the function wraps it first.",
+      "code": "@timer\n@cache\ndef fib(n): ...\n# same as fib = timer(cache(fib))",
+      "output": ""
+     },
+     {
+      "title": "singledispatch",
+      "html": "Write one function with different versions depending on the type of the first argument.",
+      "code": "from functools import singledispatch\n\n@singledispatch\ndef show(obj):\n    return f\"object: {obj!r}\"\n\n@show.register\ndef _(n: int):\n    return f\"int: {n:,}\"\n\n@show.register\ndef _(items: list):\n    return \"list: \" + \", \".join(show(i) for i in items)\n\nprint(show([1_000, \"hi\"]))",
+      "output": "list: int: 1,000, object: 'hi'"
+     },
+     {
+      "title": "Decorators with arguments",
+      "html": "To write <code>@repeat(3)</code>, you need a <b>decorator factory</b>: a function that takes the argument and returns the real decorator. That's three nested levels.",
+      "code": "from functools import wraps\n\ndef repeat(n):\n    def decorator(func):\n        @wraps(func)\n        def wrapper(*args, **kwargs):\n            for _ in range(n):\n                result = func(*args, **kwargs)\n            return result\n        return wrapper\n    return decorator\n\n@repeat(3)\ndef hello():\n    print(\"hello\")\n\nhello()",
+      "output": "hello\nhello\nhello"
+     }
+    ],
+    "mistakeHtml": "<code>@repeat</code> without brackets passes the function in as <code>n</code>. A factory must always be called: <code>@repeat(3)</code>."
+   }
+  },
+  {
+   "day": 44,
+   "phase": 2,
+   "title": "References and mutability",
+   "reference": "Fluent Ch 8",
+   "learn": "Variables are labels, == vs is, shallow vs deep copies, mutable default arguments, del and garbage collection.",
+   "practice": "Reproduce the mutable-default-argument bug, then fix it with None.",
+   "lesson": {
+    "introHtml": "Chapter 8 fixes a common misunderstanding: variables are not boxes that contain values. They are <b>labels</b> attached to objects. Many puzzling bugs disappear once you see this.",
+    "parts": [
+     {
+      "title": "Variables are labels",
+      "html": "Assignment attaches a name to an object. Two names can label the same object, so changes through one name are visible through the other. This is called <b>aliasing</b>.",
+      "code": "a = [1, 2, 3]\nb = a\na.append(4)\nprint(b)",
+      "output": "[1, 2, 3, 4]"
+     },
+     {
+      "title": "== versus is",
+      "html": "<code>==</code> compares <b>values</b>. <code>is</code> compares <b>identity</b>: are they the very same object? <code>id()</code> shows an object's identity. Use <code>is</code> only to compare with <code>None</code>.",
+      "code": "x = [1, 2]\ny = [1, 2]\nprint(x == y, x is y)\nz = None\nprint(z is None)",
+      "output": "True False\nTrue"
+     },
+     {
+      "title": "Shallow copies",
+      "html": "<code>list(x)</code>, <code>x[:]</code> and <code>x.copy()</code> make a <b>shallow copy</b>: a new outer list, but the inner objects are shared.",
+      "code": "l1 = [3, [66, 55]]\nl2 = list(l1)\nl1[1].append(33)\nprint(l2)",
+      "output": "[3, [66, 55, 33]]"
+     },
+     {
+      "title": "Deep copies",
+      "html": "<code>copy.deepcopy()</code> copies everything, all the way down.",
+      "code": "import copy\nl1 = [3, [66, 55]]\nl3 = copy.deepcopy(l1)\nl1[1].append(33)\nprint(l3)",
+      "output": "[3, [66, 55]]"
+     },
+     {
+      "title": "The mutable default argument bug",
+      "html": "A default value is created <b>once</b>, when the function is defined, and shared by every call. A list default keeps growing.",
+      "code": "def add_item(item, basket=[]):\n    basket.append(item)\n    return basket\n\nprint(add_item(\"apple\"))\nprint(add_item(\"pear\"))      # surprise!\n\ndef add_item(item, basket=None):   # the fix\n    if basket is None:\n        basket = []\n    basket.append(item)\n    return basket",
+      "output": "['apple']\n['apple', 'pear']"
+     },
+     {
+      "title": "del and garbage collection",
+      "html": "<code>del x</code> deletes the <b>name</b>, not the object. Python frees an object automatically when no names refer to it any more.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Never use a list, dict or set as a default argument. Use <code>None</code> and create it inside."
+   }
+  },
+  {
+   "day": 45,
+   "phase": 2,
+   "title": "A Pythonic object",
+   "reference": "Fluent Ch 9",
+   "learn": "__repr__ vs __str__, classmethod vs staticmethod, formatting, hashable objects, __slots__.",
+   "practice": "Type out Vector2d. Give your Expense class __str__ and a from_dict classmethod.",
+   "lesson": {
+    "introHtml": "Chapter 9 builds a class, <code>Vector2d</code>, that behaves like a well-made built-in type. Along the way you'll learn the difference between repr and str, class methods, and how to make objects hashable.",
+    "parts": [
+     {
+      "title": "__repr__ vs __str__",
+      "html": "<code>__repr__</code> is for developers: unambiguous, ideally valid code that recreates the object. <code>__str__</code> is for users: what <code>print()</code> shows. If there's no <code>__str__</code>, Python uses <code>__repr__</code>.",
+      "code": "class Vector2d:\n    def __init__(self, x, y):\n        self.x = float(x)\n        self.y = float(y)\n    def __repr__(self):\n        return f\"Vector2d({self.x!r}, {self.y!r})\"\n    def __str__(self):\n        return str((self.x, self.y))\n    def __iter__(self):\n        return iter((self.x, self.y))\n    def __eq__(self, other):\n        return tuple(self) == tuple(other)\n\nv = Vector2d(3, 4)\nprint(repr(v))\nprint(v)\nx, y = v           # works thanks to __iter__",
+      "output": "Vector2d(3.0, 4.0)\n(3.0, 4.0)"
+     },
+     {
+      "title": "classmethod and staticmethod",
+      "html": "A <b>classmethod</b> receives the class (<code>cls</code>) instead of an instance. Its main use is an <b>alternative constructor</b>. A <b>staticmethod</b> receives nothing special; it's just a function that lives in the class.",
+      "code": "class Expense:\n    def __init__(self, amount, category):\n        self.amount = amount\n        self.category = category\n\n    @classmethod\n    def from_dict(cls, d):\n        return cls(d[\"amount\"], d[\"category\"])\n\n    @staticmethod\n    def is_valid(amount):\n        return amount > 0\n\ne = Expense.from_dict({\"amount\": 12.5, \"category\": \"food\"})\nprint(e.amount, Expense.is_valid(-3))",
+      "output": "12.5 False"
+     },
+     {
+      "title": "Formatting with __format__",
+      "html": "Format specs after a colon control how values appear: <code>.2f</code> two decimals, <code>,</code> thousands, <code>&gt;10</code> right-align in 10 spaces, <code>%</code> percent.",
+      "code": "print(f\"{1234.5678:,.2f}\")\nprint(f\"{0.256:.1%}\")\nprint(f\"[{'hi':>6}]\")",
+      "output": "1,234.57\n25.6%\n[    hi]"
+     },
+     {
+      "title": "Private attributes and properties",
+      "html": "A leading underscore (<code>_x</code>) means “internal, don't touch” by convention. A <code>@property</code> lets you read it like an attribute while preventing changes. Read-only attributes plus <code>__hash__</code> make an object hashable.",
+      "code": "class Point:\n    def __init__(self, x, y):\n        self._x, self._y = x, y\n    @property\n    def x(self):\n        return self._x\n    def __eq__(self, o):\n        return (self._x, self._y) == (o._x, o._y)\n    def __hash__(self):\n        return hash((self._x, self._y))\n\nprint(len({Point(1, 2), Point(1, 2)}))",
+      "output": "1"
+     },
+     {
+      "title": "__slots__",
+      "html": "<code>__slots__ = (\"x\", \"y\")</code> tells Python the exact attributes an instance has, saving a lot of memory when you create millions of objects.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "If you define <code>__eq__</code> without <code>__hash__</code>, instances become unhashable and can't go in sets. Define both, or neither."
+   }
+  },
+  {
+   "day": 46,
+   "phase": 2,
+   "title": "Sequence hacking",
+   "reference": "Fluent Ch 10",
+   "learn": "Building a multidimensional Vector, __getitem__ with slices, dynamic attributes, __eq__ and __hash__.",
+   "practice": "Make a small Playlist class that supports len(), indexing and slicing.",
+   "lesson": {
+    "introHtml": "Chapter 10 builds a multi-dimensional <code>Vector</code> that supports <code>len()</code>, indexing and slicing. The lesson: implement a <b>protocol</b>, an informal set of methods, and Python treats your object like any sequence.",
+    "parts": [
+     {
+      "title": "The sequence protocol",
+      "html": "A <b>protocol</b> is an informal interface: if your class has <code>__len__</code> and <code>__getitem__</code>, it behaves like a sequence. Python doesn't check what class it inherits from; this is called <b>duck typing</b> (“if it walks like a duck…”).",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Slicing that returns the right type",
+      "html": "When you slice, <code>__getitem__</code> receives a <code>slice</code> object instead of an int. Check for it and return a new instance of your class.",
+      "code": "class Playlist:\n    def __init__(self, songs):\n        self._songs = list(songs)\n    def __len__(self):\n        return len(self._songs)\n    def __getitem__(self, key):\n        if isinstance(key, slice):\n            return Playlist(self._songs[key])\n        return self._songs[key]\n    def __repr__(self):\n        return f\"Playlist({self._songs!r})\"\n\np = Playlist([\"intro\", \"verse\", \"chorus\", \"outro\"])\nprint(len(p), p[0], p[1:3])",
+      "output": "4 intro Playlist(['verse', 'chorus'])"
+     },
+     {
+      "title": "__getattr__ for dynamic attributes",
+      "html": "<code>__getattr__</code> runs only when normal attribute lookup fails. Use it to give a vector <code>v.x</code>, <code>v.y</code>, <code>v.z</code> shortcuts for its first components.",
+      "code": "class Vector:\n    letters = \"xyz\"\n    def __init__(self, *components):\n        self._c = components\n    def __getattr__(self, name):\n        if len(name) == 1 and name in self.letters:\n            return self._c[self.letters.index(name)]\n        raise AttributeError(f\"no attribute {name!r}\")\n\nprint(Vector(1, 2, 3).z)",
+      "output": "3"
+     },
+     {
+      "title": "Efficient equality and hashing",
+      "html": "For long vectors, compare lazily with <code>zip()</code> and <code>all()</code>, which stops at the first difference. Combine hashes with <code>functools.reduce</code> and <code>operator.xor</code>.",
+      "code": "def __eq__(self, other):\n    return len(self) == len(other) and all(a == b for a, b in zip(self, other))",
+      "output": ""
+     },
+     {
+      "title": "zip()",
+      "html": "<code>zip()</code> pairs up items from several iterables and stops at the shortest. <code>strict=True</code> raises an error if lengths differ.",
+      "code": "print(list(zip(\"abc\", [1, 2, 3])))",
+      "output": "[('a', 1), ('b', 2), ('c', 3)]"
+     }
+    ],
+    "mistakeHtml": "Without the <code>isinstance(key, slice)</code> check, slicing your object returns a plain list and loses your class's behaviour."
+   }
+  },
+  {
+   "day": 47,
+   "phase": 2,
+   "title": "Checkpoint: refactor the Pythonic way",
+   "reference": "Review Fluent Ch 1–10",
+   "learn": "No new reading. Skim your notes from days 34 to 46.",
+   "practice": "Refactor your day 21 expense tracker using dunders, Counter, comprehensions and a decorator. Keep the tests passing.",
+   "lesson": {
+    "introHtml": "Checkpoint day. Take your day 21 expense tracker and make it Pythonic with what you learned in days 34–46. The tests you wrote on day 21 must keep passing: that's what tests are for.",
+    "parts": [
+     {
+      "title": "1. A dataclass",
+      "html": "Replace the hand-written class.",
+      "code": "from dataclasses import dataclass, asdict\n\n@dataclass\nclass Expense:\n    amount: float\n    category: str\n    note: str = \"\"\n\n    @classmethod\n    def from_dict(cls, d):\n        return cls(**d)\n\n# saving: [asdict(e) for e in expenses]",
+      "output": ""
+     },
+     {
+      "title": "2. Counter-style totals",
+      "html": "Totals become one short function.",
+      "code": "from collections import defaultdict\n\ndef totals(expenses):\n    result = defaultdict(float)\n    for e in expenses:\n        result[e.category] += e.amount\n    return dict(result)",
+      "output": ""
+     },
+     {
+      "title": "3. An Expenses collection",
+      "html": "Wrap the list in a class with <code>__len__</code>, <code>__getitem__</code> and <code>__iter__</code> so you can write <code>len(book)</code> and <code>for e in book</code>.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "4. Decorators",
+      "html": "Put <code>@timer</code> on the load function, or write a <code>@autosave</code> decorator that saves after any method that changes data.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "5. Run your tests",
+      "html": "Run <code>pytest</code>. If something fails, compare the old and new behaviour. Commit to the habit: refactor, test, repeat.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Refactor in small steps and run the tests after each one. If you change everything at once and a test fails, you won't know which change broke it."
+   }
+  },
+  {
+   "day": 48,
+   "phase": 3,
+   "title": "Interfaces: protocols and ABCs",
+   "reference": "Fluent Ch 11",
+   "learn": "Duck typing, protocols, abstract base classes, when to subclass an ABC.",
+   "practice": "Write a Shape ABC with area(), and two subclasses. Try to instantiate the ABC and read the error.",
+   "lesson": {
+    "introHtml": "An <b>interface</b> is the set of methods an object offers. Python has two styles: informal <b>protocols</b> (duck typing) and formal <b>abstract base classes</b> (ABCs) that force subclasses to implement certain methods.",
+    "parts": [
+     {
+      "title": "Duck typing",
+      "html": "Python cares what an object can <i>do</i>, not what class it is. Any object with a <code>read()</code> method can be used where a file is expected.",
+      "code": "class Duck:\n    def speak(self): return \"Quack\"\nclass Robot:\n    def speak(self): return \"Beep\"\n\nfor thing in [Duck(), Robot()]:\n    print(thing.speak())",
+      "output": "Quack\nBeep"
+     },
+     {
+      "title": "Abstract base classes",
+      "html": "An <b>ABC</b> is a class you can't create directly. Methods marked <code>@abstractmethod</code> must be written by every subclass, or that subclass can't be created either.",
+      "code": "from abc import ABC, abstractmethod\nimport math\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        \"\"\"Return the area.\"\"\"\n\n    def describe(self):                  # normal method, inherited\n        return f\"{type(self).__name__} with area {self.area():.2f}\"\n\nclass Circle(Shape):\n    def __init__(self, r): self.r = r\n    def area(self): return math.pi * self.r ** 2\n\nclass Square(Shape):\n    def __init__(self, s): self.s = s\n    def area(self): return self.s ** 2\n\nprint(Circle(1).describe())\nprint(Square(3).describe())\nShape()",
+      "output": "Circle with area 3.14\nSquare with area 9.00\nTypeError: Can't instantiate abstract class Shape without an implementation for abstract method 'area'"
+     },
+     {
+      "title": "isinstance with ABCs",
+      "html": "The standard library defines ABCs in <code>collections.abc</code>. Checking against them is more flexible than checking for a concrete type.",
+      "code": "from collections import abc\nprint(isinstance([], abc.Sequence))\nprint(isinstance({}, abc.Mapping))\nprint(isinstance(\"hi\", abc.Iterable))",
+      "output": "True\nTrue\nTrue"
+     },
+     {
+      "title": "Static protocols with typing",
+      "html": "<code>typing.Protocol</code> describes duck typing for type checkers such as mypy: anything with the right methods fits, no inheritance needed.",
+      "code": "from typing import Protocol\n\nclass Speaker(Protocol):\n    def speak(self) -> str: ...\n\ndef greet(s: Speaker) -> None:\n    print(s.speak())",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Don't create ABCs just because you can. Most of the time duck typing is enough; use an ABC when many classes must share a guaranteed set of methods."
+   }
+  },
+  {
+   "day": 49,
+   "phase": 3,
+   "title": "Inheritance, for good or for worse",
+   "reference": "Fluent Ch 12",
+   "learn": "Subclassing built-ins, multiple inheritance, method resolution order, super(), mixins.",
+   "practice": "Print a class's __mro__. Write a small mixin that adds to_json() to any class.",
+   "lesson": {
+    "introHtml": "<b>Inheritance</b> reuses code, but it couples classes tightly. Chapter 12 shows how Python resolves methods in multiple inheritance and when composition is the better choice.",
+    "parts": [
+     {
+      "title": "super() and the MRO",
+      "html": "The <b>method resolution order</b> (MRO) is the order Python searches classes for a method. <code>super()</code> calls the next class in the MRO, not necessarily the direct parent.",
+      "code": "class A:\n    def ping(self): print(\"A\")\nclass B(A):\n    def ping(self):\n        print(\"B\"); super().ping()\nclass C(A):\n    def ping(self):\n        print(\"C\"); super().ping()\nclass D(B, C):\n    def ping(self):\n        print(\"D\"); super().ping()\n\nD().ping()\nprint([k.__name__ for k in D.__mro__])",
+      "output": "D\nB\nC\nA\n['D', 'B', 'C', 'A', 'object']"
+     },
+     {
+      "title": "Mixins",
+      "html": "A <b>mixin</b> is a small class that adds one feature to other classes through multiple inheritance. It isn't used on its own. Name it with <code>Mixin</code> at the end.",
+      "code": "import json\n\nclass JsonMixin:\n    def to_json(self):\n        return json.dumps(self.__dict__)\n\nclass User(JsonMixin):\n    def __init__(self, name, age):\n        self.name, self.age = name, age\n\nprint(User(\"sam\", 30).to_json())",
+      "output": "{\"name\": \"sam\", \"age\": 30}"
+     },
+     {
+      "title": "Don't subclass dict or list directly",
+      "html": "Built-in methods written in C don't call your overrides. Subclass <code>collections.UserDict</code> or <code>UserList</code> instead.",
+      "code": "from collections import UserDict\n\nclass UpperDict(UserDict):\n    def __setitem__(self, key, value):\n        super().__setitem__(key.upper(), value)\n\nd = UpperDict(a=1)\nd.update(b=2)\nprint(d)",
+      "output": "{'A': 1, 'B': 2}"
+     },
+     {
+      "title": "Favour composition",
+      "html": "If B <i>is a</i> kind of A, inheritance may fit. If B <i>has an</i> A, store an A as an attribute (composition, from day 17). Composition is easier to change later.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Deep inheritance trees (A → B → C → D → E) are hard to follow. Keep hierarchies shallow."
+   }
+  },
+  {
+   "day": 50,
+   "phase": 3,
+   "title": "Operator overloading",
+   "reference": "Fluent Ch 13",
+   "learn": "Unary and infix operators, __add__, __radd__, __mul__, rich comparisons, augmented assignment.",
+   "practice": "Make two Money objects add with + and compare with <.",
+   "lesson": {
+    "introHtml": "<b>Operator overloading</b> means defining what operators like <code>+</code>, <code>*</code>, <code>==</code> and <code>&lt;</code> do for your own objects. Done well, it makes code read like maths.",
+    "parts": [
+     {
+      "title": "Infix operators",
+      "html": "<code>a + b</code> calls <code>a.__add__(b)</code>. If that returns <code>NotImplemented</code>, Python tries <code>b.__radd__(a)</code>, the <b>reflected</b> version.",
+      "code": "class Money:\n    def __init__(self, cents):\n        self.cents = cents\n    def __repr__(self):\n        return f\"Money({self.cents / 100:.2f})\"\n    def __add__(self, other):\n        if isinstance(other, Money):\n            return Money(self.cents + other.cents)\n        return NotImplemented\n    def __radd__(self, other):          # lets sum() work\n        if other == 0:\n            return self\n        return self + other\n    def __mul__(self, n):\n        return Money(self.cents * n)\n\nprint(Money(250) + Money(199))\nprint(sum([Money(100), Money(50)]))\nprint(Money(250) * 3)",
+      "output": "Money(4.49)\nMoney(1.50)\nMoney(7.50)"
+     },
+     {
+      "title": "Rich comparisons",
+      "html": "<code>__eq__</code> <code>__lt__</code> <code>__le__</code> <code>__gt__</code> <code>__ge__</code>. <code>functools.total_ordering</code> fills in the rest if you write <code>__eq__</code> and one of the others.",
+      "code": "from functools import total_ordering\n\n@total_ordering\nclass Money:\n    def __init__(self, cents): self.cents = cents\n    def __eq__(self, o): return self.cents == o.cents\n    def __lt__(self, o): return self.cents < o.cents\n\nprint(Money(5) <= Money(9), max(Money(3), Money(8)).cents)",
+      "output": "True 8"
+     },
+     {
+      "title": "Unary operators",
+      "html": "<code>-x</code> calls <code>__neg__</code>, <code>+x</code> calls <code>__pos__</code>, <code>abs(x)</code> calls <code>__abs__</code>. They should return a new object, never change the original.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Augmented assignment",
+      "html": "<code>a += b</code> uses <code>__iadd__</code> if it exists (changing the object in place), otherwise falls back to <code>a = a + b</code> (making a new object). Immutable types shouldn't define <code>__iadd__</code>.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Return <code>NotImplemented</code> (a special value), not <code>raise NotImplementedError</code>, when an operator can't handle the other type. That lets Python try the reflected method."
+   }
+  },
+  {
+   "day": 51,
+   "phase": 3,
+   "title": "Iterators and generators",
+   "reference": "Fluent Ch 14",
+   "learn": "Iterables vs iterators, iter() and next(), generator functions, yield, generator expressions.",
+   "practice": "Write a generator that yields lines from a big file one at a time.",
+   "lesson": {
+    "introHtml": "Every <code>for</code> loop uses <b>iterators</b> behind the scenes. <b>Generators</b> are the easy way to write your own, producing values lazily, one at a time, which saves memory on big data.",
+    "parts": [
+     {
+      "title": "Iterable vs iterator",
+      "html": "An <b>iterable</b> is anything you can loop over (it has <code>__iter__</code>). An <b>iterator</b> is the object that hands out items one by one with <code>__next__</code>, and raises <code>StopIteration</code> when finished.",
+      "code": "it = iter([10, 20])\nprint(next(it))\nprint(next(it))\nnext(it)",
+      "output": "10\n20\nStopIteration"
+     },
+     {
+      "title": "What for really does",
+      "html": "<code>for x in data:</code> calls <code>iter(data)</code> once, then <code>next()</code> repeatedly until StopIteration, which it handles silently.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Generator functions",
+      "html": "Any function containing <code>yield</code> is a <b>generator function</b>. Calling it returns a generator object; the body runs only when you ask for values, pausing at each <code>yield</code>.",
+      "code": "def countdown(n):\n    print(\"starting\")\n    while n > 0:\n        yield n\n        n -= 1\n\ngen = countdown(3)\nprint(gen)\nfor x in gen:\n    print(x)",
+      "output": "<generator object countdown at 0x...>\nstarting\n3\n2\n1"
+     },
+     {
+      "title": "Reading huge files lazily",
+      "html": "A generator can process a 10 GB file using almost no memory, because only one line exists at a time.",
+      "code": "def read_lines(path):\n    with open(path, encoding=\"utf-8\") as f:\n        for line in f:\n            yield line.rstrip(\"\\n\")\n\nfor line in read_lines(\"big.log\"):\n    if \"ERROR\" in line:\n        print(line)",
+      "output": ""
+     },
+     {
+      "title": "An iterable class with a generator",
+      "html": "Make <code>__iter__</code> a generator and your class is iterable with no extra iterator class.",
+      "code": "class Sentence:\n    def __init__(self, text):\n        self.words = text.split()\n    def __iter__(self):\n        for w in self.words:\n            yield w\n\nprint(list(Sentence(\"one fish two fish\")))",
+      "output": "['one', 'fish', 'two', 'fish']"
+     }
+    ],
+    "mistakeHtml": "A generator can be looped over only once. A second loop gives nothing. Call the generator function again to start over."
+   }
+  },
+  {
+   "day": 52,
+   "phase": 3,
+   "title": "Generator pipelines and itertools",
+   "reference": "Fluent Ch 14",
+   "learn": "Lazy evaluation, itertools (count, islice, chain, groupby), yield from.",
+   "practice": "Build a three-stage pipeline: read lines, filter, count.",
+   "lesson": {
+    "introHtml": "Generators combine into <b>pipelines</b>, where each stage takes items from the previous one. The <code>itertools</code> module offers ready-made building blocks.",
+    "parts": [
+     {
+      "title": "A generator pipeline",
+      "html": "Each stage is a generator; nothing runs until the final loop pulls items through.",
+      "code": "def numbers():\n    for n in range(1, 11):\n        yield n\n\ndef evens(seq):\n    for n in seq:\n        if n % 2 == 0:\n            yield n\n\ndef squared(seq):\n    for n in seq:\n        yield n * n\n\nprint(list(squared(evens(numbers()))))",
+      "output": "[4, 16, 36, 64, 100]"
+     },
+     {
+      "title": "yield from",
+      "html": "<code>yield from iterable</code> yields every item from another iterable, a neat way to delegate to a sub-generator.",
+      "code": "def chain(*iterables):\n    for it in iterables:\n        yield from it\n\nprint(list(chain(\"ab\", [1, 2])))",
+      "output": "['a', 'b', 1, 2]"
+     },
+     {
+      "title": "itertools essentials",
+      "html": "<code>count</code> counts forever; <code>islice</code> takes a slice of any iterator; <code>chain</code> joins iterables; <code>accumulate</code> gives running totals.",
+      "code": "from itertools import count, islice, accumulate, chain\n\nprint(list(islice(count(10, 5), 4)))\nprint(list(accumulate([1, 2, 3, 4])))\nprint(list(chain([1], (2, 3))))",
+      "output": "[10, 15, 20, 25]\n[1, 3, 6, 10]\n[1, 2, 3]"
+     },
+     {
+      "title": "groupby",
+      "html": "<code>groupby</code> groups consecutive items with the same key. Sort by the same key first.",
+      "code": "from itertools import groupby\n\nwords = sorted([\"apple\", \"bee\", \"ant\", \"bat\", \"cow\"], key=len)\nfor length, group in groupby(words, key=len):\n    print(length, list(group))",
+      "output": "3 ['bee', 'ant', 'bat', 'cow']\n5 ['apple']"
+     },
+     {
+      "title": "Built-ins that consume iterables",
+      "html": "<code>sum</code>, <code>min</code>, <code>max</code>, <code>all</code>, <code>any</code>, <code>sorted</code>, <code>enumerate</code> and <code>zip</code> all accept any iterable, including generators.",
+      "code": "print(any(n > 9 for n in [3, 12]), all(n > 0 for n in [3, -1]))",
+      "output": "True False"
+     }
+    ],
+    "mistakeHtml": "<code>groupby</code> on unsorted data makes many small groups instead of one per key."
+   }
+  },
+  {
+   "day": 53,
+   "phase": 3,
+   "title": "Context managers and else blocks",
+   "reference": "Fluent Ch 15",
+   "learn": "with statements, __enter__ and __exit__, contextlib.contextmanager, else on for, while and try.",
+   "practice": "Write a timer context manager with @contextmanager.",
+   "lesson": {
+    "introHtml": "A <b>context manager</b> sets something up before a block of code and cleans it up afterwards, even if an error happens. The <code>with</code> statement uses one. Chapter 15 also explains Python's unusual <code>else</code> clauses.",
+    "parts": [
+     {
+      "title": "with",
+      "html": "<b>Syntax:</b> <code>with expression as name:</code>. The file below is closed automatically at the end of the block, even if an exception is raised inside.",
+      "code": "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"hello\")\nprint(f.closed)",
+      "output": "True"
+     },
+     {
+      "title": "The protocol: __enter__ and __exit__",
+      "html": "<code>__enter__</code> runs at the start; its return value is bound to the <code>as</code> name. <code>__exit__</code> runs at the end and receives details of any exception.",
+      "code": "import time\n\nclass Timer:\n    def __enter__(self):\n        self.start = time.perf_counter()\n        return self\n    def __exit__(self, exc_type, exc, tb):\n        self.elapsed = time.perf_counter() - self.start\n        print(f\"took {self.elapsed:.3f}s\")\n        return False          # don't hide exceptions\n\nwith Timer():\n    sum(range(5_000_000))",
+      "output": "took 0.062s"
+     },
+     {
+      "title": "@contextmanager: the easy way",
+      "html": "Write a generator with one <code>yield</code>: code before it is setup, code after it is cleanup. Use try/finally so cleanup always runs.",
+      "code": "from contextlib import contextmanager\nimport time\n\n@contextmanager\ndef timer(label):\n    start = time.perf_counter()\n    try:\n        yield\n    finally:\n        print(f\"{label}: {time.perf_counter() - start:.3f}s\")\n\nwith timer(\"loading\"):\n    data = list(range(1_000_000))",
+      "output": "loading: 0.021s"
+     },
+     {
+      "title": "else on for and while",
+      "html": "The <code>else</code> block runs only if the loop finished <b>without</b> hitting <code>break</code>. Think of it as “no break”.",
+      "code": "for n in [3, 5, 7]:\n    if n % 2 == 0:\n        print(\"found even\")\n        break\nelse:\n    print(\"no even numbers\")",
+      "output": "no even numbers"
+     },
+     {
+      "title": "else on try",
+      "html": "Runs only if the try block raised no exception (day 18). <code>finally</code> runs always.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Returning <code>True</code> from <code>__exit__</code> swallows the exception silently. Only do that on purpose."
+   }
+  },
+  {
+   "day": 54,
+   "phase": 3,
+   "title": "Concurrency with futures",
+   "reference": "Fluent Ch 17",
+   "learn": "Why threads help with waiting on the network, concurrent.futures, ThreadPoolExecutor, map and as_completed.",
+   "practice": "Fetch five web pages one by one, then in parallel, and compare the times.",
+   "lesson": {
+    "introHtml": "<b>Concurrency</b> means handling several tasks in overlapping time. When a program spends most of its time waiting (for websites, files, databases), running tasks concurrently with <b>threads</b> can make it many times faster. <code>concurrent.futures</code> is the simplest way.",
+    "parts": [
+     {
+      "title": "I/O-bound vs CPU-bound",
+      "html": "<b>I/O-bound</b> work waits on input/output, like downloads: threads help a lot. <b>CPU-bound</b> work is heavy calculation: threads don't help much in Python because of the <b>GIL</b> (global interpreter lock); use processes instead.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Sequential version",
+      "html": "",
+      "code": "import time\nimport requests\n\nURLS = [\"https://www.python.org\", \"https://pypi.org\",\n        \"https://docs.python.org\", \"https://peps.python.org\"]\n\ndef fetch(url):\n    return url, len(requests.get(url, timeout=10).content)\n\nstart = time.perf_counter()\nfor url in URLS:\n    print(fetch(url))\nprint(f\"sequential: {time.perf_counter() - start:.2f}s\")",
+      "output": "sequential: 2.10s"
+     },
+     {
+      "title": "ThreadPoolExecutor.map",
+      "html": "An <b>executor</b> manages a pool of worker threads. <code>executor.map(func, items)</code> runs func on every item concurrently and returns results in order.",
+      "code": "from concurrent.futures import ThreadPoolExecutor\n\nstart = time.perf_counter()\nwith ThreadPoolExecutor(max_workers=4) as executor:\n    for result in executor.map(fetch, URLS):\n        print(result)\nprint(f\"threaded: {time.perf_counter() - start:.2f}s\")",
+      "output": "threaded: 0.61s"
+     },
+     {
+      "title": "Futures and as_completed",
+      "html": "<code>submit()</code> returns a <b>future</b>, an object representing a result that will exist later. <code>as_completed()</code> yields futures as soon as each finishes, fastest first.",
+      "code": "from concurrent.futures import ThreadPoolExecutor, as_completed\n\nwith ThreadPoolExecutor() as ex:\n    futures = [ex.submit(fetch, u) for u in URLS]\n    for fut in as_completed(futures):\n        print(fut.result())",
+      "output": ""
+     },
+     {
+      "title": "Processes for heavy maths",
+      "html": "Swap in <code>ProcessPoolExecutor</code> for CPU-bound work; the code looks the same.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Exceptions inside a worker appear only when you call <code>future.result()</code>. If you never call it, errors vanish silently."
+   }
+  },
+  {
+   "day": 55,
+   "phase": 3,
+   "title": "asyncio basics",
+   "reference": "Fluent Ch 18",
+   "learn": "Event loop, coroutines, tasks. The book's examples use old syntax, so write them with async def and await.",
+   "practice": "Write an async program that runs three asyncio.sleep tasks at once and finishes in the time of the longest.",
+   "lesson": {
+    "introHtml": "<b>asyncio</b> runs many waiting tasks on a single thread by switching between them whenever one is waiting. The 1st-edition chapter uses old syntax (<code>@asyncio.coroutine</code>, <code>yield from</code>); modern Python uses <code>async</code> and <code>await</code>, shown here.",
+    "parts": [
+     {
+      "title": "Coroutines",
+      "html": "A function defined with <code>async def</code> is a <b>coroutine function</b>. Calling it creates a coroutine object; nothing runs until it is awaited or scheduled. <code>asyncio.run()</code> starts the <b>event loop</b>, the scheduler that runs coroutines.",
+      "code": "import asyncio\n\nasync def hello():\n    print(\"hello\")\n    await asyncio.sleep(1)     # pause without blocking others\n    print(\"world\")\n\nasyncio.run(hello())",
+      "output": "hello\nworld"
+     },
+     {
+      "title": "await",
+      "html": "<code>await</code> pauses the current coroutine until the awaited thing finishes, letting the event loop run other tasks meanwhile. You can only use it inside <code>async def</code>.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Running tasks at once with gather",
+      "html": "<code>asyncio.gather()</code> runs several coroutines concurrently and returns all results. Three one-, two- and three-second waits finish in about three seconds, not six.",
+      "code": "import asyncio, time\n\nasync def task(name, seconds):\n    await asyncio.sleep(seconds)\n    return f\"{name} done after {seconds}s\"\n\nasync def main():\n    start = time.perf_counter()\n    results = await asyncio.gather(task(\"A\", 1), task(\"B\", 2), task(\"C\", 3))\n    print(results)\n    print(f\"total: {time.perf_counter() - start:.1f}s\")\n\nasyncio.run(main())",
+      "output": "['A done after 1s', 'B done after 2s', 'C done after 3s']\ntotal: 3.0s"
+     },
+     {
+      "title": "Never block the loop",
+      "html": "A normal blocking call like <code>time.sleep()</code> or <code>requests.get()</code> freezes every task. Use async libraries (<code>asyncio.sleep</code>, <code>httpx.AsyncClient</code>) or <code>await asyncio.to_thread(blocking_func)</code>.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Threads or asyncio?",
+      "html": "Both suit I/O-bound work. Threads are simpler for a handful of tasks with existing libraries; asyncio scales to thousands of connections, like web servers and chat apps.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Calling a coroutine without <code>await</code> does nothing and gives the warning “coroutine was never awaited”."
+   }
+  },
+  {
+   "day": 56,
+   "phase": 3,
+   "title": "Properties and dynamic attributes",
+   "reference": "Fluent Ch 19",
+   "learn": "@property, getters and setters done right, __getattr__, keeping data valid.",
+   "practice": "Add a @property to your Expense class that refuses negative amounts.",
+   "lesson": {
+    "introHtml": "Chapter 19 shows how attributes can be computed on the fly. <b>Properties</b> let you start with plain attributes and add validation later, without changing any code that uses your class.",
+    "parts": [
+     {
+      "title": "@property",
+      "html": "A <b>property</b> looks like an attribute from outside but runs a method. <code>@property</code> defines the getter; <code>@name.setter</code> defines what happens on assignment.",
+      "code": "class Expense:\n    def __init__(self, amount):\n        self.amount = amount           # goes through the setter\n\n    @property\n    def amount(self):\n        return self._amount\n\n    @amount.setter\n    def amount(self, value):\n        if value < 0:\n            raise ValueError(\"amount must not be negative\")\n        self._amount = value\n\ne = Expense(10)\ne.amount = 25\nprint(e.amount)\ne.amount = -5",
+      "output": "25\nValueError: amount must not be negative"
+     },
+     {
+      "title": "Computed properties",
+      "html": "A property without a setter is read-only and can compute its value.",
+      "code": "class Rectangle:\n    def __init__(self, w, h):\n        self.w, self.h = w, h\n    @property\n    def area(self):\n        return self.w * self.h\n\nprint(Rectangle(3, 4).area)",
+      "output": "12"
+     },
+     {
+      "title": "Why not getters and setters?",
+      "html": "In Java you write <code>get_amount()</code> from day one “just in case”. In Python, start with a plain attribute; switch to a property only when you need logic. Callers never notice.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Dynamic attributes: getattr and __getattr__",
+      "html": "<code>getattr(obj, \"name\", default)</code> reads an attribute whose name is in a string. <code>__getattr__</code> (day 46) handles missing attributes, useful for wrapping JSON so you can write <code>data.user.name</code> instead of <code>data[\"user\"][\"name\"]</code>.",
+      "code": "class Record:\n    def __init__(self, data):\n        self._data = data\n    def __getattr__(self, name):\n        value = self._data[name]\n        return Record(value) if isinstance(value, dict) else value\n\nr = Record({\"user\": {\"name\": \"sam\"}})\nprint(r.user.name)",
+      "output": "sam"
+     }
+    ],
+    "mistakeHtml": "Inside the setter, store the value under a different name (<code>self._amount</code>). Writing <code>self.amount = value</code> calls the setter again forever: RecursionError."
+   }
+  },
+  {
+   "day": 57,
+   "phase": 3,
+   "title": "Descriptors and metaprogramming (overview)",
+   "reference": "Fluent Ch 20–21",
+   "learn": "Skim for the big ideas: what a descriptor is, class decorators, what metaclasses are for.",
+   "practice": "Write down where you have already used descriptors without knowing it (property, methods).",
+   "lesson": {
+    "introHtml": "The last two chapters go deep under the hood. You don't need to master them now: aim to recognise the ideas so you can read advanced code and frameworks like Django.",
+    "parts": [
+     {
+      "title": "Descriptors",
+      "html": "A <b>descriptor</b> is a class with <code>__get__</code>, <code>__set__</code> or <code>__delete__</code>, used as a class attribute to control access to an attribute on instances. <code>property</code>, methods, <code>classmethod</code> and <code>staticmethod</code> are all built on descriptors.",
+      "code": "class Positive:\n    def __set_name__(self, owner, name):\n        self.name = \"_\" + name\n    def __get__(self, obj, objtype=None):\n        return getattr(obj, self.name)\n    def __set__(self, obj, value):\n        if value <= 0:\n            raise ValueError(\"must be positive\")\n        setattr(obj, self.name, value)\n\nclass Item:\n    price = Positive()          # reusable validation\n    weight = Positive()\n    def __init__(self, price, weight):\n        self.price, self.weight = price, weight\n\nItem(9.99, 2)\nItem(9.99, 0)",
+      "output": "ValueError: must be positive"
+     },
+     {
+      "title": "Class decorators",
+      "html": "A decorator can take a class and return a modified class. <code>@dataclass</code> is the best-known example.",
+      "code": "def add_hello(cls):\n    cls.hello = lambda self: f\"hello from {type(self).__name__}\"\n    return cls\n\n@add_hello\nclass Dog: pass\n\nprint(Dog().hello())",
+      "output": "hello from Dog"
+     },
+     {
+      "title": "type: the class of classes",
+      "html": "Classes are objects too, and their class is <code>type</code>. You can even create a class by calling <code>type(name, bases, attributes)</code>.",
+      "code": "print(type(5), type(int))\nPoint = type(\"Point\", (), {\"x\": 0})\nprint(Point().x)",
+      "output": "<class 'int'> <class 'type'>\n0"
+     },
+     {
+      "title": "Metaclasses and __init_subclass__",
+      "html": "A <b>metaclass</b> is a class whose instances are classes; it customises how classes are built. Frameworks use them for things like Django models. For most needs, <code>__init_subclass__</code> is simpler: it runs whenever a subclass is created.",
+      "code": "class Plugin:\n    registry = []\n    def __init_subclass__(cls, **kw):\n        super().__init_subclass__(**kw)\n        Plugin.registry.append(cls.__name__)\n\nclass CsvExport(Plugin): pass\nclass PdfExport(Plugin): pass\nprint(Plugin.registry)",
+      "output": "['CsvExport', 'PdfExport']"
+     },
+     {
+      "title": "Reflect",
+      "html": "Write down: where have you already used descriptors without knowing? (Every method call, every <code>@property</code>.)",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "“Metaclasses are deeper magic than 99% of users should ever worry about.” If you're unsure whether you need one, you don't."
+   }
+  },
+  {
+   "day": 58,
+   "phase": 4,
+   "title": "Capstone: plan and core",
+   "reference": "Your project",
+   "learn": "Choose one: a habit tracker, a web scraper with a chart, a quiz game, or a small Django app (PCC Ch 18–20).",
+   "practice": "Write a one-paragraph spec, list three features, and build the first one.",
+   "lesson": {
+    "introHtml": "Capstone week starts. You'll build one complete project of your own over three hours. The goal is a finished, working, small program, not a perfect large one.",
+    "parts": [
+     {
+      "title": "Pick one project",
+      "html": "<b>Habit tracker</b>: daily check-ins saved to JSON, streaks, a Matplotlib chart.<br><b>News or price scraper</b>: fetch data from an API with requests, store it, chart it over time.<br><b>Quiz game</b>: questions in JSON, scoring, high scores, maybe Pygame.<br><b>Django web app</b> (Python Crash Course chapters 18–20): a learning log with user accounts. Choose this only if you're keen; it takes longer.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Write a one-paragraph spec",
+      "html": "What does it do, who is it for, and what are exactly three features for version 1? Anything else goes on a “later” list.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Set up the project",
+      "html": "One folder, a virtual environment so packages stay separate per project, and a first file.",
+      "code": "mkdir habit_tracker\ncd habit_tracker\npython -m venv .venv\n# Windows: .venv\\Scripts\\activate    macOS/Linux: source .venv/bin/activate\npython -m pip install matplotlib pytest",
+      "output": ""
+     },
+     {
+      "title": "A good structure",
+      "html": "",
+      "code": "habit_tracker/\n    habits.py        # classes and logic (no input/print)\n    storage.py       # load/save JSON\n    cli.py           # menu: input() and print()\n    test_habits.py   # pytest tests",
+      "output": ""
+     },
+     {
+      "title": "Build feature 1 today",
+      "html": "Start with the data model (a dataclass) and its logic, then the simplest menu that uses it. Run it after every few lines.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Scope creep kills projects. If an idea isn't one of your three features, write it on the later list and move on."
+   }
+  },
+  {
+   "day": 59,
+   "phase": 4,
+   "title": "Capstone: features and tests",
+   "reference": "Your project",
+   "learn": "Use what fits: classes, JSON or an API, generators, decorators.",
+   "practice": "Build the other two features and write at least three pytest tests.",
+   "lesson": {
+    "introHtml": "Day two: build features 2 and 3 and protect them with tests. Use the Pythonic tools from Fluent Python where they genuinely help, not to show off.",
+    "parts": [
+     {
+      "title": "Checklist of tools to consider",
+      "html": "<b>dataclass</b> for records, <b>defaultdict/Counter</b> for tallies, <b>comprehensions</b> for transforming lists, a <b>generator</b> for reading data, a <b>@property</b> for validation, a <b>context manager</b> or <b>decorator</b> for timing or saving, <b>try/except</b> around input and files.",
+      "code": "",
+      "output": ""
+     },
+     {
+      "title": "Keep logic separate from input/output",
+      "html": "Functions that compute things shouldn't call <code>input()</code> or <code>print()</code>. Then they're easy to test.",
+      "code": "# easy to test\ndef streak(days: list[date]) -> int:\n    ...\n\n# hard to test\ndef streak():\n    days = input(\"...\")\n    print(...)",
+      "output": ""
+     },
+     {
+      "title": "Write at least three tests",
+      "html": "One normal case, one edge case (empty data), one error case.",
+      "code": "import pytest\nfrom habits import streak, parse_amount\n\ndef test_streak_empty():\n    assert streak([]) == 0\n\ndef test_parse_rejects_text():\n    with pytest.raises(ValueError):\n        parse_amount(\"abc\")",
+      "output": ""
+     },
+     {
+      "title": "Handle bad input gracefully",
+      "html": "Run your program and try to break it: empty input, letters where numbers go, a deleted JSON file. Fix each crash with validation or try/except.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "<code>pytest.raises(ValueError)</code> is how you test that code fails correctly. Testing failure paths is as important as testing success."
+   }
+  },
+  {
+   "day": 60,
+   "phase": 4,
+   "title": "Capstone: polish and publish",
+   "reference": "PCC Appendix D",
+   "learn": "Git basics: init, add, commit, and pushing to GitHub.",
+   "practice": "Write a README, put your python60 folder on GitHub, and plan your next 60 days.",
+   "lesson": {
+    "introHtml": "Final day. Polish your project, share it on GitHub, and plan what comes next. Sixty hours ago you'd never written a line of Python.",
+    "parts": [
+     {
+      "title": "Write a README",
+      "html": "A <code>README.md</code> explains your project to strangers (and future you): what it does, how to install and run it, and a screenshot or example output.",
+      "code": "# Habit Tracker\n\nTrack daily habits from the terminal and see your streaks.\n\n## Run it\n    python -m venv .venv\n    pip install -r requirements.txt\n    python cli.py\n\n## Test it\n    pytest",
+      "output": ""
+     },
+     {
+      "title": "Git basics (PCC Appendix D)",
+      "html": "<b>Git</b> records snapshots of your project called <b>commits</b>, so you can always go back. A <code>.gitignore</code> file lists things not to track, like <code>.venv/</code> and <code>__pycache__/</code>.",
+      "code": "python -m pip freeze > requirements.txt\ngit init\ngit add .\ngit commit -m \"First version of habit tracker\"",
+      "output": ""
+     },
+     {
+      "title": "Push to GitHub",
+      "html": "Create an empty repository on github.com, then connect and push. Put your whole python60 folder up too; it shows your progress.",
+      "code": "git remote add origin https://github.com/YOUR_NAME/habit_tracker.git\ngit branch -M main\ngit push -u origin main",
+      "output": ""
+     },
+     {
+      "title": "What next",
+      "html": "Pick a direction and give it another 60 days: <b>web</b> (Django or FastAPI), <b>data</b> (pandas, Jupyter, then machine learning), or <b>automation</b> (scripts for files, spreadsheets and the web). Keep reading Fluent Python's chapters again as you grow; they make more sense each time.",
+      "code": "",
+      "output": ""
+     }
+    ],
+    "mistakeHtml": "Never commit passwords or API keys. Put them in a <code>.env</code> file and list it in <code>.gitignore</code>."
+   }
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+@using InterviewPilot.Application.Models
+@using InterviewPilot.Application.Services
+
+@* Shows text with every jargon term in red. Hover (or tab to) a red word to see its meaning
+   in a tooltip. The tooltip is pure CSS (see .jargon in app.css), so it needs no JavaScript. *@
+<span class="jargon-text">@foreach (var s in segments)
+{
+    if (s.Term is null)
+    {
+        @s.Text
+    }
+    else
+    {
+        <span class="jargon" tabindex="0" data-tip="@s.Term.Meaning" aria-label="@($"{s.Text}: {s.Term.Meaning}")">@s.Text</span>
+    }
+}</span>
+
+@code {
+    [Parameter] public string? Text { get; set; }
+    [Parameter] public IReadOnlyList<JargonTerm>? Terms { get; set; }
+
+    private IReadOnlyList<TextSegment> segments = [];
+
+    protected override void OnParametersSet() => segments = JargonHighlighter.Split(Text, Terms);
+}

@@ -1,0 +1,77 @@
+@page "/learn"
+@rendermode InteractiveServer
+@using InterviewPilot.Application.Interfaces
+@using InterviewPilot.Application.Models
+@inject ILearningCatalog Catalog
+@inject ILearningProgressStore Progress
+
+<PageTitle>Learn</PageTitle>
+
+<div class="container my-4" style="max-width: 1000px">
+    <h1 class="mb-1">🚀 Learn</h1>
+    <p class="text-secondary">
+        60-day courses, one hour a day. On a course card, choose or upload your references (for example your
+        Python book), then open the 60-day plan and work through it one day at a time. Each day can be
+        explained from your references or taught by AI.
+    </p>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+        @foreach (var plan in Catalog.Plans)
+        {
+            var done = counts.GetValueOrDefault(plan.Id);
+            var total = plan.Days.Count;
+            var percent = total == 0 ? 0 : 100 * done / total;
+            <div class="col">
+                <div class="card h-100 shadow-sm learn-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="fs-1 lh-1 mb-2" aria-hidden="true">@plan.Icon</div>
+                        <h5 class="card-title mb-1">@plan.Title</h5>
+                        <small class="text-secondary mb-2">@total days · @(plan.MinutesPerDay / 60.0 == 1 ? "1 hour" : $"{plan.MinutesPerDay} minutes") a day</small>
+                        <p class="small flex-grow-1">@plan.Summary</p>
+
+                        <label class="small fw-semibold mb-1">Your references for this course</label>
+                        <div class="mb-3">
+                            <ReferencePicker PlanId="@plan.Id" />
+                        </div>
+
+                        @if (next.GetValueOrDefault(plan.Id) is { } today)
+                        {
+                            <div class="small mb-2"><strong>Next:</strong> Day @today.Day · @today.Title</div>
+                        }
+
+                        <div class="d-flex justify-content-between small text-secondary mb-1">
+                            <span>@done of @total days done</span><span>@percent%</span>
+                        </div>
+                        <div class="progress mb-3" role="progressbar" aria-label="@($"{plan.Title} progress")" style="height: 6px">
+                            <div class="progress-bar" style="width: @percent%"></div>
+                        </div>
+
+                        <a class="btn @(done > 0 ? "btn-primary" : "btn-outline-primary")" href="@($"learn/{plan.Id}")">
+                            @(done == 0 ? "Open the 60-day plan" : done >= total ? "Review the course" : "Continue the 60-day plan")
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <p class="small text-secondary mt-4">
+        Want a course that isn't here? New 60-day plans can be added as JSON files in
+        <code>src/InterviewPilot.Infrastructure/Learning/Data</code>.
+    </p>
+</div>
+
+@code {
+    private IReadOnlyDictionary<string, int> counts = new Dictionary<string, int>();
+    private readonly Dictionary<string, PlanDay> next = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        counts = await Progress.GetDoneCountsAsync();
+        foreach (var plan in Catalog.Plans)
+        {
+            var doneDays = await Progress.GetDoneDaysAsync(plan.Id);
+            if (plan.Days.FirstOrDefault(d => !doneDays.Contains(d.Day)) is { } day) next[plan.Id] = day;
+        }
+    }
+}

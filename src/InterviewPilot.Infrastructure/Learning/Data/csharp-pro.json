@@ -1,0 +1,581 @@
+{
+ "id": "csharp-pro",
+ "title": "Pro C# and .NET",
+ "icon": "💜",
+ "minutesPerDay": 60,
+ "summary": "Go from working C# to senior-level C#: language depth, runtime internals, async, performance, ASP.NET Core and testing.",
+ "phases": [
+  {
+   "name": "Modern C# language",
+   "days": "1–14",
+   "source": "C# 12 in a Nutshell, Microsoft Learn",
+   "description": "Types, generics, LINQ, records, pattern matching and nullable reference types."
+  },
+  {
+   "name": "Runtime and memory",
+   "days": "15–24",
+   "source": "Microsoft .NET docs, Pro .NET Memory Management",
+   "description": "The CLR, JIT, garbage collection, Span and performance tools."
+  },
+  {
+   "name": "Async and concurrency",
+   "days": "25–34",
+   "source": "Microsoft async docs",
+   "description": "async/await internals, Tasks, cancellation, channels and thread safety."
+  },
+  {
+   "name": "ASP.NET Core and data",
+   "days": "35–50",
+   "source": "Microsoft ASP.NET Core and EF Core docs",
+   "description": "Middleware, DI, minimal APIs, gRPC, EF Core performance and security."
+  },
+  {
+   "name": "Quality and architecture",
+   "days": "51–60",
+   "source": "Microsoft architecture guides",
+   "description": "Testing, Clean Architecture, benchmarking and a capstone."
+  }
+ ],
+ "days": [
+  {
+   "day": 1,
+   "phase": 0,
+   "title": "Value vs reference types",
+   "reference": "Nutshell Ch 2",
+   "learn": "Stack vs heap, copying, boxing, structs vs classes.",
+   "practice": "Write code that shows a struct copy and a class reference.",
+   "lesson": null
+  },
+  {
+   "day": 2,
+   "phase": 0,
+   "title": "Classes, records and structs",
+   "reference": "Nutshell Ch 3–4",
+   "learn": "Records, value equality, init, with-expressions.",
+   "practice": "Model a Money value object as a record struct.",
+   "lesson": null
+  },
+  {
+   "day": 3,
+   "phase": 0,
+   "title": "Interfaces and inheritance",
+   "reference": "Nutshell Ch 3",
+   "learn": "Abstract classes, default interface methods, sealed.",
+   "practice": "Refactor a class hierarchy into interfaces.",
+   "lesson": null
+  },
+  {
+   "day": 4,
+   "phase": 0,
+   "title": "Generics in depth",
+   "reference": "Nutshell Ch 3",
+   "learn": "Constraints, variance (in/out), generic methods.",
+   "practice": "Write a generic Result<T> type with constraints.",
+   "lesson": null
+  },
+  {
+   "day": 5,
+   "phase": 0,
+   "title": "Delegates, lambdas and events",
+   "reference": "Nutshell Ch 4",
+   "learn": "Func, Action, closures, event patterns.",
+   "practice": "Build a small event-driven order notifier.",
+   "lesson": null
+  },
+  {
+   "day": 6,
+   "phase": 0,
+   "title": "LINQ fundamentals",
+   "reference": "Nutshell Ch 8",
+   "learn": "Deferred execution, query vs method syntax.",
+   "practice": "Rewrite 5 loops as LINQ queries.",
+   "lesson": null
+  },
+  {
+   "day": 7,
+   "phase": 0,
+   "title": "LINQ in depth",
+   "reference": "Nutshell Ch 9",
+   "learn": "GroupBy, Join, SelectMany, IEnumerable vs IQueryable.",
+   "practice": "Write a report query over orders and customers.",
+   "lesson": null
+  },
+  {
+   "day": 8,
+   "phase": 0,
+   "title": "Pattern matching",
+   "reference": "Microsoft Learn: patterns",
+   "learn": "Switch expressions, property, list and relational patterns.",
+   "practice": "Replace an if-else chain with a switch expression.",
+   "lesson": null
+  },
+  {
+   "day": 9,
+   "phase": 0,
+   "title": "Nullable reference types",
+   "reference": "Microsoft Learn: nullable",
+   "learn": "Warnings, annotations, null-forgiving, migration.",
+   "practice": "Turn on nullable in a project and fix all warnings.",
+   "lesson": null
+  },
+  {
+   "day": 10,
+   "phase": 0,
+   "title": "Exceptions done right",
+   "reference": "Microsoft Learn: exceptions",
+   "learn": "When to throw, custom exceptions, filters, finally.",
+   "practice": "Add global exception handling with ProblemDetails.",
+   "lesson": null
+  },
+  {
+   "day": 11,
+   "phase": 0,
+   "title": "Collections",
+   "reference": "Nutshell Ch 7",
+   "learn": "List, Dictionary, HashSet, immutable and frozen collections.",
+   "practice": "Benchmark List vs HashSet lookups.",
+   "lesson": null
+  },
+  {
+   "day": 12,
+   "phase": 0,
+   "title": "Strings and text",
+   "reference": "Nutshell Ch 6",
+   "learn": "Immutability, StringBuilder, interpolation, culture.",
+   "practice": "Build a fast CSV line builder.",
+   "lesson": null
+  },
+  {
+   "day": 13,
+   "phase": 0,
+   "title": "Newest C# features",
+   "reference": "What's new in C# docs",
+   "learn": "Primary constructors, collection expressions, latest additions.",
+   "practice": "Refactor a class using primary constructors.",
+   "lesson": null
+  },
+  {
+   "day": 14,
+   "phase": 0,
+   "title": "Review: language quiz",
+   "reference": "Your notes",
+   "learn": "Revise days 1 to 13.",
+   "practice": "Answer 20 C# interview questions out loud.",
+   "lesson": null
+  },
+  {
+   "day": 15,
+   "phase": 1,
+   "title": "How the CLR runs your code",
+   "reference": "Microsoft .NET docs",
+   "learn": "IL, JIT, tiered compilation, assemblies.",
+   "practice": "Inspect IL of a small method with an IL viewer.",
+   "lesson": null
+  },
+  {
+   "day": 16,
+   "phase": 1,
+   "title": "Garbage collection",
+   "reference": "Microsoft GC docs",
+   "learn": "Generations, LOH, server vs workstation GC.",
+   "practice": "Watch GC counts with dotnet-counters under load.",
+   "lesson": null
+  },
+  {
+   "day": 17,
+   "phase": 1,
+   "title": "IDisposable and resources",
+   "reference": "Microsoft Learn: dispose pattern",
+   "learn": "using, await using, finalizers, SafeHandle.",
+   "practice": "Find and fix a resource leak in sample code.",
+   "lesson": null
+  },
+  {
+   "day": 18,
+   "phase": 1,
+   "title": "Span, Memory and ArrayPool",
+   "reference": "Microsoft Learn: Span",
+   "learn": "Slicing without copies, stackalloc, pooling.",
+   "practice": "Parse a CSV line with Span and no allocations.",
+   "lesson": null
+  },
+  {
+   "day": 19,
+   "phase": 1,
+   "title": "Allocation-aware code",
+   "reference": "Microsoft performance blogs",
+   "learn": "Boxing, closures, LINQ costs, string allocations.",
+   "practice": "Cut allocations of a hot method by half.",
+   "lesson": null
+  },
+  {
+   "day": 20,
+   "phase": 1,
+   "title": "BenchmarkDotNet",
+   "reference": "BenchmarkDotNet docs",
+   "learn": "Writing fair benchmarks, memory diagnoser.",
+   "practice": "Benchmark three ways to join strings.",
+   "lesson": null
+  },
+  {
+   "day": 21,
+   "phase": 1,
+   "title": "Diagnostics tools",
+   "reference": "dotnet-trace, dotnet-dump docs",
+   "learn": "Counters, traces, dumps, finding leaks.",
+   "practice": "Take a memory dump and find the largest objects.",
+   "lesson": null
+  },
+  {
+   "day": 22,
+   "phase": 1,
+   "title": "Native AOT and trimming",
+   "reference": "Microsoft Native AOT docs",
+   "learn": "Startup, size, limitations, source generators.",
+   "practice": "Publish a minimal API with Native AOT.",
+   "lesson": null
+  },
+  {
+   "day": 23,
+   "phase": 1,
+   "title": "Reflection and source generators",
+   "reference": "Microsoft docs",
+   "learn": "Reflection costs, attributes, generators.",
+   "practice": "Replace a reflection-based mapper with a generator.",
+   "lesson": null
+  },
+  {
+   "day": 24,
+   "phase": 1,
+   "title": "Review: runtime",
+   "reference": "Your notes",
+   "learn": "Revise GC, Span and tools.",
+   "practice": "Explain how GC works in 3 minutes.",
+   "lesson": null
+  },
+  {
+   "day": 25,
+   "phase": 2,
+   "title": "How async/await works",
+   "reference": "Microsoft async docs",
+   "learn": "State machines, continuations, SynchronizationContext.",
+   "practice": "Explain what the compiler generates for an async method.",
+   "lesson": null
+  },
+  {
+   "day": 26,
+   "phase": 2,
+   "title": "Tasks and ValueTask",
+   "reference": "Microsoft docs",
+   "learn": "Task vs ValueTask, Task.WhenAll, WhenAny.",
+   "practice": "Call three APIs in parallel with WhenAll.",
+   "lesson": null
+  },
+  {
+   "day": 27,
+   "phase": 2,
+   "title": "Cancellation",
+   "reference": "Microsoft docs: cancellation",
+   "learn": "CancellationToken, timeouts, linked tokens.",
+   "practice": "Add cancellation through an API, service and EF Core.",
+   "lesson": null
+  },
+  {
+   "day": 28,
+   "phase": 2,
+   "title": "Common async mistakes",
+   "reference": "Microsoft async guidance",
+   "learn": "async void, .Result deadlocks, sync over async.",
+   "practice": "Find and fix 5 async bugs in sample code.",
+   "lesson": null
+  },
+  {
+   "day": 29,
+   "phase": 2,
+   "title": "Thread safety",
+   "reference": "Nutshell Ch 21",
+   "learn": "lock, Interlocked, concurrent collections, immutability.",
+   "practice": "Make a counter service thread-safe two ways.",
+   "lesson": null
+  },
+  {
+   "day": 30,
+   "phase": 2,
+   "title": "Channels and producer-consumer",
+   "reference": "System.Threading.Channels docs",
+   "learn": "Bounded channels, back-pressure, background workers.",
+   "practice": "Build a background queue with a channel.",
+   "lesson": null
+  },
+  {
+   "day": 31,
+   "phase": 2,
+   "title": "Parallel programming",
+   "reference": "Microsoft TPL docs",
+   "learn": "Parallel.ForEachAsync, PLINQ, when not to parallelise.",
+   "practice": "Process 1,000 files in parallel with a limit.",
+   "lesson": null
+  },
+  {
+   "day": 32,
+   "phase": 2,
+   "title": "Background services",
+   "reference": "Microsoft hosted services docs",
+   "learn": "IHostedService, BackgroundService, scoped services.",
+   "practice": "Build a worker that processes a queue every minute.",
+   "lesson": null
+  },
+  {
+   "day": 33,
+   "phase": 2,
+   "title": "SemaphoreSlim and rate limiting",
+   "reference": "Microsoft docs",
+   "learn": "Throttling concurrent work, async locks.",
+   "practice": "Limit outgoing API calls to 5 at a time.",
+   "lesson": null
+  },
+  {
+   "day": 34,
+   "phase": 2,
+   "title": "Review: async",
+   "reference": "Your notes",
+   "learn": "Revise days 25 to 33.",
+   "practice": "Answer 15 async interview questions out loud.",
+   "lesson": null
+  },
+  {
+   "day": 35,
+   "phase": 3,
+   "title": "ASP.NET Core pipeline",
+   "reference": "Microsoft ASP.NET Core docs",
+   "learn": "Hosting, middleware order, routing, endpoints.",
+   "practice": "Write custom middleware that times every request.",
+   "lesson": null
+  },
+  {
+   "day": 36,
+   "phase": 3,
+   "title": "Dependency injection in depth",
+   "reference": "Microsoft DI docs",
+   "learn": "Lifetimes, captive dependencies, keyed services.",
+   "practice": "Find a captive dependency bug and fix it.",
+   "lesson": null
+  },
+  {
+   "day": 37,
+   "phase": 3,
+   "title": "Minimal APIs vs controllers",
+   "reference": "Microsoft docs",
+   "learn": "Route groups, filters, typed results, validation.",
+   "practice": "Build the same endpoint both ways.",
+   "lesson": null
+  },
+  {
+   "day": 38,
+   "phase": 3,
+   "title": "Configuration and options",
+   "reference": "Microsoft options docs",
+   "learn": "IOptions, IOptionsMonitor, validation, secrets.",
+   "practice": "Validate options on startup.",
+   "lesson": null
+  },
+  {
+   "day": 39,
+   "phase": 3,
+   "title": "Authentication and authorization",
+   "reference": "Microsoft security docs",
+   "learn": "JWT bearer, policies, claims, resource-based checks.",
+   "practice": "Add policy-based authorization to an API.",
+   "lesson": null
+  },
+  {
+   "day": 40,
+   "phase": 3,
+   "title": "gRPC in .NET",
+   "reference": "Microsoft gRPC docs",
+   "learn": "Protobuf contracts, unary and streaming calls, interceptors.",
+   "practice": "Build a gRPC service with server streaming.",
+   "lesson": null
+  },
+  {
+   "day": 41,
+   "phase": 3,
+   "title": "SignalR",
+   "reference": "Microsoft SignalR docs",
+   "learn": "Hubs, groups, scaling with Redis or Azure SignalR.",
+   "practice": "Build a live notification hub.",
+   "lesson": null
+  },
+  {
+   "day": 42,
+   "phase": 3,
+   "title": "Caching in ASP.NET Core",
+   "reference": "Microsoft caching docs",
+   "learn": "Memory, distributed, output caching, HybridCache.",
+   "practice": "Add HybridCache to a slow endpoint.",
+   "lesson": null
+  },
+  {
+   "day": 43,
+   "phase": 3,
+   "title": "Rate limiting and resilience",
+   "reference": "Microsoft docs",
+   "learn": "Rate limiter middleware, HttpClient resilience.",
+   "practice": "Protect an endpoint and an outgoing call.",
+   "lesson": null
+  },
+  {
+   "day": 44,
+   "phase": 3,
+   "title": "EF Core essentials",
+   "reference": "Microsoft EF Core docs",
+   "learn": "DbContext, migrations, relationships, tracking.",
+   "practice": "Model orders and items with migrations.",
+   "lesson": null
+  },
+  {
+   "day": 45,
+   "phase": 3,
+   "title": "EF Core performance",
+   "reference": "Microsoft EF Core performance docs",
+   "learn": "N+1, projections, AsNoTracking, compiled queries, split queries.",
+   "practice": "Find and fix an N+1 problem.",
+   "lesson": null
+  },
+  {
+   "day": 46,
+   "phase": 3,
+   "title": "EF Core advanced",
+   "reference": "Microsoft EF Core docs",
+   "learn": "Concurrency tokens, interceptors, bulk updates, raw SQL.",
+   "practice": "Add optimistic concurrency to an update.",
+   "lesson": null
+  },
+  {
+   "day": 47,
+   "phase": 3,
+   "title": "Dapper and raw ADO.NET",
+   "reference": "Dapper docs",
+   "learn": "When to use Dapper, multi-mapping, parameters.",
+   "practice": "Rewrite a slow EF query with Dapper and compare.",
+   "lesson": null
+  },
+  {
+   "day": 48,
+   "phase": 3,
+   "title": "Logging and OpenTelemetry",
+   "reference": "Microsoft logging docs",
+   "learn": "Structured logging, log levels, tracing, metrics.",
+   "practice": "Add structured logs and traces to your API.",
+   "lesson": null
+  },
+  {
+   "day": 49,
+   "phase": 3,
+   "title": "Health checks and production settings",
+   "reference": "Microsoft docs",
+   "learn": "Health checks, graceful shutdown, Kestrel limits.",
+   "practice": "Add liveness and readiness endpoints.",
+   "lesson": null
+  },
+  {
+   "day": 50,
+   "phase": 3,
+   "title": "Review: web and data",
+   "reference": "Your notes",
+   "learn": "Revise days 35 to 49.",
+   "practice": "Explain the request pipeline end to end in 3 minutes.",
+   "lesson": null
+  },
+  {
+   "day": 51,
+   "phase": 4,
+   "title": "Unit testing with xUnit",
+   "reference": "xUnit docs",
+   "learn": "Facts, theories, fixtures, naming, AAA.",
+   "practice": "Write tests for a pricing service.",
+   "lesson": null
+  },
+  {
+   "day": 52,
+   "phase": 4,
+   "title": "Mocking and test doubles",
+   "reference": "NSubstitute or Moq docs",
+   "learn": "Fakes, stubs, mocks, when not to mock.",
+   "practice": "Test a service that calls an external API.",
+   "lesson": null
+  },
+  {
+   "day": 53,
+   "phase": 4,
+   "title": "Integration tests",
+   "reference": "Microsoft integration testing docs",
+   "learn": "WebApplicationFactory, Testcontainers.",
+   "practice": "Test an API against a real database in a container.",
+   "lesson": null
+  },
+  {
+   "day": 54,
+   "phase": 4,
+   "title": "Clean Architecture in .NET",
+   "reference": "Microsoft architecture guides",
+   "learn": "Layers, dependency direction, use cases.",
+   "practice": "Restructure a small app into layers.",
+   "lesson": null
+  },
+  {
+   "day": 55,
+   "phase": 4,
+   "title": "Domain-driven design basics",
+   "reference": "Microsoft DDD guidance",
+   "learn": "Entities, value objects, aggregates, domain events.",
+   "practice": "Model an order aggregate with rules.",
+   "lesson": null
+  },
+  {
+   "day": 56,
+   "phase": 4,
+   "title": "SOLID and design patterns in practice",
+   "reference": "Refactoring.Guru",
+   "learn": "Strategy, decorator, factory, mediator in .NET.",
+   "practice": "Refactor a switch statement into a strategy.",
+   "lesson": null
+  },
+  {
+   "day": 57,
+   "phase": 4,
+   "title": "Code review and refactoring",
+   "reference": "Refactoring (Fowler)",
+   "learn": "Code smells, safe refactoring steps.",
+   "practice": "Review and improve a messy class.",
+   "lesson": null
+  },
+  {
+   "day": 58,
+   "phase": 4,
+   "title": "Capstone: plan",
+   "reference": "Your idea",
+   "learn": "A small but complete .NET service.",
+   "practice": "Write the design and the test plan.",
+   "lesson": null
+  },
+  {
+   "day": 59,
+   "phase": 4,
+   "title": "Capstone: build",
+   "reference": "Your idea",
+   "learn": "Build with tests and observability.",
+   "practice": "Ship the first working version.",
+   "lesson": null
+  },
+  {
+   "day": 60,
+   "phase": 4,
+   "title": "Capstone: polish and present",
+   "reference": "Your idea",
+   "learn": "README, benchmarks, diagram.",
+   "practice": "Present it as if in an interview.",
+   "lesson": null
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+@* Microphone button: speak your answer and see it typed live. Final phrases are
+   passed to OnText; the phrase still being heard is shown in grey. *@
+<div class="d-flex align-items-center gap-2 flex-wrap">
+    @if (!supported)
+    {
+        <small class="text-secondary">Voice input needs Chrome or Edge.</small>
+    }
+    else if (listening)
+    {
+        <button type="button" class="btn btn-danger btn-sm" @onclick="StopAsync">
+            <span class="mic-dot"></span> Stop speaking
+        </button>
+        <small class="text-danger">Listening...</small>
+    }
+    else
+    {
+        <button type="button" class="btn btn-outline-primary btn-sm" @onclick="StartAsync" disabled="@Disabled">
+            🎤 Speak your answer
+        </button>
+    }
+
+    @if (supported)
+    {
+        <select class="form-select form-select-sm w-auto" @bind="Language" aria-label="Speech language" disabled="@listening">
+            <option value="en-IN">English (India)</option>
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+        </select>
+    }
+</div>
+
+@if (!string.IsNullOrWhiteSpace(interim))
+{
+    <div class="small text-secondary fst-italic mt-1">… @interim</div>
+}
+@if (error is not null)
+{
+    <div class="small text-danger mt-1">@error</div>
+}
+
+@code {
+    [Parameter] public EventCallback<string> OnText { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+
+    private string Language = "en-IN";
+    private IJSObjectReference? module;
+    private DotNetObjectReference<VoiceInput>? selfRef;
+    private bool supported = true;
+    private bool listening;
+    private string interim = "";
+    private string? error;
+
+    public bool IsListening => listening;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/speech.js");
+        supported = await module.InvokeAsync<bool>("isSupported");
+        if (!supported) StateHasChanged();
+    }
+
+    private async Task StartAsync()
+    {
+        if (module is null) return;
+        error = null;
+        selfRef ??= DotNetObjectReference.Create(this);
+        listening = await module.InvokeAsync<bool>("start", selfRef, Language);
+    }
+
+    public async Task StopAsync()
+    {
+        listening = false;
+        interim = "";
+        if (module is not null) await module.InvokeVoidAsync("stop");
+        StateHasChanged();
+    }
+
+    [JSInvokable]
+    public async Task OnFinal(string text)
+    {
+        interim = "";
+        if (!string.IsNullOrWhiteSpace(text)) await OnText.InvokeAsync(text);
+        StateHasChanged();
+    }
+
+    [JSInvokable]
+    public Task OnInterim(string text)
+    {
+        interim = text;
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+
+    [JSInvokable]
+    public Task OnError(string code)
+    {
+        listening = false;
+        interim = "";
+        error = code switch
+        {
+            "not-allowed" or "service-not-allowed" => "Microphone access was blocked. Allow the microphone for this site (lock icon in the address bar) and try again.",
+            "audio-capture" => "No microphone was found.",
+            "network" => "The browser's speech service couldn't be reached. Check your internet connection.",
+            _ => $"Voice input stopped ({code})."
+        };
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+
+    [JSInvokable]
+    public Task OnStopped()
+    {
+        listening = false;
+        interim = "";
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (module is not null)
+            {
+                await module.InvokeVoidAsync("stop");
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException) { /* the browser tab closed */ }
+        selfRef?.Dispose();
+    }
+}

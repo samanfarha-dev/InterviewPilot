@@ -1,0 +1,19 @@
+@* One titled block inside an explanation, with an optional read-aloud button. *@
+<section class="explain-section @(Highlight ? "explain-highlight" : "")">
+    <div class="d-flex justify-content-between align-items-center mb-1">
+        <h6 class="mb-0">@Icon @Title</h6>
+        @if (OnListen.HasDelegate)
+        {
+            <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" @onclick="OnListen" title="Read aloud">🔊 Listen</button>
+        }
+    </div>
+    @ChildContent
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string Icon { get; set; } = "";
+    [Parameter] public bool Highlight { get; set; }
+    [Parameter] public EventCallback OnListen { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}
