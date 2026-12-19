@@ -49,7 +49,7 @@ flowchart LR
 Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download) and your own [Claude API key](https://platform.claude.com/).
 
 ```bash
-git clone https://github.com/<your-username>/InterviewPilot.git
+git clone https://github.com/samanfarha-dev/InterviewPilot.git
 cd InterviewPilot
 dotnet user-secrets set "Anthropic:ApiKey" "<your-key>" --project src/InterviewPilot.Web
 dotnet run --project src/InterviewPilot.Web
